@@ -1,0 +1,16 @@
+{
+  "name": "clauvid",
+  "owner": {
+    "name": "Aspirence Worldwide Private Limited"
+  },
+  "metadata": {
+    "description": "Clauvid: film styles for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "clauvid",
+      "source": "./plugin",
+      "description": "Make a film in one of the library's code-rendered styles: your agent directs, draws, scores and mixes it."
+    }
+  ]
+}
