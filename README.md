@@ -3,6 +3,10 @@
 Film styles for your coding agent, rendered entirely in code: each film is HTML/canvas/three.js (plus Python audio tools) rendered to video
 with headless Chromium and ffmpeg. Pick a style, bring your topic, and Claude makes the film.
 
+<a href="docs/demo/serum-microscope.mp4"><img src="docs/demo/serum-microscope.webp" width="100%" alt="How a serum works: a 45-second film in the Under the Microscope style, made with Clauvid"></a>
+
+<sub>*How a serum works*, 45 s, Under the Microscope style (`microscope`). Silent preview; click it for the full film with sound.</sub>
+
 MIT licensed: see [LICENSE](LICENSE).
 
 > **Status:** the code and 98 style demos are in; the written guides and `STYLE.md` prompts are not yet (see [REWRITE.md](REWRITE.md)).
