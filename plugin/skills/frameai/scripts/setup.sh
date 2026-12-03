@@ -11,6 +11,18 @@ set -e
 # Installs from before the rename (Clauvid) set CLAUVID_*: still honoured.
 [ -n "$FRAMEAI_HOME" ] || FRAMEAI_HOME=$CLAUVID_HOME
 [ -n "$FRAMEAI_REPO" ] || FRAMEAI_REPO=$CLAUVID_REPO
+# Installed as a Claude Code plugin from fps.video (claude plugin marketplace add https://fps.video/git/<key>/frameai.git):
+# the library comes from the same address, with the subscriber's key in it. Claude Code keeps that marketplace in
+# <config>/plugins/marketplaces/; <config> is above this script's plugins/cache/… folder, else $CLAUDE_CONFIG_DIR or ~/.claude.
+if [ -z "$FRAMEAI_REPO" ]; then
+  here=$(cd "$(dirname "$0")" && pwd)
+  for cfg in "${here%%/plugins/cache/*}" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; do
+    for m in "$cfg"/plugins/marketplaces/*/; do
+      u=$(git -C "$m" remote get-url origin 2>/dev/null) || continue
+      case $u in */git/*/frameai.git) FRAMEAI_REPO=$u; break 2 ;; esac
+    done
+  done
+fi
 REPO=${FRAMEAI_REPO:-https://github.com/aspirence/frameAI.git}
 
 # 1. Which library: $FRAMEAI_HOME, else the clone we are standing in, else ~/frameai
