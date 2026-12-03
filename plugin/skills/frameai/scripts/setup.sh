@@ -59,7 +59,7 @@ if managed "$LIB"; then
   git -C "$LIB" config frameai.managed true
   # our own clone (nothing of the user's lives in it): match main, whatever happened upstream. Its address changes only
   # to one that was given or found (FRAMEAI_REPO, the plugin's marketplace: e.g. after a new key), never from a
-  # subscriber's fps.video address to the GitHub default, which they can't read.
+  # subscriber's fps.video address to the GitHub default.
   cur=$(git -C "$LIB" remote get-url origin 2>/dev/null || true)
   if [ -n "$FRAMEAI_REPO" ] || ! key_url "$cur"; then
     [ "$cur" = "$REPO" ] || git -C "$LIB" remote set-url origin "$REPO" 2>/dev/null || git -C "$LIB" remote add origin "$REPO"
@@ -126,7 +126,11 @@ case "$1" in
       managed . && git checkout -q -- package.json package-lock.json 2>/dev/null || true
       sig package.json package-lock.json > node_modules/.frameai-ok
     fi
-    node node_modules/playwright-core/cli.js install chromium-headless-shell   # the renderer's browser (a no-op when present)
+    # the renderer's browser (a no-op when present); PLAYWRIGHT_CHROME = use that one instead (e.g. where it can't be downloaded)
+    if [ -n "$PLAYWRIGHT_CHROME" ] && [ -x "$PLAYWRIGHT_CHROME" ]; then echo "browser: $PLAYWRIGHT_CHROME"
+    else node node_modules/playwright-core/cli.js install chromium-headless-shell ||
+      { echo "✗ couldn't download the renderer's browser: set PLAYWRIGHT_CHROME to a Chromium (see SKILL.md, cloud workspace) and run deps again"; exit 1; }
+    fi
     # a venv whose Python is gone (after a Python upgrade) can't be repaired in place: make it again
     win_shim
     [ ! -e .venv ] || .venv/bin/python -c pass 2>/dev/null || { echo "! $LIB/.venv is broken; making it again"; rm -rf .venv; }
