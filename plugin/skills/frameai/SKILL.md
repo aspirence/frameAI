@@ -8,8 +8,10 @@ description: Make a short film entirely in code (HTML/canvas/three.js rendered t
 frameAI is a library of film styles. Each style lives in `styles/<slug>/`: `style.json` (name, category, what it suits, demo film
 length) and `demo/` (working reference code for that look). The shared toolkit is in `core/` (render, TTS, SFX, mix).
 
-1. Run `sh plugin/skills/frameai/scripts/setup.sh` from the library root. It reports missing system tools (Node 20+, ffmpeg 7+,
-   Python 3.11+) and prints `LIB=<path>`. Run `... setup.sh deps` once to install packages; add `voice` or `music` only if the film needs them.
+1. Run `sh plugin/skills/frameai/scripts/setup.sh` from the library root (installed as a Claude Code plugin, run `sh scripts/setup.sh` from
+   this skill's base directory: the first run downloads the library to `~/frameai`). It reports missing system tools (Node 20+, ffmpeg 7+,
+   Python 3.11+) and prints `LIB=<path>`: work from that folder. Run `... setup.sh deps` once to install packages; add `voice` or `music`
+   only if the film needs them.
 2. Ask the user for the topic, length, language and any material of their own (voice, music, photos, logos). If they have not picked a style,
    list a few from `styles/*/style.json` that fit their topic.
 3. Work in a new project folder (never inside `styles/` or `core/`). Write a short treatment (story, structure, shots) from the user's topic,
