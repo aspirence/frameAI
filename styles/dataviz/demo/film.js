@@ -439,7 +439,7 @@ function endCard(g, t, cam) {
   if (ce > 0) E.dashedCell(g, MINI.x0 + 101 * MINI.w + 2, MINI.y0, MINI.x0 + 102 * MINI.w + 2, MINI.y1, { progress: ce, color: P.red, width: 1.4, dash: 5, gap: 4 });
   E.setType(g, '1926', MINI.x0, MINI.y1 + 20, { size: 14, progress: p(69.9) });
   E.setType(g, '2026', MINI.x0 + 101 * MINI.w, MINI.y1 + 20, { size: 14, progress: p(69.9), align: 'right' });
-  E.setType(g, 'Clauvid  ·  Clauvid × Claude Opus 5.5', L, 12, { size: 30, font: 'Newsreader', weight: 400, color: P.ink, progress: p(70.2) });
+  E.setType(g, 'frameAI  ·  frameAI × Claude Opus 5.5', L, 12, { size: 30, font: 'Newsreader', weight: 400, color: P.ink, progress: p(70.2) });
   const cr = ['Data: NASA GISS Surface Temperature Analysis (GISTEMP v4), global land–ocean, June–August',
     'anomaly vs 1951–80, public domain. 2026 value preliminary, retrieved 2026-09-26.',
     'Fonts: Newsreader, Caveat, IBM Plex Mono (SIL OFL) · Voice: Kokoro-82M, af_alloy (Apache-2.0)',

@@ -24,7 +24,7 @@ and download the files directly from tile.loc.gov; many Library of Congress and 
 import argparse, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
-UA = "clauvid/1.0 (https://github.com/aspirence/clauvid)"
+UA = "frameai/1.0 (https://github.com/aspirence/frameAI)"
 LOG = Path("SOURCES.jsonl")
 
 

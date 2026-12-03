@@ -1,7 +1,7 @@
 Broadcast News Package (电视新闻包装) — library demo
-本周 AI 四件事 · The Week in AI — CLAUVID AI NEWS, week 42 (12–18 Oct 2026)
-Clauvid × Claude Opus 5.5
-An unofficial film. CLAUVID AI NEWS is Clauvid's own channel brand; no company in the news made or endorsed it.
+本周 AI 四件事 · The Week in AI — FRAMEAI AI NEWS, week 42 (12–18 Oct 2026)
+frameAI × Claude Opus 5.5
+An unofficial film. FRAMEAI AI NEWS is frameAI's own channel brand; no company in the news made or endorsed it.
 
 News sources (per fact, with quoted wording: FACTS.md)
 - Google: Gemini API changelog and latest-model page (ai.google.dev); blog.google "Gemini 4 Argon" (30 Sep 2026)
@@ -39,5 +39,5 @@ Images
   (image_gen) from the prompts in prompts/ (tools/gen_plates.sh runs them); committed as assets/plates/plate_datacenter.jpg and
   assets/plates/plate_wafer.jpg. They are illustrations, not news pictures: they show no real place, event,
   person, text or logo, and carry an "ILLUSTRATION / 示意 · AI 生成画面" tag whenever they are on screen.
-- Charts, maps, documents, the quote card, the spec card and the CLAUVID plate are drawn in code. No third-party logos;
+- Charts, maps, documents, the quote card, the spec card and the FRAMEAI plate are drawn in code. No third-party logos;
   company names are set in type.

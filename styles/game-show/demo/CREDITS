@@ -1,6 +1,6 @@
-AI进化节拍 (Rhythm of AI · 1997 → 2026) — Rhythm Game Show 节奏综艺 (Clauvid demo)
-Directed and generated entirely in code by Claude Opus 5.5 for Clauvid.
-End card: "Clauvid × Claude Opus 5.5" / "本片由 Claude Opus 5.5 全程代码生成" / "下一关：正在训练中……".
+AI进化节拍 (Rhythm of AI · 1997 → 2026) — Rhythm Game Show 节奏综艺 (frameAI demo)
+Directed and generated entirely in code by Claude Opus 5.5 for frameAI.
+End card: "frameAI × Claude Opus 5.5" / "本片由 Claude Opus 5.5 全程代码生成" / "下一关：正在训练中……".
 
 Imagery
 - All pictures are SVG drawn by code in main.js / main_b.js / main_v1.js (+ frame_head.html filters and helpers). No photos, no AI-generated images, no sprites.

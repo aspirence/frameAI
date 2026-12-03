@@ -493,7 +493,7 @@ async function endCard(t) {
   X.globalAlpha = a3; X.fillStyle = 'rgba(255,255,255,0.92)'; X.font = `600 30px ${F_C}`; X.letterSpacing = '4px';
   X.fillText('SPORTS TELESTRATOR', x0, 590); const sw = X.measureText('SPORTS TELESTRATOR').width;
   X.letterSpacing = '2px'; X.font = `500 28px ${F_ZH}`; X.fillText('·  体育战术板', x0 + sw + 14, 589);
-  X.letterSpacing = '1px'; X.fillStyle = 'rgba(255,255,255,0.8)'; X.font = `500 26px ${F_ZH}`; X.fillText('Clauvid × Claude Opus 5.5', x0, 640);
+  X.letterSpacing = '1px'; X.fillStyle = 'rgba(255,255,255,0.8)'; X.font = `500 26px ${F_ZH}`; X.fillText('frameAI × Claude Opus 5.5', x0, 640);
   const a4 = A(.3, .52);
   X.globalAlpha = a4; X.letterSpacing = '0px'; X.font = `500 21px ${F_ZH}`; X.fillStyle = 'rgba(255,255,255,0.76)';
   CREDITS.forEach((c, i) => { X.fillText(c, x0, 846 + i * 34); const w = X.measureText(c).width; if (x0 + w > 1360) console.warn('credit line too wide:', i, Math.round(w)); });
@@ -884,7 +884,7 @@ window.TEXTS = t => {
   }
   if (s.id === 'notes') [['接球 → 起脚 0.84 秒', .3], ['起脚 → 入网 ≈0.9 秒', .6], ['12 分钟扳平', .9]].forEach(([txt, d], i) => { if (lt > d + .55) R('n' + i, txt, 150, 260 + i * 190, 1300, 440 + i * 190); });
   if (s.id === 'end' && lt > .4) R('e67', '67′', 110, 170, 560, 450);
-  if (s.id === 'card' && lt > .55 && t < s.t1 - .3) { R('cT', '定格', 116, 270, 420, 430); R('cE', 'Freeze Frame', 122, 440, 560, 510); R('cS', 'SPORTS TELESTRATOR · 体育战术板', 122, 556, 760, 600); R('cL', 'Clauvid × Claude Opus 5.5', 122, 612, 520, 650); }
+  if (s.id === 'card' && lt > .55 && t < s.t1 - .3) { R('cT', '定格', 116, 270, 420, 430); R('cE', 'Freeze Frame', 122, 440, 560, 510); R('cS', 'SPORTS TELESTRATOR · 体育战术板', 122, 556, 760, 600); R('cL', 'frameAI × Claude Opus 5.5', 122, 612, 520, 650); }
   return out;
 };
 function netPulse(t, G) {

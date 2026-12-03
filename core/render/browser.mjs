@@ -1,9 +1,9 @@
 // Launch arguments for headless Chrome. Finding the browser itself is left to playwright, matched to its version (the chromium-headless-shell installed by npm run);
 // to use a different executable: PLAYWRIGHT_CHROME=/path/to/chrome-headless-shell
 // GPU: on macOS, Metal explicitly (on newer headless-shell, --use-angle=gl falls back to SwiftShader software rendering, ~6x slower);
-//      other systems get no forced backend. CLAUVID_ANGLE=metal|gl|vulkan|swiftshader… overrides it; CLAUVID_ANGLE=default means don't pass --use-angle.
+//      other systems get no forced backend. FRAMEAI_ANGLE=metal|gl|vulkan|swiftshader… overrides it; FRAMEAI_ANGLE=default means don't pass --use-angle.
 export const EXE = process.env.PLAYWRIGHT_CHROME || undefined;   // undefined = let playwright find it
-const angle = process.env.CLAUVID_ANGLE || (process.platform === 'darwin' ? 'metal' : 'default');
+const angle = process.env.FRAMEAI_ANGLE || process.env.CLAUVID_ANGLE || (process.platform === 'darwin' ? 'metal' : 'default');
 export const ARGS = [...(angle === 'default' ? [] : [`--use-angle=${angle}`]), '--enable-gpu', '--ignore-gpu-blocklist', '--font-render-hinting=none', '--force-color-profile=srgb'];
 
 // A lost WebGL context leaves the page alive but no longer drawing: the frames come out blank and the render would still
@@ -15,7 +15,7 @@ export const ARGS = [...(angle === 'default' ? [] : [`--use-angle=${angle}`]), '
 // still.mjs after each still and video.mjs while it renders.
 export const GL_LOST_HELP = 'every frame from then on would come out blank. Either the page has more WebGL canvases than Chrome keeps (16, it drops the oldest),\n' +
   '  or the GPU dropped it: on a virtualised GPU (most cloud VMs and CI runners) Chrome starts WebGL on it and then drops it; run with\n' +
-  '  CLAUVID_ANGLE=swiftshader (software rendering, slower; see core/README.md).';
+  '  FRAMEAI_ANGLE=swiftshader (software rendering, slower; see core/README.md).';
 export const WATCH_GL_LOST = `(() => {
   const own = new WeakSet(), wrapped = new WeakSet(), lost = new Set(), name = c => c && c.id ? 'canvas#' + c.id : 'canvas';
   for (const C of [self.WebGLRenderingContext, self.WebGL2RenderingContext]) if (C) {
@@ -44,6 +44,6 @@ export async function warnIfSoftwareGL(page) {
       const e = g.getExtension('WEBGL_debug_renderer_info'), name = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '';
       g.getExtension('WEBGL_lose_context')?.loseContext(); return String(name);
     });
-    if (r && /swiftshader|llvmpipe|software/i.test(r)) console.error(`[note] WebGL runs on software rendering (${r.slice(0, 80)}): 3D/CRT demos will be slow. macOS: CLAUVID_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.`);
+    if (r && /swiftshader|llvmpipe|software/i.test(r)) console.error(`[note] WebGL runs on software rendering (${r.slice(0, 80)}): 3D/CRT demos will be slow. macOS: FRAMEAI_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.`);
   } catch {}
 }
