@@ -4,7 +4,7 @@ usage: python3 cq.py search "<query>" [video|image|any] [n]
        python3 cq.py info "File:X.jpg"
 """
 import json, sys, time, urllib.request, urllib.parse, re
-UA = "clauvid/1.0 (https://github.com/aspirence/clauvid)"
+UA = "frameai/1.0 (https://github.com/aspirence/frameAI)"
 def get(params):
     q = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({**params, "format": "json"})
     for k in range(8):

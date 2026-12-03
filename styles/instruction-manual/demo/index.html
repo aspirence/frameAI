@@ -16,7 +16,7 @@ if (f) {
 } else {
   const F = await import('./film.js'); const TL = await F.loadTimeline();
   const zh = TL.subs.map((s) => s.zh).join('') + '第十步说明书插画';
-  await Promise.all([document.fonts.load('700 150px "Inter Manual"', '0123456789×StepTen'), document.fonts.load('500 28px "Inter Manual"', 'abc'), document.fonts.load('600 28px "Inter Manual"', 'Clauvid × Claude Opus 5.5'),
+  await Promise.all([document.fonts.load('700 150px "Inter Manual"', '0123456789×StepTen'), document.fonts.load('500 28px "Inter Manual"', 'abc'), document.fonts.load('600 28px "Inter Manual"', 'frameAI × Claude Opus 5.5'),
     document.fonts.load('500 38px "Noto Sans SC Manual"', zh)]);
   F.setup(); window.DUR = TL.dur; window.EV = F.events(); window.TEXTS = F.texts;
   window.render = (t) => F.render(g, t);

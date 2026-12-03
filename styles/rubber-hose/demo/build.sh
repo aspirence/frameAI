@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")/../../.."
 PY=.venv/bin/python; D=styles/rubber-hose/demo; S=styles/rubber-hose
-$PY -c 'import numba' 2>/dev/null || { echo "rubber-hose: the demo needs the music tier (numba, for core/audio/pluck.py), which isn't installed. Run: sh plugin/skills/clauvid/scripts/setup.sh deps voice music" >&2; exit 1; }
+$PY -c 'import numba' 2>/dev/null || { echo "rubber-hose: the demo needs the music tier (numba, for core/audio/pluck.py), which isn't installed. Run: sh plugin/skills/frameai/scripts/setup.sh deps voice music" >&2; exit 1; }
 sh styles/rubber-hose/demo/tools/fonts.sh   # fonts: not in git (CREDITS names them) → fonts/ (after the numba check: that comes first)
 $PY core/tts/tts.py $D/lines.json $D/voices                     # 1. Kokoro voice-over (bm_lewis, radio-announcer delivery)
 $PY core/tts/asr_check.py $D/lines.json $D/voices               # 2. whisper line-by-line check

@@ -1,14 +1,14 @@
 ---
-name: clauvid
-description: Make a short film entirely in code (HTML/canvas/three.js rendered to video) in one of the Clauvid styles. Use when the user asks for a film, reel or explainer video in a named style or about their own topic.
+name: frameai
+description: Make a short film entirely in code (HTML/canvas/three.js rendered to video) in one of the frameAI styles. Use when the user asks for a film, reel or explainer video in a named style or about their own topic.
 ---
 
-# Clauvid
+# frameAI
 
-Clauvid is a library of film styles. Each style lives in `styles/<slug>/`: `style.json` (name, category, what it suits, demo film
+frameAI is a library of film styles. Each style lives in `styles/<slug>/`: `style.json` (name, category, what it suits, demo film
 length) and `demo/` (working reference code for that look). The shared toolkit is in `core/` (render, TTS, SFX, mix).
 
-1. Run `sh plugin/skills/clauvid/scripts/setup.sh` from the library root. It reports missing system tools (Node 20+, ffmpeg 7+,
+1. Run `sh plugin/skills/frameai/scripts/setup.sh` from the library root. It reports missing system tools (Node 20+, ffmpeg 7+,
    Python 3.11+) and prints `LIB=<path>`. Run `... setup.sh deps` once to install packages; add `voice` or `music` only if the film needs them.
 2. Ask the user for the topic, length, language and any material of their own (voice, music, photos, logos). If they have not picked a style,
    list a few from `styles/*/style.json` that fit their topic.

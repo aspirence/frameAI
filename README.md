@@ -1,9 +1,9 @@
-# Clauvid
+# frameAI
 
 Film styles for your coding agent, rendered entirely in code: each film is HTML/canvas/three.js (plus Python audio tools) rendered to video
 with headless Chromium and ffmpeg. Pick a style, bring your topic, and Claude makes the film.
 
-<a href="docs/demo/serum-microscope.mp4"><img src="docs/demo/serum-microscope.webp" width="100%" alt="How a serum works: a 45-second film in the Under the Microscope style, made with Clauvid"></a>
+<a href="docs/demo/serum-microscope.mp4"><img src="docs/demo/serum-microscope.webp" width="100%" alt="How a serum works: a 45-second film in the Under the Microscope style, made with frameAI"></a>
 
 <sub>*How a serum works*, 45 s, Under the Microscope style (`microscope`). Silent preview; click it for the full film with sound.</sub>
 
@@ -17,17 +17,17 @@ MIT licensed: see [LICENSE](LICENSE).
 **Option A: as a plugin (use from any folder)**
 
 ```sh
-claude plugin marketplace add aspirence/clauvid
-claude plugin install clauvid@clauvid
+claude plugin marketplace add aspirence/frameAI
+claude plugin install frameai@frameai
 ```
 
-Restart Claude Code, then ask for a film. On first use the skill downloads the library to `~/clauvid` (override with `CLAUVID_HOME`).
+Restart Claude Code, then ask for a film. On first use the skill downloads the library to `~/frameai` (override with `FRAMEAI_HOME`).
 
 **Option B: clone and run Claude inside it**
 
 ```sh
-git clone https://github.com/aspirence/clauvid.git
-cd clauvid
+git clone https://github.com/aspirence/frameAI.git
+cd frameai
 claude
 ```
 
@@ -224,9 +224,9 @@ Add a length, a narrator, your own photos or music if you like.
 ## Set up your machine
 
 ```sh
-sh plugin/skills/clauvid/scripts/setup.sh            # checks Node 20+, ffmpeg 7+, Python 3.11+ and what's installed
-sh plugin/skills/clauvid/scripts/setup.sh deps       # install core packages (a few minutes the first time)
-sh plugin/skills/clauvid/scripts/setup.sh deps voice music   # only when a film needs narration or music
+sh plugin/skills/frameai/scripts/setup.sh            # checks Node 20+, ffmpeg 7+, Python 3.11+ and what's installed
+sh plugin/skills/frameai/scripts/setup.sh deps       # install core packages (a few minutes the first time)
+sh plugin/skills/frameai/scripts/setup.sh deps voice music   # only when a film needs narration or music
 ```
 
 ## Layout
@@ -234,4 +234,4 @@ sh plugin/skills/clauvid/scripts/setup.sh deps voice music   # only when a film 
 - `core/`: render, TTS, speech check, SFX, mix and mux tools
 - `styles/<slug>/`: `style.json` and `demo/` reference code per style
 - `tools/`: helper scripts
-- `plugin/`: the Claude Code plugin (skill `clauvid`)
+- `plugin/`: the Claude Code plugin (skill `frameai`)

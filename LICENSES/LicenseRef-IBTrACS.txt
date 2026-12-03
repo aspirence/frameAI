@@ -18,6 +18,6 @@ guide for commercial use, and asks that it be cited:
   Gahtan et al. (2024), IBTrACS version v04r01, NOAA National Centers for
   Environmental Information, https://doi.org/10.25921/82ty-9e16
 
-Clauvid grants no licence for these records. Use them on the terms of
+frameAI grants no licence for these records. Use them on the terms of
 their source. The demo's CREDITS and FACTS.md name the source and what was done
 to the records.

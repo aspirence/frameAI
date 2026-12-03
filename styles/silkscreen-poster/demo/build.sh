@@ -6,7 +6,7 @@
 #   WORKERS=3 sh demo/build.sh  more render workers (default 2)
 #   sh demo/build.sh 28 36      only a span of the film (film seconds) → demo/out/film-28-36.mp4
 # Needs the voice tier (Kokoro model, faster-whisper) and the FreePats, Karoryfer, VCSL and VSCO 2 CE sample libraries:
-#   sh plugin/skills/clauvid/scripts/setup.sh deps voice
+#   sh plugin/skills/frameai/scripts/setup.sh deps voice
 #   sh tools/fetch.sh instruments freepats; sh tools/fetch.sh instruments karoryfer; sh tools/fetch.sh instruments vcsl; sh tools/fetch.sh instruments vsco2ce
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)                  # .../styles/silkscreen-poster/demo

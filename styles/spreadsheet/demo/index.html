@@ -438,7 +438,7 @@ function drawMerged(t) {
       // a row of cells as a rule, then the style name and the sign-off, right-aligned
       for (let q = 0; q < 9; q++) rect(x + 42 * z + q * 34 * z, y + 196 * z, 32 * z, 10 * z, [OK, NO, BIG, AMBER, OK, OK, NO, BIG, SMALL][q]);
       text('Spreadsheet Film · 表格动画', x + w - 40 * z, y + 214 * z, `600 ${36 * z}px ${UI}`, '#3a3a34', 'right', 'alphabetic');
-      text('Clauvid × Claude Opus 5.5', x + w - 40 * z, y + 266 * z, `700 ${32 * z}px ${UI}`, INK, 'right', 'alphabetic');
+      text('frameAI × Claude Opus 5.5', x + w - 40 * z, y + 266 * z, `700 ${32 * z}px ${UI}`, INK, 'right', 'alphabetic');
       g.globalAlpha = 1;
     }
   }
@@ -754,7 +754,7 @@ window.TEXTS = function (t0) {
   if (t >= T.tiEnter) put('title', "Simpson's paradox 辛普森悖论", 'TITLE');
   if (t >= T.card0) put('cardTitle', 'The Hidden Column', 'CARD');                 // the end card's four blocks: title (typed),
   if (t >= T.card0 + 0.15) {                                                        // Chinese title, style name and sign-off (faded in)
-    put('cardZh', '藏起来的那一列', 'CARD'); put('cardStyle', 'Spreadsheet Film · 表格动画', 'CARD'); put('cardSign', 'Clauvid × Claude Opus 5.5', 'CARD');
+    put('cardZh', '藏起来的那一列', 'CARD'); put('cardStyle', 'Spreadsheet Film · 表格动画', 'CARD'); put('cardSign', 'frameAI × Claude Opus 5.5', 'CARD');
   }
   if (t >= T.pdNote && t < T.quiet) {
     const p = PATIENT_DEMO, ax = XC(p.hc + 1), ay = YR(p.hr);

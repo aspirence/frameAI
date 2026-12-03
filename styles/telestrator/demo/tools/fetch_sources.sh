@@ -6,7 +6,7 @@
 #   stadium.jpg Commons，Olos88，CC0      hak.jpg  Commons，Thomas Rodenbücher，CC BY 2.0
 set -e
 D=$(cd "$(dirname "$0")/.." && pwd); cd "$D"; mkdir -p raw/yt
-UA="Clauvid/1.0 (https://github.com/aspirence/clauvid)"
+UA="frameAI/1.0 (https://github.com/aspirence/frameAI)"
 get() { [ -s "$2" ] || { echo "fetch $2"; curl -sSfL -A "$UA" --retry 4 --retry-delay 5 -o "$2" "$1"; }; }
 get "https://upload.wikimedia.org/wikipedia/commons/2/20/Kald%C4%B1r%C4%B1m_scored_the_goal_for_a_3-3_draw_%28Be%C5%9Fikta%C5%9F-Fenerbah%C3%A7e_Derby_-_February_2019%29.webm" raw/kald.webm
 get "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Vodafone_Park%2C_Istanbul_%28from_outside%29.jpg/1920px-Vodafone_Park%2C_Istanbul_%28from_outside%29.jpg" raw/stadium.jpg

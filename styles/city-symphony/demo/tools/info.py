@@ -1,6 +1,6 @@
 """Commons file descriptions (with back-off): python3 -I tools/info.py "File:A" "File:B" ..."""
 import json, sys, time, re, urllib.request, urllib.parse
-UA = "clauvid/1.0 (https://github.com/aspirence/clauvid)"
+UA = "frameai/1.0 (https://github.com/aspirence/frameAI)"
 q = urllib.parse.urlencode({"action": "query", "titles": "|".join(sys.argv[1:]), "prop": "imageinfo|videoinfo",
      "iiprop": "size|extmetadata|url", "viprop": "derivatives", "format": "json"})
 for k in range(6):

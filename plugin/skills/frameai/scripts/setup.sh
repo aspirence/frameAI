@@ -1,20 +1,25 @@
 #!/bin/sh
-# Clauvid skill: find or install the style library, then print its path.
+# frameAI skill: find or install the style library, then print its path.
 #   sh setup.sh                    library ready? (clone on first run, update later) → which package tiers are installed, LIB=<path>
 #   sh setup.sh deps [voice] [music]
 #                                  install packages: core = Node packages, headless browser, Python core tier;
 #                                  voice = TTS and speech check (+ the English voice model); music = pluck.py (numba)
 #   sh setup.sh demo <slug>        add one style's demo source and poster to the library (reference only)
 # The library is a sparse clone of the main branch: guides, core/ tools and every STYLE.md. Big assets: tools/fetch.sh.
-# CLAUVID_HOME = where the library lives (default: the clone you stand in, else ~/clauvid).
+# FRAMEAI_HOME = where the library lives (default: the clone you stand in, else ~/frameai).
 set -e
-REPO=${CLAUVID_REPO:-https://github.com/aspirence/clauvid.git}
+# Installs from before the rename (Clauvid) set CLAUVID_*: still honoured.
+[ -n "$FRAMEAI_HOME" ] || FRAMEAI_HOME=$CLAUVID_HOME
+[ -n "$FRAMEAI_REPO" ] || FRAMEAI_REPO=$CLAUVID_REPO
+REPO=${FRAMEAI_REPO:-https://github.com/aspirence/frameAI.git}
 
-# 1. Which library: $CLAUVID_HOME, else the clone we are standing in, else ~/clauvid
+# 1. Which library: $FRAMEAI_HOME, else the clone we are standing in, else ~/frameai
 is_lib() { [ -f "$1/AGENTS.md" ] && [ -d "$1/core/render" ]; }
-if [ -n "$CLAUVID_HOME" ]; then LIB=$CLAUVID_HOME
+if [ -n "$FRAMEAI_HOME" ]; then LIB=$FRAMEAI_HOME
 elif top=$(git rev-parse --show-toplevel 2>/dev/null) && is_lib "$top"; then LIB=$top
-else LIB=$HOME/clauvid
+else LIB=$HOME/frameai
+  # a library downloaded before the rename stays where it is
+  [ -d "$LIB" ] || ! is_lib "$HOME/clauvid" || LIB=$HOME/clauvid
 fi
 case "$LIB" in /*|[A-Za-z]:[/\\]*) ;; *) LIB=$(pwd)/$LIB ;; esac   # C:/… is absolute too (Windows git prints paths that way)
 
@@ -29,18 +34,21 @@ apply_sparse() {
   sparse set --no-cone "$@" 2>/dev/null || git -C "$LIB" sparse-checkout disable || true
 }
 
-if [ "$(git -C "$LIB" config --get clauvid.managed 2>/dev/null)" = true ]; then
+# our own clone: marked frameai.managed (clauvid.managed before the rename)
+managed() { [ "$(git -C "$1" config --get frameai.managed 2>/dev/null)" = true ] || [ "$(git -C "$1" config --get clauvid.managed 2>/dev/null)" = true ]; }
+if managed "$LIB"; then
+  git -C "$LIB" config frameai.managed true
   # our own clone (nothing of the user's lives in it): match main, whatever happened upstream
   [ "$(git -C "$LIB" remote get-url origin 2>/dev/null)" = "$REPO" ] || git -C "$LIB" remote set-url origin "$REPO"
   if err=$(git -C "$LIB" fetch --quiet --depth 1 origin main 2>&1 && git -C "$LIB" reset --quiet --hard FETCH_HEAD 2>&1); then apply_sparse
   else echo "! could not update $LIB (offline?); using the local copy. git: $err" | head -3; fi
 elif ! is_lib "$LIB"; then
-  [ -e "$LIB" ] && [ -n "$(ls -A "$LIB" 2>/dev/null)" ] && { echo "✗ $LIB exists but is not the Clauvid library. Set CLAUVID_HOME to another folder."; exit 1; }
+  [ -e "$LIB" ] && [ -n "$(ls -A "$LIB" 2>/dev/null)" ] && { echo "✗ $LIB exists but is not the frameAI library. Set FRAMEAI_HOME to another folder."; exit 1; }
   command -v git >/dev/null || { echo "✗ git is needed to download the library"; exit 1; }
   echo "↓ downloading the style library into $LIB"
   git clone --quiet --depth 1 --filter=blob:none --sparse --branch main "$REPO" "$LIB" || { rm -rf "$LIB"; echo "✗ download failed (offline?)"; exit 1; }
   apply_sparse
-  git -C "$LIB" config clauvid.managed true
+  git -C "$LIB" config frameai.managed true
 fi
 LIB=$(cd "$LIB" && pwd -P)
 
@@ -49,8 +57,9 @@ LIB=$(cd "$LIB" && pwd -P)
 sig() { cat "$@" 2>/dev/null | cksum | cut -d' ' -f1; }
 pysig() { echo "$(sig "$1")-$("$LIB/.venv/bin/python" -V 2>&1 | cut -d. -f1,2)"; }
 req() { [ "$1" = core ] && echo "$LIB/requirements.txt" || echo "$LIB/requirements-$1.txt"; }
-node_ok() { [ "$(cat "$LIB/node_modules/.clauvid-ok" 2>/dev/null)" = "$(sig "$LIB/package.json" "$LIB/package-lock.json")" ]; }
-py_ok() { [ "$(cat "$LIB/.venv/.clauvid-$1" 2>/dev/null)" = "$(pysig "$(req "$1")")" ]; }
+# (markers written before the rename, .clauvid-*, still count: no reinstall needed)
+node_ok() { s=$(sig "$LIB/package.json" "$LIB/package-lock.json"); [ "$(cat "$LIB/node_modules/.frameai-ok" 2>/dev/null)" = "$s" ] || [ "$(cat "$LIB/node_modules/.clauvid-ok" 2>/dev/null)" = "$s" ]; }
+py_ok() { s=$(pysig "$(req "$1")"); [ "$(cat "$LIB/.venv/.frameai-$1" 2>/dev/null)" = "$s" ] || [ "$(cat "$LIB/.venv/.clauvid-$1" 2>/dev/null)" = "$s" ]; }
 # a Python 3.11+ for the venv when uv is absent; kokoro-onnx (voice tier) needs < 3.14, so those come first
 find_py() {
   for c in python3.12 python3.13 python3.11 python3 python; do
@@ -69,7 +78,7 @@ win_shim() {
 # One deps run per library at a time (#23): two sessions sharing a library would otherwise half-install, or remove,
 # each other's packages. A lock folder holds the run's pid; a lock whose run is gone is taken over.
 lock_deps() {
-  lock=$LIB/.clauvid-deps.lock; n=0
+  lock=$LIB/.frameai-deps.lock; n=0
   until mkdir "$lock" 2>/dev/null; do
     p=$(cat "$lock/pid" 2>/dev/null || true)
     if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then rm -rf "$lock"; continue; fi
@@ -90,8 +99,8 @@ case "$1" in
     if ! node_ok; then
       npm install --no-audit --no-fund --loglevel=error
       # npm may rewrite package-lock.json; in our own clone put it back, so the checksum stays the same
-      [ "$(git config --get clauvid.managed 2>/dev/null)" = true ] && git checkout -q -- package.json package-lock.json 2>/dev/null || true
-      sig package.json package-lock.json > node_modules/.clauvid-ok
+      managed . && git checkout -q -- package.json package-lock.json 2>/dev/null || true
+      sig package.json package-lock.json > node_modules/.frameai-ok
     fi
     node node_modules/playwright-core/cli.js install chromium-headless-shell   # the renderer's browser (a no-op when present)
     # a venv whose Python is gone (after a Python upgrade) can't be repaired in place: make it again
@@ -108,7 +117,7 @@ case "$1" in
       py_ok "$t" && continue
       if command -v uv >/dev/null; then uv pip install --quiet --python "$upy" -r "$(req "$t")"
       else .venv/bin/python -m pip install --quiet --disable-pip-version-check -r "$(req "$t")"; fi
-      pysig "$(req "$t")" > ".venv/.clauvid-$t"
+      pysig "$(req "$t")" > ".venv/.frameai-$t"
     done
     case " $tiers " in *" voice "*) [ -f core/tts/kokoro-v1.0.onnx ] && [ -f core/tts/voices-v1.0.bin ] || sh tools/fetch.sh voice ;; esac
     ;;
@@ -135,7 +144,7 @@ command -v uv >/dev/null || find_py >/dev/null || miss="$miss python3.11+(or uv)
 [ -n "$miss" ] && echo "! missing:$miss"
 # packages never installed, or installed from a package.json or requirements file that has changed since (a marker is there)
 if ! { node_ok && py_ok core; }; then
-  if [ -f "$LIB/node_modules/.clauvid-ok" ] || [ -f "$LIB/.venv/.clauvid-core" ]; then
+  if [ -f "$LIB/node_modules/.frameai-ok" ] || [ -f "$LIB/.venv/.frameai-core" ] || [ -f "$LIB/node_modules/.clauvid-ok" ] || [ -f "$LIB/.venv/.clauvid-core" ]; then
     echo "! packages changed: run 'sh setup.sh deps' to update them before the next render"
   else echo "! packages not installed yet: run 'sh setup.sh deps' (a few minutes) before the first render"; fi
 fi

@@ -14,7 +14,7 @@ import hashlib, json, os, sys, urllib.request, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DEMO = os.path.dirname(os.path.dirname(HERE))
 SRC = os.path.join(DEMO, 'sources', 'candidates')
-UA = 'Clauvid-demo-fetch/1.0 (https://github.com/aspirence/clauvid; library demo rebuild)'
+UA = 'frameAI-demo-fetch/1.0 (https://github.com/aspirence/frameAI; library demo rebuild)'
 
 def sha256(p):
     h = hashlib.sha256()

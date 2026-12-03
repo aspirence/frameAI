@@ -1,6 +1,6 @@
 """Look up size, licence, author and description for several Commons files at once (fewer requests, avoids 429). Usage: python3 cinfo.py titles.txt"""
 import json, sys, time, re, urllib.request, urllib.parse
-UA = "clauvid/1.0 (https://github.com/aspirence/clauvid)"
+UA = "frameai/1.0 (https://github.com/aspirence/frameAI)"
 titles = [l.strip() for l in open(sys.argv[1]) if l.strip()]
 g = lambda m, k: re.sub("<[^>]+>", "", m.get(k, {}).get("value", "")).strip()
 for i in range(0, len(titles), 40):

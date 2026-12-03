@@ -1,6 +1,6 @@
-The Butterfly (蝴蝶) — Crayon World 3D (Clauvid)
-Style and demo by 2nd1st (LEOYUN, https://github.com/2nd1st), contributed to Clauvid in pull request #17.
-Sign-off in the film: 2nd1st × Clauvid × Claude Opus 5.5.
+The Butterfly (蝴蝶) — Crayon World 3D (frameAI)
+Style and demo by 2nd1st (LEOYUN, https://github.com/2nd1st), contributed to frameAI in pull request #17.
+Sign-off in the film: 2nd1st × frameAI × Claude Opus 5.5.
 
 IMAGES, FOOTAGE, MODELS
 - None. The world is built from three.js primitives in film.js and redrawn in crayon by code (engine/npr.js, engine/crayon.js,

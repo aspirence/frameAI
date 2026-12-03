@@ -499,7 +499,7 @@ function drawS1(t){
   text('Six, they say.',116,478+16*(1-an),{size:84,w:600,track:-2,col:sig,a:an});
   // sign-off (?sign=1, in the last 2.5 s of S1): set like the small header at the top left, placed at the top right
   if(QS.get('sign')){ const sa=eo3(seg(t,7.4,7.8));
-    text('Clauvid × Claude Opus 5.5',1800,118-10*(1-sa),{size:28,w:500,col:C.mute,align:'right',track:1,a:sa}); }
+    text('frameAI × Claude Opus 5.5',1800,118-10*(1-sa),{size:28,w:500,col:C.mute,align:'right',track:1,a:sa}); }
 
   // system line: drawn from left to right
   const lx0=200, lx1=1720, ld=eio3(seg(t,0,.85));

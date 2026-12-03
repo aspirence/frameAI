@@ -1,6 +1,6 @@
 Tabletop App Flythrough 桌面卡片穿梭 — demo film 叮之前 · Before the Ding
 
-Code: written for this film. src/post.js depth-of-field shaders are adapted from the Clauvid library (core/three/post.js, MIT, Clauvid).
+Code: written for this film. src/post.js depth-of-field shaders are adapted from the frameAI library (core/three/post.js, MIT, frameAI).
 The page contract, renderer, reading-time check, TTS and speech-check wrappers, sampler and procedural foley helpers come from the library's core/ (MIT).
 three.js (MIT), loaded from the library's node_modules.
 

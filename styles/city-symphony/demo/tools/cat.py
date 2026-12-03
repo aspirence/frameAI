@@ -1,6 +1,6 @@
 """List Commons category members (with 429 back-off): python3 -I tools/cat.py "Category:X" [file|subcat] """
 import json, sys, time, urllib.request, urllib.parse
-UA = "clauvid/1.0 (https://github.com/aspirence/clauvid)"
+UA = "frameai/1.0 (https://github.com/aspirence/frameAI)"
 def get(params):
     q = urllib.parse.urlencode({**params, "format": "json"})
     for k in range(6):

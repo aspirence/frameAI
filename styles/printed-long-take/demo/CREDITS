@@ -1,4 +1,4 @@
-Thirty-Three Cranes (三十三只) — Scratchboard Long Take 刮版画长镜头 (Clauvid) · Clauvid × Claude Opus 5.5
+Thirty-Three Cranes (三十三只) — Scratchboard Long Take 刮版画长镜头 (frameAI) · frameAI × Claude Opus 5.5
 
 A film about a real place and real counts (see FACTS.md). No photographs, footage, scans, maps, 3D models or AI-generated
 images: the valley, river, bridge, trees, cranes, sky, board and paper are drawn in code (world.js, look.js, textures.js,
@@ -22,7 +22,7 @@ MUSIC & SOUND
   (Versilian Studios). Downloaded with sh tools/fetch.sh instruments vsco2ce | vcsl.
 
 CODE
-- Rendering, speech, sampler and mastering tools from Clauvid (MIT), used from the library. three.js (MIT).
+- Rendering, speech, sampler and mastering tools from frameAI (MIT), used from the library. three.js (MIT).
 
 FACTS
 - Every number and claim on screen and in the narration, with its source and quoted wording: FACTS.md.
