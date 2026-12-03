@@ -25,10 +25,12 @@ if [ -z "$FRAMEAI_REPO" ]; then
 fi
 REPO=${FRAMEAI_REPO:-https://github.com/aspirence/frameAI.git}
 
-# 1. Which library: $FRAMEAI_HOME, else the clone we are standing in, else ~/frameai
+# 1. Which library: $FRAMEAI_HOME, else the clone we are standing in, else the clone this script is in
+#    (e.g. a library downloaded into a chat's workspace, run from outside it), else ~/frameai
 is_lib() { [ -f "$1/AGENTS.md" ] && [ -d "$1/core/render" ]; }
 if [ -n "$FRAMEAI_HOME" ]; then LIB=$FRAMEAI_HOME
 elif top=$(git rev-parse --show-toplevel 2>/dev/null) && is_lib "$top"; then LIB=$top
+elif top=$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null) && is_lib "$top"; then LIB=$top
 else LIB=$HOME/frameai
   # a library downloaded before the rename stays where it is
   [ -d "$LIB" ] || ! is_lib "$HOME/clauvid" || LIB=$HOME/clauvid
