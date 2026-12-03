@@ -48,12 +48,22 @@ apply_sparse() {
   sparse set --no-cone "$@" 2>/dev/null || git -C "$LIB" sparse-checkout disable || true
 }
 
-# our own clone: marked frameai.managed (clauvid.managed before the rename)
-managed() { [ "$(git -C "$1" config --get frameai.managed 2>/dev/null)" = true ] || [ "$(git -C "$1" config --get clauvid.managed 2>/dev/null)" = true ]; }
+# our own clone: marked frameai.managed (clauvid.managed before the rename), or cloned from a subscriber's
+# fps.video address (git clone https://fps.video/git/<key>/frameai.git, as the fps.video prompt does)
+key_url() { case $1 in */git/*/frameai.git) return 0 ;; *) return 1 ;; esac; }
+managed() {
+  [ "$(git -C "$1" config --get frameai.managed 2>/dev/null)" = true ] || [ "$(git -C "$1" config --get clauvid.managed 2>/dev/null)" = true ] ||
+    key_url "$(git -C "$1" remote get-url origin 2>/dev/null)"
+}
 if managed "$LIB"; then
   git -C "$LIB" config frameai.managed true
-  # our own clone (nothing of the user's lives in it): match main, whatever happened upstream
-  [ "$(git -C "$LIB" remote get-url origin 2>/dev/null)" = "$REPO" ] || git -C "$LIB" remote set-url origin "$REPO"
+  # our own clone (nothing of the user's lives in it): match main, whatever happened upstream. Its address changes only
+  # to one that was given or found (FRAMEAI_REPO, the plugin's marketplace: e.g. after a new key), never from a
+  # subscriber's fps.video address to the GitHub default, which they can't read.
+  cur=$(git -C "$LIB" remote get-url origin 2>/dev/null || true)
+  if [ -n "$FRAMEAI_REPO" ] || ! key_url "$cur"; then
+    [ "$cur" = "$REPO" ] || git -C "$LIB" remote set-url origin "$REPO" 2>/dev/null || git -C "$LIB" remote add origin "$REPO"
+  fi
   if err=$(git -C "$LIB" fetch --quiet --depth 1 origin main 2>&1 && git -C "$LIB" reset --quiet --hard FETCH_HEAD 2>&1); then apply_sparse
   else echo "! could not update $LIB (offline?); using the local copy. git: $err" | head -3; fi
 elif ! is_lib "$LIB"; then
