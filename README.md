@@ -27,7 +27,7 @@ Restart Claude Code, then ask for a film. On first use the skill downloads the l
 
 ```sh
 git clone https://github.com/aspirence/frameAI.git
-cd frameai
+cd frameAI
 claude
 ```
 
