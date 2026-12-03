@@ -14,27 +14,32 @@ MIT licensed: see [LICENSE](LICENSE).
 
 ## Use it in Claude Code
 
-**Option A: as a plugin (use from any folder).** In your terminal:
+frameAI is for [fps.video](https://fps.video/frameai) subscribers. Your prompt at fps.video/frameai (signed in) does all of this
+for you: paste it into Claude Code or a Claude chat.
+
+**In Claude Code (or the Claude desktop app with a folder added): the plugin, from your fps.video address**
 
 ```sh
-claude plugin marketplace add aspirence/frameAI
+claude plugin marketplace add https://fps.video/git/<your key>/frameai.git
 claude plugin install frameai@frameai
 ```
 
-Restart Claude Code, then ask for a film. On first use the skill downloads the library to `~/frameai` (override with `FRAMEAI_HOME`);
-it updates itself from GitHub each time.
+Restart Claude Code, then ask for a film. On first use the skill downloads the library to `~/frameai` from the same address
+(override with `FRAMEAI_HOME`); it updates itself while your subscription is active.
 
-**Option B: clone and run Claude inside it**
+**In a Claude chat (web or desktop app): the frameAI connector, added once**
+
+In Claude: Settings → Connectors → Add custom connector, named frameAI, with the URL `https://fps.video/mcp/<your key>`.
+Then ask any chat for a frameAI video. Claude checks your plan (you confirm it on fps.video once every 24 hours),
+downloads frameAI into its workspace and makes the video there.
+
+**Or clone this repo and run Claude inside it** (needs access to this GitHub repo)
 
 ```sh
 git clone https://github.com/aspirence/frameAI.git
 cd frameAI
 claude
 ```
-
-**In a Claude chat** (web or desktop app): ask Claude to clone `https://github.com/aspirence/frameAI.git` into its workspace, read
-`plugin/skills/frameai/SKILL.md` and follow it. It renders in its own cloud workspace, so keep films short. Subscribers get a ready-made
-prompt at [fps.video/frameai](https://fps.video/frameai).
 
 Films go into their own project folder; never edit `core/` or `styles/` for a film.
 
