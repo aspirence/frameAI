@@ -19,6 +19,8 @@
 # Colour: by default exactly as before (keeps the yuvj420p full range / bt470bg tags that video.mjs outputs); FRAMEAI_COLOR=bt709 switches to standard yuv420p limited range / bt709 (picture values differ by ±3 at most, but there's a slight colour difference from older films).
 # awk prints and reads decimals the way the locale says: under de_DE or fr_FR macOS awk writes 0,8318, and a comma splits an ffmpeg filter graph
 LC_ALL=C; export LC_ALL
+# ffmpeg 7+ and ffprobe that setup.sh deps installed into the library where they couldn't be installed the usual way (a Claude chat's sandbox): first on PATH
+TOOLS_BIN=$(cd "$(dirname "$0")/../.." 2>/dev/null && pwd)/.frameai-tools/bin; [ ! -d "$TOOLS_BIN" ] || PATH="$TOOLS_BIN:$PATH"
 die() { echo "mux.sh: $*" >&2; exit 1; }
 V="$1"; A="$2"; O="$3"; FPS="${4:-24}"; GR="${5:-2}"
 [ -n "$V" ] && [ -n "$A" ] && [ -n "$O" ] || die "usage: sh core/render/mux.sh video.mp4 mix.wav out.mp4 [fps=24] [grain=2]"

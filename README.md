@@ -17,7 +17,7 @@ MIT licensed: see [LICENSE](LICENSE).
 frameAI is for [fps.video](https://fps.video/frameai) subscribers. Your prompt at fps.video/frameai (signed in) does all of this
 for you: paste it into Claude Code or a Claude chat.
 
-**In Claude Code (or the Claude desktop app with a folder added): the plugin, from your fps.video address**
+**In Claude Code: the plugin, from your fps.video address**
 
 ```sh
 claude plugin marketplace add https://fps.video/git/<your key>/frameai.git
@@ -27,13 +27,18 @@ claude plugin install frameai@frameai
 Restart Claude Code, then ask for a film. On first use the skill downloads the library to `~/frameai` from the same address
 (override with `FRAMEAI_HOME`); it updates itself while your subscription is active.
 
-**In a Claude chat (web or desktop app): the frameAI plugin, added once**
+**In a Claude chat (web, desktop app or phone): just paste your prompt**
 
-In Claude: Customize → Plugins → add the marketplace `aspirence/frameai-plugin`, install frameAI, and press Connect to sign in
-with your fps.video account. (Or only the connector: Settings → Connectors → Add custom connector, URL `https://fps.video/mcp`.)
-Then ask any chat for a frameAI video. Each time, Claude checks your plan with fps.video, downloads frameAI into its workspace
-with a one-hour read-only link, and makes the video there. If something doesn't work, ask Claude to check frameAI: it goes
-through the setup step by step and tells you the one thing to change.
+Claude does everything in its own sandbox in the cloud, not on your computer. It opens your fps.video address
+(`https://fps.video/frameai/chat/<your key>`, in the prompt) with its web fetch tool, which checks your plan and gives it a
+GitHub download line that works for an hour; then it downloads frameAI into its sandbox, sets it up (where the browser or ffmpeg
+can't be downloaded there, `setup.sh deps` installs frameAI's own from npm and PyPI), makes the video and hands you the MP4. If
+Claude can't open the address, it tells you the one setting to change (turn on web search, or let code reach fps.video).
+
+You can also add the frameAI plugin once (Customize → Plugins → marketplace `aspirence/frameai-plugin`, then Connect to sign in
+with your fps.video account; or only the connector: Settings → Connectors → Add custom connector, URL `https://fps.video/mcp`).
+Then any chat can set up frameAI without the prompt, and if something doesn't work, ask Claude to check frameAI: it goes through
+the setup step by step and tells you the one thing to change.
 
 **Or clone this repo and run Claude inside it** (needs access to this GitHub repo)
 
@@ -237,7 +242,7 @@ Add a length, a narrator, your own photos or music if you like.
 
 ```sh
 sh plugin/skills/frameai/scripts/setup.sh            # checks Node 20+, ffmpeg 7+, Python 3.11+ and what's installed
-sh plugin/skills/frameai/scripts/setup.sh deps       # install core packages (a few minutes the first time)
+sh plugin/skills/frameai/scripts/setup.sh deps       # install core packages, and the browser and ffmpeg if they're missing (a few minutes the first time)
 sh plugin/skills/frameai/scripts/setup.sh deps voice music   # only when a film needs narration or music
 ```
 

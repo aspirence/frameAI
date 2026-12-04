@@ -1,9 +1,18 @@
 // Launch arguments for headless Chrome. Finding the browser itself is left to playwright, matched to its version (the chromium-headless-shell installed by npm run);
 // to use a different executable: PLAYWRIGHT_CHROME=/path/to/chrome-headless-shell
-// GPU: on macOS, Metal explicitly (on newer headless-shell, --use-angle=gl falls back to SwiftShader software rendering, ~6x slower);
-//      other systems get no forced backend. FRAMEAI_ANGLE=metal|gl|vulkan|swiftshader… overrides it; FRAMEAI_ANGLE=default means don't pass --use-angle.
-export const EXE = process.env.PLAYWRIGHT_CHROME || undefined;   // undefined = let playwright find it
-const angle = process.env.FRAMEAI_ANGLE || process.env.CLAUVID_ANGLE || (process.platform === 'darwin' ? 'metal' : 'default');
+// Where that browser or ffmpeg can't be downloaded (a Claude chat's sandbox reaches package registries and GitHub only), `setup.sh deps` puts the
+// library's own in .frameai-tools/bin: chrome (a Chromium from npm, made for machines without a GPU), ffmpeg 7+ and ffprobe. That folder comes
+// first on PATH for every render (video.mjs runs ffmpeg), and its chrome is used when PLAYWRIGHT_CHROME isn't set.
+// GPU: on macOS, Metal explicitly (on newer headless-shell, --use-angle=gl falls back to SwiftShader software rendering, ~6x slower); with the
+//      library's own chrome, SwiftShader (there's no GPU); other systems get no forced backend. FRAMEAI_ANGLE=metal|gl|vulkan|swiftshader… overrides
+//      it; FRAMEAI_ANGLE=default means don't pass --use-angle.
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const TOOLS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.frameai-tools/bin');
+if (fs.existsSync(TOOLS)) process.env.PATH = TOOLS + path.delimiter + (process.env.PATH || '');
+const OWN = path.join(TOOLS, 'chrome');   // a link to where npm's Chromium unpacked itself (/tmp): existsSync is false once that's cleared
+const own = !process.env.PLAYWRIGHT_CHROME && fs.existsSync(OWN);
+export const EXE = process.env.PLAYWRIGHT_CHROME || (own ? OWN : undefined);   // undefined = let playwright find it
+const angle = process.env.FRAMEAI_ANGLE || process.env.CLAUVID_ANGLE || (process.platform === 'darwin' ? 'metal' : own ? 'swiftshader' : 'default');
 export const ARGS = [...(angle === 'default' ? [] : [`--use-angle=${angle}`]), '--enable-gpu', '--ignore-gpu-blocklist', '--font-render-hinting=none', '--force-color-profile=srgb'];
 
 // A lost WebGL context leaves the page alive but no longer drawing: the frames come out blank and the render would still
