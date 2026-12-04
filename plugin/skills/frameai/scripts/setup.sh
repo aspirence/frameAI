@@ -204,9 +204,9 @@ case "$1" in
       else .venv/bin/python -m pip install --quiet --disable-pip-version-check -r "$(req "$t")"; fi
       pysig "$(req "$t")" > ".venv/.frameai-$t"
     done
-    case " $tiers " in *" voice "*) [ -f core/tts/kokoro-v1.0.onnx ] && [ -f core/tts/voices-v1.0.bin ] || sh tools/fetch.sh voice ;; esac
-    # Last, the tools that can't always be installed the usual way: a failure stops deps only once everything else is in place
+    # Last, the downloads and tools that can't always be had the usual way: a failure stops deps only once everything else is in place
     ready=true
+    case " $tiers " in *" voice "*) [ -f core/tts/kokoro-v1.0.onnx ] && [ -f core/tts/voices-v1.0.bin ] || sh tools/fetch.sh voice || ready=false ;; esac
     need_browser || ready=false
     need_ffmpeg || ready=false
     $ready || exit 1

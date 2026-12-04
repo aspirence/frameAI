@@ -3,9 +3,21 @@
  "tag": "assets",
  "packs": {
   "voice": {
-   "file": "voice-2.tar",
-   "size": 353771520,
-   "sha256": "7e03348a29f21405269e9db9456d81e0e27e8a9ac5ba3509fc4720702e0c26ea"
+   "note": "Kokoro v1.0 (Apache-2.0) from kokoro-onnx's own release, not the assets release",
+   "files": [
+    {
+     "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+     "to": "core/tts/kokoro-v1.0.onnx",
+     "size": 325532387,
+     "sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5"
+    },
+    {
+     "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+     "to": "core/tts/voices-v1.0.bin",
+     "size": 28214398,
+     "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    }
+   ]
   },
   "hdri": {
    "file": "hdri.tar",
