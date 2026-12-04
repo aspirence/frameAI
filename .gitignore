@@ -1,6 +1,8 @@
 node_modules/
 .venv/
 .frameai-deps.lock/
+# the browser, ffmpeg and ffprobe setup.sh deps installs where they can't be installed the usual way
+.frameai-tools/
 __pycache__/
 .DS_Store
 # Models and large assets (the docs say where to download them)

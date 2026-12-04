@@ -2,10 +2,11 @@
 # frameAI skill: find or install the style library, then print its path.
 #   sh setup.sh                    library ready? (clone on first run, update later) → which package tiers are installed, LIB=<path>
 #   sh setup.sh deps [voice] [music]
-#                                  install packages: core = Node packages, headless browser, Python core tier;
-#                                  voice = TTS and speech check (+ the English voice model); music = pluck.py (numba)
+#                                  install packages: core = Node packages, Python core tier, headless browser (and ffmpeg 7+ and
+#                                  ffprobe where they're missing: see need_ffmpeg); voice = TTS and speech check (+ the English
+#                                  voice model); music = pluck.py (numba)
 #   sh setup.sh demo <slug>        add one style's demo source and poster to the library (reference only)
-#   sh setup.sh doctor             when something doesn't work: checks git, GitHub, updates, Node, ffmpeg, Python, packages and
+#   sh setup.sh doctor             when something doesn't work: checks git, GitHub, updates, Node, ffmpeg, ffprobe, Python, packages and
 #                                  the renderer's browser (it starts and draws), in that order, with a FIX line for each problem
 # The library is a sparse clone of the main branch: guides, core/ tools and every STYLE.md. Big assets: tools/fetch.sh.
 # FRAMEAI_HOME = where the library lives (default: the clone you stand in, else ~/frameai).
@@ -80,6 +81,13 @@ elif ! is_lib "$LIB"; then
 fi
 LIB=$(cd "$LIB" && pwd -P)
 
+# Where the renderer's browser, ffmpeg 7+ or ffprobe can't be installed the usual way (a Claude chat's sandbox reaches package
+# registries and GitHub only), deps puts the library's own in $TOOLS/bin. Renders put that folder first on PATH (core/render/browser.mjs,
+# mux.sh), and so does everything below. SYS_PATH is PATH without it, to see whether the system has its own.
+TOOLS=$LIB/.frameai-tools
+SYS_PATH=$PATH
+[ ! -d "$TOOLS/bin" ] || { PATH="$TOOLS/bin:$PATH"; export PATH; }
+
 # Installed packages are tracked by content: a marker holds a checksum of the files they came from (and the Python
 # version), so a changed package.json or requirements file triggers a reinstall.
 sig() { cat "$@" 2>/dev/null | cksum | cut -d' ' -f1; }
@@ -118,6 +126,56 @@ lock_deps() {
   trap 'rm -rf "$lock"' EXIT; trap 'exit 1' INT TERM HUP
 }
 
+ffmajor() { "$1" -version 2>/dev/null | sed -n '1s/^ffmpeg version n\{0,1\}\([0-9][0-9]*\)\..*/\1/p'; }
+on_linux() { [ "$(uname -s 2>/dev/null)" = Linux ]; }
+on_windows() { case $(uname -s 2>/dev/null) in MINGW*|MSYS*|CYGWIN*) return 0 ;; esac; return 1; }
+# into the library's venv (uv when there is one)
+vpip() { if command -v uv >/dev/null; then uv pip install --quiet --python "$upy" "$@"; else .venv/bin/python -m pip install --quiet --disable-pip-version-check "$@"; fi; }
+
+# The renderer's browser: playwright's download (matched to its version), else on Linux a Chromium from npm (@sparticuz/chromium:
+# made for servers without a GPU, and inside the npm package itself, so it installs wherever npm works). PLAYWRIGHT_CHROME wins.
+need_browser() {
+  if [ -n "$PLAYWRIGHT_CHROME" ] && [ -x "$PLAYWRIGHT_CHROME" ]; then echo "browser: $PLAYWRIGHT_CHROME"; return 0; fi
+  if [ -x "$TOOLS/bin/chrome" ]; then echo "browser: frameAI's own Chromium from npm (WebGL runs in software)"; return 0; fi
+  log=$lock/browser.log
+  if node node_modules/playwright-core/cli.js install chromium-headless-shell >"$log" 2>&1; then echo "browser: ready"; return 0; fi
+  why=$(grep -m1 -o 'server returned code [0-9]*\|ENOTFOUND\|EAI_AGAIN\|ECONNREFUSED\|ETIMEDOUT' "$log" || echo "download failed")
+  if on_linux; then
+    echo "! the renderer's browser can't be downloaded here ($why): installing a Chromium from npm instead"
+    mkdir -p "$TOOLS/bin" &&
+      npm install --prefix "$TOOLS/chromium" --no-audit --no-fund --loglevel=error '@sparticuz/chromium@^158' >/dev/null &&
+      exe=$(cd "$TOOLS/chromium" && node --input-type=module -e 'const { default: c } = await import("@sparticuz/chromium"); console.log(await c.executablePath());' 2>/dev/null | tail -1) &&
+      [ -n "$exe" ] && [ -x "$exe" ] && ln -sf "$exe" "$TOOLS/bin/chrome" &&
+      { echo "browser: frameAI's own Chromium from npm (WebGL runs in software)"; return 0; }
+  fi
+  tail -3 "$log"
+  echo "✗ no browser for rendering: its download failed ($why). Set PLAYWRIGHT_CHROME to a Chromium and run deps again."
+  return 1
+}
+
+# ffmpeg 7+ and ffprobe (mux.sh adds the sound with them): the system's when it has them, else frameAI's own, from PyPI
+# (imageio-ffmpeg carries a static ffmpeg) and npm (@ffprobe-installer/ffprobe). Windows: installing them stays up to the user.
+need_ffmpeg() {
+  f=$(PATH=$SYS_PATH; command -v ffmpeg 2>/dev/null || true); v=""; [ -z "$f" ] || v=$(ffmajor "$f")
+  if [ -n "$f" ] && { [ -z "$v" ] || [ "$v" -ge 7 ]; }; then rm -f "$TOOLS/bin/ffmpeg"
+  elif [ -x "$TOOLS/bin/ffmpeg" ] || on_windows; then :
+  else
+    echo "! ffmpeg 7+ isn't installed here$([ -z "$v" ] || echo " (found $v.x)"): installing frameAI's own from PyPI (imageio-ffmpeg)"
+    { mkdir -p "$TOOLS/bin" && vpip imageio-ffmpeg &&
+      ff=$(.venv/bin/python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())' 2>/dev/null) && [ -x "$ff" ] && ln -sf "$ff" "$TOOLS/bin/ffmpeg"; } ||
+      { echo "✗ couldn't install ffmpeg: install ffmpeg 7 or newer (macOS: brew install ffmpeg; Linux: a static build)"; return 1; }
+    echo "ffmpeg: $("$TOOLS/bin/ffmpeg" -version 2>/dev/null | sed -n '1s/^ffmpeg version \([^ ]*\).*/\1/p') (frameAI's own)"
+  fi
+  if (PATH=$SYS_PATH; command -v ffprobe >/dev/null 2>&1); then rm -f "$TOOLS/bin/ffprobe"
+  elif [ -x "$TOOLS/bin/ffprobe" ] || on_windows; then :
+  else
+    echo "! ffprobe isn't installed here: installing frameAI's own from npm (@ffprobe-installer/ffprobe)"
+    { mkdir -p "$TOOLS/bin" && npm install --prefix "$TOOLS/ffprobe" --no-audit --no-fund --loglevel=error @ffprobe-installer/ffprobe >/dev/null &&
+      fp=$(cd "$TOOLS/ffprobe" && node -e 'console.log(require("@ffprobe-installer/ffprobe").path)' 2>/dev/null) && [ -x "$fp" ] && ln -sf "$fp" "$TOOLS/bin/ffprobe"; } ||
+      { echo "✗ couldn't install ffprobe: install ffmpeg (ffprobe comes with it)"; return 1; }
+  fi
+}
+
 case "$1" in
   deps)
     shift; tiers=core
@@ -129,11 +187,6 @@ case "$1" in
       # npm may rewrite package-lock.json; in our own clone put it back, so the checksum stays the same
       managed . && git checkout -q -- package.json package-lock.json 2>/dev/null || true
       sig package.json package-lock.json > node_modules/.frameai-ok
-    fi
-    # the renderer's browser (a no-op when present); PLAYWRIGHT_CHROME = use that one instead (e.g. where it can't be downloaded)
-    if [ -n "$PLAYWRIGHT_CHROME" ] && [ -x "$PLAYWRIGHT_CHROME" ]; then echo "browser: $PLAYWRIGHT_CHROME"
-    else node node_modules/playwright-core/cli.js install chromium-headless-shell ||
-      { echo "✗ couldn't download the renderer's browser: set PLAYWRIGHT_CHROME to a Chromium (see SKILL.md, cloud workspace) and run deps again"; exit 1; }
     fi
     # a venv whose Python is gone (after a Python upgrade) can't be repaired in place: make it again
     win_shim
@@ -152,6 +205,13 @@ case "$1" in
       pysig "$(req "$t")" > ".venv/.frameai-$t"
     done
     case " $tiers " in *" voice "*) [ -f core/tts/kokoro-v1.0.onnx ] && [ -f core/tts/voices-v1.0.bin ] || sh tools/fetch.sh voice ;; esac
+    # Last, the tools that can't always be installed the usual way: a failure stops deps only once everything else is in place
+    ready=true
+    need_browser || ready=false
+    need_ffmpeg || ready=false
+    $ready || exit 1
+    # the report below sees what was just installed
+    [ ! -d "$TOOLS/bin" ] || { PATH="$TOOLS/bin:$SYS_PATH"; export PATH; }
     ;;
   demo)
     [ -n "$2" ] && [ -f "$LIB/styles/$2/STYLE.md" ] || { echo "usage: sh setup.sh demo <slug>  (slugs: $LIB/styles/README.md)"; exit 1; }
@@ -181,7 +241,9 @@ case "$1" in
     else bad "Node 20+ not found$(command -v node >/dev/null && echo " (found $(node -v))")" "install Node 20 or newer (https://nodejs.org, or your package manager)"; fi
     ffv=$(ffmpeg -version 2>/dev/null | sed -n '1s/^ffmpeg version n\{0,1\}\([0-9][0-9]*\)\..*/\1/p')
     if command -v ffmpeg >/dev/null && { [ -z "$ffv" ] || [ "$ffv" -ge 7 ]; }; then good "ffmpeg ${ffv:-(version unknown)}"
-    else bad "ffmpeg 7+ not found$( [ -n "$ffv" ] && echo " (found $ffv.x)")" "macOS: brew install ffmpeg; Linux: a static build or your package manager. In a cloud workspace: pip install imageio-ffmpeg and put its binary on PATH as ffmpeg (SKILL.md)"; fi
+    else bad "ffmpeg 7+ not found$( [ -n "$ffv" ] && echo " (found $ffv.x)")" "$me deps installs frameAI's own (from PyPI); or install ffmpeg 7+ yourself (macOS: brew install ffmpeg; Linux: a static build)"; fi
+    if command -v ffprobe >/dev/null; then good "ffprobe"
+    else bad "ffprobe not found (adding sound needs it)" "$me deps installs frameAI's own (from npm); or install ffmpeg, which comes with it"; fi
     if command -v uv >/dev/null; then good "uv $(uv --version 2>/dev/null | cut -d' ' -f2) (fetches Python itself)"
     elif py=$(find_py); then good "python $("$py" -V 2>&1 | cut -d' ' -f2)"
     else bad "Python 3.11+ not found" "install Python 3.11 or newer, or uv (https://docs.astral.sh/uv/)"; fi
@@ -208,7 +270,7 @@ case "$1" in
       case $out in
         "gl "*) good "the renderer's browser starts; WebGL: ${out#gl }" ;;
         nogl) bad "the renderer's browser starts but has no WebGL (3D styles would render blank)" "render with FRAMEAI_ANGLE=swiftshader (software rendering: slower, fine for short films)" ;;
-        *) bad "the renderer's browser can't start: $out" "$me deps downloads it; where it can't, use @sparticuz/chromium and set PLAYWRIGHT_CHROME (SKILL.md, cloud workspace)" ;;
+        *) bad "the renderer's browser can't start: $out" "$me deps (it downloads the browser, or on Linux installs a Chromium from npm where downloads are limited); or set PLAYWRIGHT_CHROME to a Chromium" ;;
       esac
     else bad "the renderer's browser isn't installed" "$me deps"; fi
     echo "LIB=$LIB"
