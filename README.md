@@ -31,9 +31,10 @@ Restart Claude Code, then ask for a film. On first use the skill downloads the l
 
 Claude does everything in its own sandbox in the cloud, not on your computer. It opens your fps.video address
 (`https://fps.video/frameai/chat/<your key>`, in the prompt) with its web fetch tool, which checks your plan and gives it a
-GitHub download line that works for an hour; then it downloads frameAI into its sandbox, sets it up (where the browser or ffmpeg
-can't be downloaded there, `setup.sh deps` installs frameAI's own from npm and PyPI), makes the video and hands you the MP4. If
-Claude can't open the address, it tells you the one setting to change (turn on web search, or let code reach fps.video).
+GitHub download line that works for an hour; then it downloads frameAI into its sandbox and asks what you want (see below).
+Once you've agreed on the plan, it sets frameAI up (where the browser or ffmpeg can't be downloaded there, `setup.sh deps` installs
+frameAI's own from npm and PyPI), makes the video and hands you the MP4. If Claude can't open the address, it tells you the one
+setting to change (turn on web search, or let code reach fps.video).
 
 You can also add the frameAI plugin once (Customize → Plugins → marketplace `aspirence/frameai-plugin`, then Connect to sign in
 with your fps.video account; or only the connector: Settings → Connectors → Add custom connector, URL `https://fps.video/mcp`).
@@ -57,7 +58,9 @@ Make a 45-second film in the Under the Microscope style about how our skin-care 
 ```
 
 All styles are listed under [The styles](#the-styles).
-Add a length, a narrator, your own photos or music if you like.
+Add a length, a narrator, your own photos or music if you like. Before it makes anything, Claude asks about whatever you left out
+(the story, length and format, language, style, voice, music, the ending), then shows you the plan and script, and renders only
+once you say go.
 
 ## The styles
 
