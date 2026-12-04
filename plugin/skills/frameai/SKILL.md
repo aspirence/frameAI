@@ -8,16 +8,44 @@ description: Make a short film entirely in code (HTML/canvas/three.js rendered t
 frameAI is a library of film styles. Each style lives in `styles/<slug>/`: `style.json` (name, category, what it suits, demo film
 length) and `demo/` (working reference code for that look). The shared toolkit is in `core/` (render, TTS, SFX, mix).
 
+The user decides what the film is. Ask before you make anything, agree on the plan before you render, and don't fill a gap with a
+choice they haven't seen.
+
 1. Run `sh plugin/skills/frameai/scripts/setup.sh` from the library root (installed as a Claude Code plugin, run `sh scripts/setup.sh` from
    this skill's base directory: the first run downloads the library to `~/frameai`). It reports missing system tools (Node 20+, ffmpeg 7+,
-   Python 3.11+) and prints `LIB=<path>`: work from that folder. Run `... setup.sh deps` once to install packages; add `voice` or `music`
-   only if the film needs them.
-2. Ask the user for the topic, length, language and any material of their own (voice, music, photos, logos). If they have not picked a style,
-   list a few from `styles/*/style.json` that fit their topic.
-3. Work in a new project folder (never inside `styles/` or `core/`). Write a short treatment (story, structure, shots) from the user's topic,
-   then read the chosen style's `demo/` code only to learn how the look is built; do not reuse the demo's story.
-4. Build the film, render it with the tools in `core/render/`, add voice/sfx from `core/tts/` and `core/audio/`, mux with `core/render/mux.sh`,
-   then watch stills of the result and fix problems before delivering.
+   Python 3.11+) and prints `LIB=<path>`: work from that folder.
+2. **Ask first, and wait.** Before you write a script, install packages or render anything, ask the user about each point below that
+   their request hasn't settled, in one short numbered list, then stop until they answer. Say back what they already told you, so they can
+   correct it, and give a suggestion with each question, so that "go with your suggestions" is a real answer. If their request settles
+   everything, go straight to the plan (step 3).
+   - **Story:** what it's about, the one thing viewers should take away, and who it's for; facts, names, numbers or sources it must
+     use, and anything to leave out.
+   - **Length and format:** how long, and where it will be shown: 16:9 (YouTube, a website, a slide), 9:16 (Reels, Shorts, TikTok)
+     or 1:1 (a feed).
+   - **Language:** of the narration and of the on-screen text (they can differ), and whether to add subtitles.
+   - **Style:** unless they named one, suggest three or four from `styles/*/style.json` that suit the topic, each with its name and a
+     few words from its `line` and `uses`. Leave out styles whose `needs` you can't meet (`image-generation`).
+   - **Voice:** narration or none; a woman's or a man's voice, the accent and the pace; or a recording of their own.
+   - **Music and sound:** music or none, and its mood; sound effects or none.
+   - **Their own material:** a script, a logo, photos, brand colours or fonts, music; ask them to attach the files.
+   - **Ending:** a last line, a call to action, a website or handle on the final frame.
+
+   Offer narration only in a language a voice here can speak. The offline voice, `core/tts/tts.py` (Kokoro), speaks American English
+   (voices `af_`, `am_`; `"lang"` en-us), British English (`bf_`, `bm_`; en-gb), Spanish (`e`; es), French (`f`; fr-fr), Hindi
+   (`h`; hi), Italian (`i`; it), Brazilian Portuguese (`p`; pt-br) and Mandarin (`z`; cmn), and Japanese (`j`; ja) only written in
+   kana: it can't read kanji. `core/tts/tts_zh.py` uses Microsoft's online voices, which a cloud sandbox usually can't reach.
+3. **Agree on the plan.** Work in a new project folder (never inside `styles/` or `core/`). From their answers, write the plan: title,
+   length, format, style, language, voice and music, then the script scene by scene (what's on screen, the narration, the on-screen
+   text). Read the chosen style's `demo/` code only to learn how the look is built; don't reuse the demo's story. Show the user the
+   plan and ask about each choice in it they didn't make: a fact you couldn't check, a legend or tradition and how to tell it, a name
+   or number you'd otherwise invent, anything sensitive. Change it until they say go, and render nothing before that.
+4. Once they say go, run `... setup.sh deps` (once), adding `voice` or `music` if the film needs them. Build the film, render it with
+   the tools in `core/render/`, add voice/sfx from `core/tts/` and `core/audio/`, mux with `core/render/mux.sh`, then watch stills of
+   the result and fix problems before delivering. If something would make the film differ from the plan (a fact turns out wrong, a
+   voice isn't available, the script runs long), ask before you change it. A workaround that leaves the film as planned, such as a
+   tool installed another way, needs no question: mention it when you deliver.
+5. Deliver the film you agreed on, with a line on what it is (length, format, style, language) and on anything that had to differ
+   from the plan, and why. (In a run with no one to answer, use your suggestions and list them here.)
 
 **In a cloud workspace** (a Claude chat's sandbox in the cloud, or Cowork): do all of it there, never on the user's computer, and don't
 ask them to add a folder or install anything. There is no GPU, downloads are limited to package registries and GitHub, and a file handed
@@ -25,9 +53,12 @@ to the user should stay under 30 MB.
 - Run `setup.sh deps` as usual. Where the renderer's browser or ffmpeg can't be downloaded the usual way, it installs frameAI's own into
   `.frameai-tools/` in the library (a Chromium from npm, ffmpeg from PyPI, ffprobe from npm). Renders and `mux.sh` find them by
   themselves and draw WebGL in software: nothing to set. To run ffmpeg yourself, put `<library>/.frameai-tools/bin` first on PATH.
-- Software rendering is slow: render at 1280x720 (`--size 1280x720`), keep films short, and check a few stills before the full render.
-  Start a render that takes more than a few minutes in the background (`nohup node core/render/video.mjs … > render.log 2>&1 &`) and
-  check its log, rather than holding one command open.
+- The shared fonts in `core/fonts/` cover Latin and some Chinese, and a cloud sandbox has few others. For text in another script
+  (Devanagari for Hindi, Arabic and so on), install a font that has it from npm (for Hindi, `@fontsource/noto-sans-devanagari`) and
+  check a still.
+- Software rendering is slow: render at 720p (`--size 1280x720`; `720x1280` for 9:16, `720x720` for 1:1), keep films short, and
+  check a few stills before the full render. Start a render that takes more than a few minutes in the background
+  (`nohup node core/render/video.mjs … > render.log 2>&1 &`) and check its log, rather than holding one command open.
 - Give the user the finished MP4 as a file to download (save it where your chat shows files to the user).
 - A download line from `frameai_setup` or the fps.video address in the user's prompt works for an hour. If git refuses it later (to
   update, or in a new chat), get a fresh one the same way.
