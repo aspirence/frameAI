@@ -27,11 +27,13 @@ claude plugin install frameai@frameai
 Restart Claude Code, then ask for a film. On first use the skill downloads the library to `~/frameai` from the same address
 (override with `FRAMEAI_HOME`); it updates itself while your subscription is active.
 
-**In a Claude chat (web or desktop app): the frameAI connector, added once**
+**In a Claude chat (web or desktop app): the frameAI plugin, added once**
 
-In Claude: Settings → Connectors → Add custom connector, named frameAI, with the URL `https://fps.video/mcp/<your key>`.
-Then ask any chat for a frameAI video. Claude checks your plan (you confirm it on fps.video once every 24 hours),
-downloads frameAI into its workspace and makes the video there.
+In Claude: Customize → Plugins → add the marketplace `aspirence/frameai-plugin`, install frameAI, and press Connect to sign in
+with your fps.video account. (Or only the connector: Settings → Connectors → Add custom connector, URL `https://fps.video/mcp`.)
+Then ask any chat for a frameAI video. Each time, Claude checks your plan with fps.video, downloads frameAI into its workspace
+with a one-hour read-only link, and makes the video there. If something doesn't work, ask Claude to check frameAI: it goes
+through the setup step by step and tells you the one thing to change.
 
 **Or clone this repo and run Claude inside it** (needs access to this GitHub repo)
 

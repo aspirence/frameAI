@@ -5,9 +5,13 @@
 #                                  install packages: core = Node packages, headless browser, Python core tier;
 #                                  voice = TTS and speech check (+ the English voice model); music = pluck.py (numba)
 #   sh setup.sh demo <slug>        add one style's demo source and poster to the library (reference only)
+#   sh setup.sh doctor             when something doesn't work: checks git, GitHub, updates, Node, ffmpeg, Python, packages and
+#                                  the renderer's browser (it starts and draws), in that order, with a FIX line for each problem
 # The library is a sparse clone of the main branch: guides, core/ tools and every STYLE.md. Big assets: tools/fetch.sh.
 # FRAMEAI_HOME = where the library lives (default: the clone you stand in, else ~/frameai).
 set -e
+# never wait on a password prompt: nothing here needs one (and an agent's shell can't answer it)
+export GIT_TERMINAL_PROMPT=0
 # Installs from before the rename (Clauvid) set CLAUVID_*: still honoured.
 [ -n "$FRAMEAI_HOME" ] || FRAMEAI_HOME=$CLAUVID_HOME
 [ -n "$FRAMEAI_REPO" ] || FRAMEAI_REPO=$CLAUVID_REPO
@@ -156,6 +160,61 @@ case "$1" in
     fi
     echo "demo source: $LIB/styles/$2/demo"
     echo "demo poster: $LIB/styles/$2/poster.jpg"
+    ;;
+  doctor)
+    # One check per line, in the order things depend on each other; a problem gets a FIX line. Exit 0 = all good, 1 = problems.
+    me="sh $0"; probs=0
+    good() { echo "✓ $1"; }
+    bad() { echo "✗ $1"; echo "  FIX: $2"; probs=$((probs + 1)); }
+    echo "frameAI doctor ($LIB)"
+    if command -v git >/dev/null; then good "git $(git --version | sed 's/^git version //')"
+    else bad "git not found" "install git (https://git-scm.com/downloads)"; fi
+    # a public repo of ours: is GitHub reachable at all (a Claude chat's workspace may only reach some sites)
+    if git ls-remote --exit-code https://github.com/aspirence/frameai-plugin.git HEAD >/dev/null 2>&1; then good "GitHub reachable"
+    else bad "GitHub can't be reached from here" "in a Claude chat: Settings > Capabilities, let code reach the internet (the standard download sites include GitHub), then start a new chat. On a computer: check the network or proxy."; fi
+    origin=$(git -C "$LIB" remote get-url origin 2>/dev/null || true)
+    if managed "$LIB" && key_url "$origin"; then
+      if git ls-remote --exit-code "$origin" HEAD >/dev/null 2>&1; then good "updates: fps.video accepts your key"
+      else bad "updates: fps.video refused your key or couldn't be reached" "check your plan and key at https://fps.video/account (a new key changes the address: paste your new prompt), then run $me again"; fi
+    fi
+    if command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 20 ]; then good "node $(node -v)"
+    else bad "Node 20+ not found$(command -v node >/dev/null && echo " (found $(node -v))")" "install Node 20 or newer (https://nodejs.org, or your package manager)"; fi
+    ffv=$(ffmpeg -version 2>/dev/null | sed -n '1s/^ffmpeg version n\{0,1\}\([0-9][0-9]*\)\..*/\1/p')
+    if command -v ffmpeg >/dev/null && { [ -z "$ffv" ] || [ "$ffv" -ge 7 ]; }; then good "ffmpeg ${ffv:-(version unknown)}"
+    else bad "ffmpeg 7+ not found$( [ -n "$ffv" ] && echo " (found $ffv.x)")" "macOS: brew install ffmpeg; Linux: a static build or your package manager. In a cloud workspace: pip install imageio-ffmpeg and put its binary on PATH as ffmpeg (SKILL.md)"; fi
+    if command -v uv >/dev/null; then good "uv $(uv --version 2>/dev/null | cut -d' ' -f2) (fetches Python itself)"
+    elif py=$(find_py); then good "python $("$py" -V 2>&1 | cut -d' ' -f2)"
+    else bad "Python 3.11+ not found" "install Python 3.11 or newer, or uv (https://docs.astral.sh/uv/)"; fi
+    if node_ok && py_ok core; then good "packages (core)"
+    else bad "packages not installed, or out of date" "$me deps"; fi
+    # the renderer's browser, launched the way renders launch it: does it start, and does it have WebGL?
+    if [ -f "$LIB/node_modules/playwright-core/package.json" ]; then
+      out=$(cd "$LIB" && node --input-type=module -e '
+        const timer = setTimeout(() => { console.log("it did not start within 60 seconds"); process.exit(2); }, 60000);
+        try {
+          const { pathToFileURL } = await import("node:url");
+          const { chromium } = await import("playwright-core");
+          const { EXE, ARGS } = await import(pathToFileURL(process.cwd() + "/core/render/browser.mjs").href);
+          const b = await chromium.launch({ executablePath: EXE, args: ARGS });
+          const r = await (await b.newPage()).evaluate(() => {
+            const g = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl");
+            if (!g) return "nogl";
+            const e = g.getExtension("WEBGL_debug_renderer_info");
+            return "gl " + String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : "WebGL").replace(/\s+/g, " ").slice(0, 80);
+          });
+          await b.close(); console.log(r);
+        } catch (e) { console.log(String((e && e.message) || e).split("\n")[0].slice(0, 200)); process.exit(1); }
+        clearTimeout(timer);' 2>&1 | tail -1)
+      case $out in
+        "gl "*) good "the renderer's browser starts; WebGL: ${out#gl }" ;;
+        nogl) bad "the renderer's browser starts but has no WebGL (3D styles would render blank)" "render with FRAMEAI_ANGLE=swiftshader (software rendering: slower, fine for short films)" ;;
+        *) bad "the renderer's browser can't start: $out" "$me deps downloads it; where it can't, use @sparticuz/chromium and set PLAYWRIGHT_CHROME (SKILL.md, cloud workspace)" ;;
+      esac
+    else bad "the renderer's browser isn't installed" "$me deps"; fi
+    echo "LIB=$LIB"
+    if [ $probs -eq 0 ]; then echo "RESULT: all good"; exit 0; fi
+    echo "RESULT: $probs problem(s). Fix the first one, then run $me doctor again."
+    exit 1
     ;;
 esac
 
