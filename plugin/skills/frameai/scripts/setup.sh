@@ -1,10 +1,11 @@
 #!/bin/sh
 # frameAI skill: find or install the style library, then print its path.
 #   sh setup.sh                    library ready? (clone on first run, update later) → which package tiers are installed, LIB=<path>
-#   sh setup.sh deps [voice] [music]
+#   sh setup.sh deps [voice] [music] [blender]
 #                                  install packages: core = Node packages, Python core tier, headless browser (and ffmpeg 7+ and
 #                                  ffprobe where they're missing: see need_ffmpeg); voice = TTS and speech check (+ the English
-#                                  voice model); music = pluck.py (numba)
+#                                  voice model); music = pluck.py (numba); blender = Blender's Python module (bpy) for the
+#                                  fitness styles' Cycles renders (see need_blender)
 #   sh setup.sh demo <slug>        add one style's demo source and poster to the library (reference only)
 #   sh setup.sh doctor             when something doesn't work: checks git, GitHub, updates, Node, ffmpeg, ffprobe, Python, packages and
 #                                  the renderer's browser (it starts and draws), in that order, with a FIX line for each problem
@@ -175,11 +176,40 @@ need_ffmpeg() {
       { echo "✗ couldn't install ffprobe: install ffmpeg (ffprobe comes with it)"; return 1; }
   fi
 }
+# The blender tier: Blender as a Python module (bpy, from PyPI) in a venv of its own under .frameai-tools/blender, with numpy
+# and Pillow. The fitness styles draw their films with its Cycles renderer (core/three/fitness/blender/render.sh). bpy is
+# built for one Python only (3.13 for bpy 5.3) and for Linux x86-64 and macOS arm64 only, so uv fetches that Python (from
+# GitHub) when it's missing; uv itself comes from PyPI when it isn't installed. On Linux bpy wants a few X11/GL libraries
+# even with no screen: they're installed with apt-get when they're missing and that's allowed here.
+BPY_VERSION=5.3.0
+blender_ok() { [ "$(cat "$TOOLS/blender/.frameai-blender" 2>/dev/null)" = "$BPY_VERSION" ] && [ -x "$TOOLS/blender/venv/bin/python" ]; }
+need_blender() {
+  bv=$TOOLS/blender/venv
+  blender_ok && "$bv/bin/python" -c 'import bpy' 2>/dev/null && return 0
+  echo "installing Blender's Python module (bpy $BPY_VERSION, about 430 MB) for the fitness styles"
+  UV=$(command -v uv || true)
+  [ -n "$UV" ] || { vpip uv && UV=$LIB/.venv/bin/uv && [ -x "$UV" ]; } || { echo "✗ couldn't install uv (it fetches the Python 3.13 that bpy needs)"; return 1; }
+  rm -rf "$bv"; mkdir -p "$TOOLS/blender"
+  "$UV" venv --quiet --python 3.13 "$bv" || { echo "✗ couldn't make a Python 3.13 venv for bpy (uv fetches Python from GitHub)"; return 1; }
+  "$UV" pip install --quiet --python "$bv/bin/python" "bpy==$BPY_VERSION" numpy pillow ||
+    { echo "✗ couldn't install bpy $BPY_VERSION from PyPI (it's built for Linux x86-64 and macOS arm64 only)"; return 1; }
+  if ! "$bv/bin/python" -c 'import bpy' 2>"$TOOLS/blender/import.err"; then
+    if grep -q 'cannot open shared object' "$TOOLS/blender/import.err" && command -v apt-get >/dev/null && [ "$(id -u)" = 0 ]; then
+      echo "! bpy needs some X11/GL libraries: installing them with apt-get"
+      apt-get update -qq >/dev/null 2>&1; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+        libx11-6 libxext6 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libglu1-mesa >/dev/null 2>&1 || true
+    fi
+    "$bv/bin/python" -c 'import bpy' 2>"$TOOLS/blender/import.err" ||
+      { echo "✗ bpy is installed but won't load:"; tail -3 "$TOOLS/blender/import.err"; return 1; }
+  fi
+  echo "$BPY_VERSION" > "$TOOLS/blender/.frameai-blender"
+  echo "✓ Blender (bpy $BPY_VERSION) in $bv"
+}
 
 case "$1" in
   deps)
     shift; tiers=core
-    for t in "$@"; do case $t in voice|music) tiers="$tiers $t" ;; *) echo "usage: sh setup.sh deps [voice] [music]"; exit 1 ;; esac; done
+    for t in "$@"; do case $t in voice|music|blender) tiers="$tiers $t" ;; *) echo "usage: sh setup.sh deps [voice] [music] [blender]"; exit 1 ;; esac; done
     cd "$LIB"; lock_deps "sh setup.sh"
     command -v npm >/dev/null || { echo "✗ npm not found: install Node 20+ first"; exit 1; }
     if ! node_ok; then
@@ -199,6 +229,7 @@ case "$1" in
     # uv is a native program: on Windows it needs the venv's Scripts/python.exe, not a bin/python meant for sh
     upy=.venv/bin/python; [ ! -f .venv/Scripts/python.exe ] || upy=.venv/Scripts/python.exe
     for t in $tiers; do
+      [ "$t" != blender ] || continue   # its own venv: need_blender, below
       py_ok "$t" && continue
       if command -v uv >/dev/null; then uv pip install --quiet --python "$upy" -r "$(req "$t")"
       else .venv/bin/python -m pip install --quiet --disable-pip-version-check -r "$(req "$t")"; fi
@@ -209,6 +240,7 @@ case "$1" in
     case " $tiers " in *" voice "*) [ -f core/tts/kokoro-v1.0.onnx ] && [ -f core/tts/voices-v1.0.bin ] || sh tools/fetch.sh voice || ready=false ;; esac
     need_browser || ready=false
     need_ffmpeg || ready=false
+    case " $tiers " in *" blender "*) need_blender || ready=false ;; esac
     $ready || exit 1
     # the report below sees what was just installed
     [ ! -d "$TOOLS/bin" ] || { PATH="$TOOLS/bin:$SYS_PATH"; export PATH; }
@@ -297,12 +329,14 @@ if ! { node_ok && py_ok core; }; then
     echo "! packages changed: run 'sh setup.sh deps' to update them before the next render"
   else echo "! packages not installed yet: run 'sh setup.sh deps' (a few minutes) before the first render"; fi
 fi
-# Package tiers: core renders; voice (TTS + speech check) and music (pluck.py) are added when a film needs them
+# Package tiers: core renders; voice (TTS + speech check), music (pluck.py) and blender (the fitness styles' Cycles renders) are
+# added when a film needs them
 mark() { if "$@"; then printf '✓'; else printf '✗'; fi; }
 core_ok() { node_ok && py_ok core; }
 voice_ok() { py_ok voice && [ -f "$LIB/core/tts/kokoro-v1.0.onnx" ] && [ -f "$LIB/core/tts/voices-v1.0.bin" ]; }
 add=""; voice_ok || add="$add voice"; py_ok music || add="$add music"
-tline="packages: core $(mark core_ok) · voice $(mark voice_ok) · music $(mark py_ok music)"
+blender_ok || add="$add blender"
+tline="packages: core $(mark core_ok) · voice $(mark voice_ok) · music $(mark py_ok music) · blender $(mark blender_ok)"
 core_ok && [ -n "$add" ] && tline="$tline  (when a film needs them: sh setup.sh deps$add)"
 echo "$tline"
 echo "LIB=$LIB"

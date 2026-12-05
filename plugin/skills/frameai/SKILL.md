@@ -59,6 +59,9 @@ to the user should stay under 30 MB.
 - Software rendering is slow: render at 720p (`--size 1280x720`; `720x1280` for 9:16, `720x720` for 1:1), keep films short, and
   check a few stills before the full render. Start a render that takes more than a few minutes in the background
   (`nohup node core/render/video.mjs … > render.log 2>&1 &`) and check its log, rather than holding one command open.
+- A film in the fitness style (`gym-mannequin`) is always drawn with Blender here, never by the browser: run `setup.sh deps blender`
+  as well, then build with `nohup sh <project>/build.sh --blender > build.log 2>&1 &` and follow the style's `STYLE.md`. The log
+  gives the time left; it carries on where it stopped if run again.
 - Give the user the finished MP4 as a file to download (save it where your chat shows files to the user).
 - A download line from `frameai_setup` or the fps.video address in the user's prompt works for an hour. If git refuses it later (to
   update, or in a new chat), get a fresh one the same way.

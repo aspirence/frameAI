@@ -1,0 +1,24 @@
+{
+ "slug": "gym-mannequin",
+ "num": "100",
+ "en": "Gym Mannequin",
+ "cn": "健身房人体模型",
+ "aka": [
+  "3D Anatomy Workout",
+  "Muscle Map Mannequin"
+ ],
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Shoulders & Arms",
+ "film_cn": "肩臂训练",
+ "line": "A grey anatomical mannequin works through five dumbbell moves in a dark gym; the muscles each move trains glow as they work, and the move is named on screen with its sets and reps.",
+ "line_cn": "一个灰色人体模型在昏暗的健身房里做完五个哑铃动作；每个动作练到的肌肉随发力亮起，屏幕上写出动作名和组数次数。",
+ "uses": [
+  "Fitness-app and workout-plan ads",
+  "Exercise how-tos for Reels, Shorts and TikTok",
+  "Gym, studio and personal-trainer promos"
+ ],
+ "renderer": "three.js on a computer; Blender (Cycles) in a Claude chat or other cloud workspace: sh demo/build.sh --blender",
+ "frame_sec": 4.0,
+ "dur": 15.0
+}
