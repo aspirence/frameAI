@@ -1,0 +1,24 @@
+Gym Mannequin demo · Shoulders & Arms · third-party assets and sources
+
+## The body
+- core/assets/fitness/female.glb and male.glb are built by core/three/fitness/tools/make_bodies.py from the MakeHuman
+  base mesh, its rig, skin weights and shape targets (MakeHuman's system assets, CC0 1.0, https://github.com/makehumancommunity).
+  make_bodies.sh takes those files out of the MPFB 2.0.18 package on extensions.blender.org, which carries them; only the
+  CC0 files are used. The muscle carving, the clothing and the muscle regions are this library's own code.
+- make_bodies.sh --blender can shape the bodies with MPFB itself (GPL-3.0) in Blender: it is only run, never shipped.
+
+## Rendering
+- three.js (MIT), as the library uses it everywhere. In a cloud workspace the film is drawn by Blender's Cycles
+  through the bpy module from PyPI (GPL-3.0): installed by setup.sh deps blender, run as a tool, not shipped.
+
+## Fonts (SIL Open Font License 1.1)
+- Inter Tight: Rasmus Andersson and contributors, https://github.com/google/fonts/tree/main/ofl/intertight
+- Instrument Serif: Instrument, https://github.com/google/fonts/tree/main/ofl/instrumentserif
+
+## Sound
+- Nothing third-party. The music and the effects are synthesised in demo/audio.py (numpy / scipy) with the library's
+  core/audio/sfx.py helpers: no samples, no recordings, no voice.
+
+## Images
+- None. The gym, the equipment and the anatomy thumbnails are drawn by code. No photographs, no AI-generated images.
+- No brand: the gym, the clothing and the screen carry no names or logos.
