@@ -1,9 +1,9 @@
-"""Shoulders & Arms (Gym Mannequin demo) · music + effects -> mix.wav (48 kHz stereo, exactly the film's length).
+"""Workout Style demo · music + effects -> mix.wav (48 kHz stereo, exactly the film's length).
 Run from the library root, after exporting the picture's cues (the length and the cues come from events.json):
     node core/render/events.mjs styles/gym-mannequin/demo && .venv/bin/python styles/gym-mannequin/demo/audio.py
 A driving electronic track in F minor with a heavy, side-chained bass. Its tempo is picked so that each exercise lasts
-whole beats (2.9 s moves: 6 beats, about 124 BPM), with the first downbeat on the first move, so every change of
-exercise lands on the beat. Everything is synthesised here (drums, sub and growl bass, stabs, pad, a plucked hook);
+whole beats (the page makes every exercise whole beats of FILM.sound.bpm, 123 by default), with the first downbeat
+on the first move, so every change of exercise lands on the beat. Everything is synthesised here (drums, sub and growl bass, stabs, pad, a plucked hook);
 no samples, no recordings.
 The effects follow the picture: a whoosh into each move, a click as its tick lands, a soft clink of the dumbbells at
 the bottom of each rep. The film's settings switch them (FILM.sound: music, sfx, clinks; they arrive in events.json).
@@ -24,7 +24,8 @@ MOVES = [e for e in EV if e['type'] == 'move']
 T0 = MOVES[0]['t'] if MOVES else 0.
 END = next((e['t'] for e in EV if e['type'] == 'end'), DUR)
 SEC = float(np.median([m['sec'] for m in MOVES])) if MOVES else 2.9
-BEAT = SEC / max(1, round(SEC / (60 / 123))); BAR = 4 * BEAT        # as near 123 BPM as gives whole beats per move
+BPM = float(SET.get('bpm', 123))                                    # the film's tempo (FILM.sound.bpm): the page makes each move whole beats of it
+BEAT = SEC / max(1, round(SEC / (60 / BPM))); BAR = 4 * BEAT        # as near that as gives whole beats per move
 print(f'audio: {DUR:.2f}s, {60 / BEAT:.1f} BPM, music {MUSIC}, effects {SFX}, clinks {CLINKS}')
 
 def mtof(m): return 440.0 * 2 ** ((m - 69) / 12)
@@ -38,7 +39,7 @@ def kick(v=1.):
     body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, .2)
     return np.tanh((body + hp(noise(d), 3000) * env_exp(d, .002) * .5) * 1.8) * v
 def clap(v=1.):
-    d = .3; x = np.zeros(int(d * SR)); nz = bp(noise(d), 1000, 3600)
+    d = .3; x = np.zeros(int(round(d * SR))); nz = bp(noise(d), 1000, 3600)
     for o in (0, .009, .019):
         s = int(o * SR); x[s:] += nz[s:] * np.exp(-np.arange(len(x) - s) / (.005 * SR))
     return norm(x + nz * env_exp(d, .08) * .5) * v
@@ -51,7 +52,7 @@ def sub(f, d, v=1.):   # the heavy part: a sine an octave under the growl, a lit
     tt = t_(d); e = np.minimum(1, tt / .004) * np.minimum(1, (d - tt) / .01)
     return np.tanh(np.sin(2 * np.pi * f * tt) * 1.6) / np.tanh(1.6) * e * v
 def growl(f, d, v=1.):  # two detuned saws through a filter that opens and closes on each note
-    n = int(d * SR); tt = t_(d)
+    n = int(round(d * SR)); tt = t_(d)
     x = saw(f, n) + saw(f * 1.009, n, .3) + .5 * saw(f * 2.003, n, .6)
     cut = 180 + 900 * np.exp(-tt / .07)
     y = np.zeros(n); blk = 240
@@ -60,15 +61,15 @@ def growl(f, d, v=1.):  # two detuned saws through a filter that opens and close
     e = np.minimum(1, tt / .003) * np.minimum(1, (d - tt) / .012)
     return np.tanh(y * 1.4) * e * v
 def stab(notes, d=.2, v=1.):   # a short chord of saws, bright then closing
-    n = int(d * SR); x = sum(saw(mtof(m), n, rng.random()) + saw(mtof(m) * 1.006, n, rng.random()) for m in notes)
+    n = int(round(d * SR)); x = sum(saw(mtof(m), n, rng.random()) + saw(mtof(m) * 1.006, n, rng.random()) for m in notes)
     return lp(x, 2600, 2) * env_ad(d, .003, .07) * v / len(notes)
 def pad(notes, d, v=1.):
-    n = int(d * SR); tt = t_(d)
+    n = int(round(d * SR)); tt = t_(d)
     x = sum(saw(mtof(m), n, rng.random()) + saw(mtof(m) * 1.004, n, rng.random()) for m in notes)
     e = np.minimum(1, tt / .35) * np.minimum(1, (d - tt) / .3)
     return lp(lp(x, 700, 2), 900, 2) * e * v / len(notes)
 def pluck(m, d=.25, v=1.):
-    n = int(d * SR); f = mtof(m); x = np.sign(np.sin(2 * np.pi * f * t_(d))) * .6 + saw(f * 2, n) * .4
+    n = int(round(d * SR)); f = mtof(m); x = np.sign(np.sin(2 * np.pi * f * t_(d))) * .6 + saw(f * 2, n) * .4
     return lp(x, 3200, 2) * env_ad(d, .002, .09) * v
 
 # ——————————————————————————— the track ———————————————————————————

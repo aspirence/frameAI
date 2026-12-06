@@ -1,5 +1,5 @@
 #!/bin/sh
-# One command: Shoulders & Arms (Gym Mannequin demo)
+# One command: Chest day (Workout Style demo)
 #   sh demo/build.sh              the picture drawn in three.js (in this computer's browser), the music and effects, the master
 #   sh demo/build.sh --blender    the picture drawn by Blender's Cycles instead: how it's made in a Claude chat (no graphics
 #                                 card there, so it takes a while: start it with nohup … > build.log 2>&1 & and read the log)

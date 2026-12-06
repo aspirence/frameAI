@@ -1,10 +1,10 @@
 // Hand a fitness film to Blender: node core/three/fitness/blender/export.mjs <demo> [--size 720x1280] [--fps 24] [--out DIR] [--no-hud] [--q k=v]
 // Reads the demo's window.BLENDER (core/three/fitness/blender.js) and writes into DIR (default <demo>/out/blender):
-//   scene.glb               the set and the props, as three.js builds them
+//   scene.glb               the set, the kit and the props, as three.js builds them
 //   scene.json              lights, environment, background; the film's size, fps and number of frames
 //   env.bin                 the environment light as a float panorama (RGBA, Blender's layout), when the scene has one
 //   body.json, body/*.bin   the figure (render.py's mesh and shader inputs)
-//   frames.json, bones.bin  per frame: camera, muscles, props; the skinning matrices (float32, frames × bones × 16)
+//   frames.json, bones.bin  per frame: camera, muscles, props and kit, shot; the skinning matrices (float32, frames × bones × 16)
 //   hud/00000.png …         the overlay alone (titles, thumbnails, ticks) on a transparent background, one per frame
 // render.py then draws the frames with Cycles, and render.sh lays the overlay over them.
 import fs from 'fs'; import path from 'path';
@@ -29,7 +29,7 @@ const sc = await page.evaluate(() => window.BLENDER.scene());
 fs.writeFileSync(path.join(out, 'scene.glb'), Buffer.from(sc.glb, 'base64'));
 let envMap = null;
 if (sc.env) { fs.writeFileSync(path.join(out, 'env.bin'), Buffer.from(sc.env.data, 'base64')); envMap = { file: 'env.bin', width: sc.env.width, height: sc.env.height }; }
-fs.writeFileSync(path.join(out, 'scene.json'), JSON.stringify({ lights: sc.lights, environment: sc.environment, envMap, background: sc.background, tune: sc.tune, width: w, height: h, fps: FPS, frames: N, duration: DUR }, null, 1));
+fs.writeFileSync(path.join(out, 'scene.json'), JSON.stringify({ lights: sc.lights, environment: sc.environment, envMap, background: sc.background, tune: sc.tune, statics: sc.statics || [], width: w, height: h, fps: FPS, frames: N, duration: DUR }, null, 1));
 say(`set: ${(Buffer.byteLength(sc.glb, 'base64') / 1e6).toFixed(1)} MB, ${sc.lights.length} lights`);
 
 const body = await page.evaluate(() => window.BLENDER.body());

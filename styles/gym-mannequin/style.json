@@ -1,24 +1,26 @@
 {
  "slug": "gym-mannequin",
  "num": "100",
- "en": "Gym Mannequin",
- "cn": "健身房人体模型",
+ "en": "Workout Style",
+ "cn": "健身训练风格",
  "aka": [
+  "Gym Mannequin",
   "3D Anatomy Workout",
-  "Muscle Map Mannequin"
+  "Muscle Map Mannequin",
+  "Exercise Library Reel"
  ],
  "category_en": "3D & Miniature",
  "category_cn": "立体微缩",
- "film": "Shoulders & Arms",
- "film_cn": "肩臂训练",
- "line": "A grey anatomical mannequin works through five dumbbell moves in a dark gym; the muscles each move trains glow as they work, and the move is named on screen with its sets and reps.",
- "line_cn": "一个灰色人体模型在昏暗的健身房里做完五个哑铃动作；每个动作练到的肌肉随发力亮起，屏幕上写出动作名和组数次数。",
+ "film": "Chest day",
+ "film_cn": "胸部训练日",
+ "line": "A grey anatomical mannequin works through a workout picked from an exercise library for the body part you name, each exercise at its own bench or machine, then in close-up as the muscles it trains light up; a man or a woman, in a light studio or a dark gym.",
+ "line_cn": "一个灰色人体模型完成一组训练：按你说的身体部位从动作库里挑选动作，每个动作在各自的器械上做，再切到特写，练到的肌肉随之亮起；可选男或女，明亮影棚或昏暗健身房。",
  "uses": [
   "Fitness-app and workout-plan ads",
   "Exercise how-tos for Reels, Shorts and TikTok",
   "Gym, studio and personal-trainer promos"
  ],
  "renderer": "three.js on a computer; Blender (Cycles) in a Claude chat or other cloud workspace: sh demo/build.sh --blender",
- "frame_sec": 4.0,
- "dur": 15.0
+ "frame_sec": 3.4,
+ "dur": 20.4
 }
