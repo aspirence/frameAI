@@ -15,17 +15,20 @@ Per body:
   · The helper geometry (eyeballs, teeth, tongue, joint markers) removed, no nipples, and in place of the head a
     mannequin's smooth egg on the neck (egg_head).
   · Two levels of Catmull-Clark subdivision, the skin weights carried through.
-  · The muscles' definition (anatomy.py): how deep each vertex sinks into the grooves between muscles, kept apart from
-    the shape so a film can ask for more or less (body.js carves it in), and the cavity shading measured to match.
-  · A GLB with the mesh, its skin and those per-vertex values. body.js draws the skin, the clothing and the muscles.
+  · The upper trapezius' bulk (traps), which no MakeHuman target gives: the slope from the neck down to the shoulders.
+  · The muscles (anatomy.py): each muscle a rounded mass meeting the next in a crease, stored as how far each vertex
+    moves along its normal, kept apart from the shape so a film can ask for more or less definition (body.js carves it
+    in), and the cavity shading measured to match.
+  · A GLB with the mesh, its skin (four bones a vertex, once the bones no pose turns have given their weight to their
+    parents: rigid_merge) and those per-vertex values. body.js draws the skin, the clothing and the muscles.
 Every bone rests unrotated (its frame lines up with the world), so a pose is a rotation in plain body axes.
 """
-import argparse, gzip, json, os, struct, sys
+import argparse, gzip, json, os, re, struct, sys
 from collections import defaultdict
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from anatomy import carve
+from anatomy import carve, smooth
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
@@ -37,11 +40,16 @@ BUILDS = {
 }
 RACE = {'asian': 0.33, 'caucasian': 0.34, 'african': 0.33}
 RIG = 'default_no_toes'
+# the bones body.js turns (and the pelvis, whose weights its regions read): every other bone rides on its parent, so
+# its skin moves exactly as its parent's does and its weight can be its parent's (rigid_merge)
+POSED = re.compile(r'^(root|pelvis|spine0[1-5]|neck0[1-3]|head|clavicle|upperarm01|lowerarm0[12]|wrist|upperleg01|lowerleg01|foot|finger[1-5]-[1-3])(\.|$)')
 both = lambda name, w: {name.format(s): w for s in 'lr'}
 # then MakeHuman's own targets for single parts (targets/<part>/<name>, weight 0..1), the sculpting a fitness
 # model's look needs: for her an athlete's hourglass (shoulders square enough to carry the arms, a slim waist, hips
 # a little wider, round glutes, strong thighs) and a bust as a sports bra holds it (full, lifted, no nipples); for him
-# a V of a torso and big arms
+# an anatomy figure's build: a deep V from broad shoulders and wide lats to a narrow waist, big deltoids, a full chest,
+# heavy arms and thick forearms, full thighs. (Not the neck's targets: they reshape the jaw the egg is cut from and tear
+# the neck open under it. The neck shows short and thick because the egg sits low on it, over the traps' slope.)
 SHAPES = {
     'female': {
         'buttocks/buttocks-volume-incr': .8, 'torso/measure-hips-circ-incr': .3,
@@ -56,17 +64,20 @@ SHAPES = {
         'breast/breast-trans-up': .4, 'breast/breast-volume-vert-up': .5, 'breast/breast-dist-decr': .4,
     },
     'male': {
-        'torso/torso-vshape-incr': .6, 'torso/torso-muscle-pectoral-incr': .5, 'torso/torso-muscle-dorsi-incr': .6,
-        'torso/measure-waist-circ-decr': .3, 'stomach/stomach-pregnant-decr': .5,
-        **both('arms/{}-upperarm-shoulder-muscle-incr', .7), **both('arms/{}-upperarm-muscle-incr', .6),
-        **both('arms/{}-lowerarm-muscle-incr', .4), **both('legs/{}-upperleg-muscle-incr', .6),
-        **both('legs/{}-lowerleg-muscle-incr', .5),
+        'torso/torso-vshape-incr': .9, 'torso/torso-muscle-pectoral-incr': .7, 'torso/torso-muscle-dorsi-incr': 1.0,
+        'torso/measure-shoulder-dist-incr': .35, 'torso/measure-waist-circ-decr': .35, 'stomach/stomach-pregnant-decr': .5,
+        **both('arms/{}-upperarm-shoulder-muscle-incr', 1.0), **both('arms/{}-upperarm-muscle-incr', 1.0),
+        **both('arms/{}-lowerarm-muscle-incr', 1.0), 'arms/measure-upperarm-circ-incr': .5,
+        **both('arms/{}-lowerarm-scale-horiz-incr', .7), **both('arms/{}-lowerarm-scale-depth-incr', .6),
+        **both('legs/{}-upperleg-muscle-incr', 1.0), **both('legs/{}-upperleg-scale-horiz-incr', .25),
+        **both('legs/{}-lowerleg-muscle-incr', .6),
     },
 }
-# the mannequin's head, an egg: its centre from the head bone's joint, its half-sizes across, up, down and front to
-# back, how much narrower it gets towards the chin, and its forward tilt (degrees, the chin forward)
-EGG = {'female': dict(at=(0, .035, .012), rx=.073, up=.106, down=.094, rz=.09, taper=.22, tilt=10),
-       'male': dict(at=(0, .038, .014), rx=.074, up=.112, down=.1, rz=.097, taper=.2, tilt=9)}
+# the mannequin's head, an egg, set low on the neck so the neck shows short and thick, as a strong figure's does: its
+# centre from the head bone's joint, its half-sizes across, up, down and front to back, how much narrower it gets
+# towards the chin, and its forward tilt (degrees, the chin forward)
+EGG = {'female': dict(at=(0, .013, .016), rx=.077, up=.111, down=.099, rz=.0945, taper=.22, tilt=10),
+       'male': dict(at=(0, .016, .018), rx=.078, up=.118, down=.105, rz=.102, taper=.2, tilt=9)}
 
 
 # ———————————————————————— reading MakeHuman's files ————————————————————————
@@ -219,6 +230,44 @@ class Egg:
         return self.hit(d / np.linalg.norm(d, axis=1, keepdims=True))
 
 
+# the bulk over the shoulder line that MakeHuman's targets leave out: a strong figure's upper trapezius, from the back
+# of the neck out to the point of the shoulder, so the neck rises out of a slope instead of a flat shoulder line
+# (metres at its most)
+TRAPS = {'female': .006, 'male': .02}
+
+
+def traps(P, N, W, names, heads, sex):
+    """How far each vertex moves out along its normal for the upper trapezius: most along a line just under the skin
+    from the back of the neck to the top of the shoulder, falling away from it over some 5 cm; only where the skin faces
+    up or back (not the throat, the collarbones or the chest), not on the arm, and not up under the head."""
+    bi = {nm: i for i, nm in enumerate(names)}
+    wsum = lambda pats: W[:, [i for i, nm in enumerate(names) if nm.startswith(pats)]].sum(1)
+    n0 = heads[bi['neck01']]; h = TRAPS[sex]
+    keep = ((1 - smooth(.2, .6, wsum(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal')))) * (1 - smooth(.3, .7, wsum('head')))
+            * (1 - smooth(n0[1] + .055, n0[1] + .09, P[:, 1])) * smooth(-.25, .35, N[:, 1] - N[:, 2]))
+    out = np.zeros(len(P))
+    for s, Ls in ((1, 'L'), (-1, 'R')):
+        sh = heads[bi[f'upperarm01.{Ls}']]
+        a = n0 + np.array([s * .03, .04, -.035]); b = sh + np.array([-s * .04, .06, -.015])
+        ab = b - a; t = np.clip((P - a) @ ab / (ab @ ab), 0, 1)
+        d = np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+        out += h * smooth(-.2, .3, t) * (1 - smooth(.45, 1, t)) * np.exp(-(d / .05) ** 2)
+    return out * keep
+
+
+def rigid_merge(W, names, parents):
+    """The skin weights with each bone a pose never turns (shoulder01 on the collarbone, the upper arm's and the leg's
+    second bones, the breasts, the toes, the hand's metacarpals) given to the nearest ancestor that does turn. Nothing
+    moves differently (such a bone's skinning matrix is its parent's), and a vertex then spreads over fewer bones: round
+    the shoulder up to eight overlap, and the GLB keeps four."""
+    W = W.copy()
+    for i, nm in enumerate(names):
+        j = i
+        while j >= 0 and not POSED.match(names[j]): j = parents[j]
+        if 0 <= j != i: W[:, j] += W[:, i]; W[:, i] = 0
+    return W
+
+
 def flatten_nipples(P, tips, r0=.012, r1=.02, r2=.042):
     """A sports bra's smooth front: round each nipple tip, the surface within r1 is laid onto a quadric fitted to the
     breast around it (r1..r2), blended in from r0. The tips are vertex indices (MakeHuman's nipple targets name them)."""
@@ -326,6 +375,18 @@ def catmull_clark(V, F, A):
     return out[0], Q, out[1]
 
 
+def relax(X, Q, n=6, lam=.6):
+    """A per-vertex value averaged a little with its neighbours', n times (Q: the mesh's quads): the grooves' depths,
+    measured vertex by vertex, fray into teeth where a crease narrower than about two quads crosses them at a slant
+    (the back's and shoulders' quads are 6-9 mm, and a raised arm stretches them further); this smooths them at the
+    mesh's own spacing, so a crease stays as crisp as the mesh can carry and no crisper."""
+    e = np.unique(np.sort(np.concatenate([Q[:, [0, 1]], Q[:, [1, 2]], Q[:, [2, 3]], Q[:, [3, 0]]]), 1), axis=0)
+    cnt = np.maximum(np.bincount(e.ravel(), minlength=len(X)), 1).astype(float)
+    for _ in range(n):
+        X = (1 - lam) * X + lam * (np.bincount(e[:, 0], X[e[:, 1]], len(X)) + np.bincount(e[:, 1], X[e[:, 0]], len(X))) / cnt
+    return X
+
+
 def vertex_normals(P, tris):
     Nf = np.cross(P[tris[:, 1]] - P[tris[:, 0]], P[tris[:, 2]] - P[tris[:, 0]])
     N = np.zeros_like(P)
@@ -371,7 +432,7 @@ def write_glb(path, P, tris, joints, weights, names, parents, heads, attrs={}):
         accs.append(a); return len(accs) - 1
     pos = add(P.astype(np.float32), 5126, 'VEC3', 34962, minmax=True)
     jnt = add(joints.astype(np.uint8), 5121, 'VEC4', 34962)
-    wgt = add(weights.astype(np.uint8), 5121, 'VEC4', 34962, normalized=True)
+    wgt = add(weights.astype(np.uint16), 5123, 'VEC4', 34962, normalized=True)
     extra = {}
     for name, a in attrs.items():
         if isinstance(a, tuple): extra[name] = add(np.round(np.clip(a[0], -1, 1) * 127).astype(np.int8), 5120, 'SCALAR', 34962, normalized=True)
@@ -478,16 +539,24 @@ def build(sex, b, shape, data, out, shaped=None):
     P[on > .999] = egg.snap(P[on > .999])
     tris = np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]])
 
-    # the muscles' definition (anatomy.py): how deep each vertex sinks into the grooves between muscles. body.js
-    # carves it in, scaled by the film's figure.definition; the cavity shading is measured both ways to match
+    # the muscles (anatomy.py): how far each vertex moves in along its normal, into a crease between two muscles (less
+    # than nothing on a muscle's mass, which rises), smoothed at the mesh's spacing (relax). body.js carves it in, scaled
+    # by the film's figure.definition; the cavity shading is measured both ways to match
     N = vertex_normals(P, tris)
-    groove = carve(P, N, W, names, heads, sex)
+    P = P + N * traps(P, N, W, names, heads, sex)[:, None]          # the upper trapezius' bulk (see traps)
+    N = vertex_normals(P, tris)
+    groove = relax(carve(P, N, W, names, heads, sex), Q)
     cav1, cav0 = cavity(P - N * groove[:, None], Q), cavity(P, Q)
 
-    # four strongest bones per vertex, weights in 1/255ths summing to 255
-    top = np.argsort(-W, axis=1)[:, :4]; tw = np.take_along_axis(W, top, 1)
-    tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9); q = np.round(tw * 255).astype(int)
-    q[:, 0] += 255 - q.sum(1)
+    # the four strongest bones per vertex (once the bones that ride on others have given their weight to them), less
+    # the fifth's weight (so a vertex's weights don't jump where its fourth and fifth bones change places), in
+    # 1/65535ths summing to 65535: a bone that swings far (an arm raised overhead moves the upper back's few per cent of
+    # upper-arm weight by tens of centimetres) would crumple the skin in steps of 1/255 into millimetre terraces
+    Ws = rigid_merge(W, names, parents)
+    order = np.argsort(-Ws, axis=1); top = order[:, :4]
+    tw = np.maximum(np.take_along_axis(Ws, top, 1) - np.take_along_axis(Ws, order[:, 4:5], 1), 0)
+    tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9); q = np.round(tw * 65535).astype(int)
+    q[:, 0] += 65535 - q.sum(1)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     # bone names without dots: three.js drops dots from node names (upperleg01.L would arrive as upperleg01L)
     write_glb(out, P, tris, top, q, [nm.replace('.', '_') for nm in names], parents, heads,

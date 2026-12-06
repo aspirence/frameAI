@@ -90,3 +90,44 @@ export function makeGym(scene, renderer, set, accent) {
 
   return { group: G, key, wallZ: WALL_Z };
 }
+
+// The light photo studio: a seamless cyclorama (the floor curving up into the wall, no corner to see), one warm light
+// grey, lit like a product shoot: a big soft key from the front left that models the muscles, a fill from the right,
+// a rim from behind, and a wash keeping the wall even. FILM.set: look 'studio', and its colours (wall, floor) and
+// lights (key, front, rim, wash, fill, ambient) if the defaults won't do.
+export function makeStudio(scene, renderer, set, accent) {
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = set.ambient ?? .55;
+  const wallC = new THREE.Color(set.studioWall || '#e4e0da');
+  scene.background = wallC.clone(); scene.fog = null;
+  const G = new THREE.Group(); scene.add(G);
+  // the cyc: a profile in (z, y), floor → cove → wall, swept along x
+  const WALL_Z = set.wallZ ?? -3.2, R = 1.4, X = 9, prof = [];
+  for (let z = 7; z > WALL_Z + R; z -= .5) prof.push([z, 0]);
+  for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI / 2; prof.push([WALL_Z + R - Math.sin(a) * R, R - Math.cos(a) * R]); }
+  for (let y = R + .5; y <= 7; y += .5) prof.push([WALL_Z, y]);
+  const nx = 2, pos = [], idx = [];
+  for (const [z, y] of prof) for (let k = 0; k <= nx; k++) pos.push(-X + 2 * X * k / nx, y, z);
+  for (let i = 0; i < prof.length - 1; i++) for (let k = 0; k < nx; k++) {
+    const a = i * (nx + 1) + k, b = a + 1, c = a + nx + 1, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  const cyc = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: wallC, roughness: .92, metalness: 0, side: THREE.DoubleSide }));
+  cyc.receiveShadow = true; cyc.name = 'cyclorama'; G.add(cyc);
+
+  const white = new THREE.Color(set.light || '#fffaf3');
+  const spot = (name, p, tgt, inten, angle, pen, shadow = false, c = white) => {
+    const s = new THREE.SpotLight(c, inten, 0, angle, pen, 2); s.position.set(...p); s.target.position.set(...tgt); s.name = name;
+    G.add(s, s.target);
+    if (shadow) { s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -.00015; s.shadow.radius = 9; s.shadow.camera.near = .5; s.shadow.camera.far = 12; }
+    return s;
+  };
+  const key = spot('key', [-2.2, 3.4, 2.6], [0, .9, 0], set.key ?? 46, .62, 1, true);
+  spot('front', [2.4, 1.9, 3.2], [0, .9, 0], set.front ?? 16, .6, 1);
+  spot('rim', [1.8, 3.2, -1.9], [0, 1.1, 0], set.rim ?? 26, .55, .9, false, new THREE.Color('#f4f7ff'));
+  spot('wash', [0, 4.2, 1.2], [0, .6, WALL_Z + .2], set.wash ?? 30, .9, 1);
+  G.add(new THREE.HemisphereLight('#ffffff', '#cfc6bb', set.fill ?? .5));
+  return { group: G, key, wallZ: WALL_Z };
+}

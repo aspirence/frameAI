@@ -9,10 +9,12 @@ installs it, with numpy and Pillow). Writes one PNG per frame (00000.png …) in
 them and makes the film.
 
 Two ways to draw the film:
-  · the quick way (the default, for a computer without a graphics card, as in a Claude chat): the camera stands still
-    in Blender. The empty gym is drawn once (plate.png, many samples), then each frame draws only the box round the
-    figure, what it holds and its shadow (few samples, denoised) and lays it into the plate with a soft edge. The
-    page's slow push-in and sway are done afterwards in 2D, on a frame drawn a little larger than the film for that.
+  · the quick way (the default, for a computer without a graphics card, as in a Claude chat): in each shot (the page's
+    cuts: frames.json's shot) the camera stands still in Blender. The shot's empty room is drawn once (plateNNN.png,
+    many samples), with the kit that stands still through the shot (a bench, a cable tower); then each frame draws only
+    the box round the figure, what moves with it (a barbell, a cable, a machine's lever) and their shadows (few
+    samples, denoised) and lays it into the plate with a soft edge. The page's slow push-in and sway are done
+    afterwards in 2D, on a frame drawn a little larger than the film for that.
   · --full: every frame drawn whole, with the page's moving camera (for a graphics card).
 For the quick way to be right, the figure must not change the room outside its box: so only the lights that cast
 shadows on the page (castShadow; in the gym, the key) throw the figure's shadow, as three.js does. The room's own
@@ -21,7 +23,8 @@ shadows stay, from every light.
 What it does, so the frames match the three.js film they came from:
   · the set and the props: scene.glb through Blender's glTF importer (its materials become Principled BSDFs); a
     mesh's userData comes as custom properties: cameraOnly (seen, but light passes through), surface ('rubber' or
-    'wood': a procedural texture on its plain colour);
+    'wood': a procedural texture on its plain colour). A prop (or piece of kit) is shown in a frame only if the frame
+    places it;
   · the lights: three.js's, converted (a spot of I candela with decay 2 is a Cycles spot of 4πI watts; a hemisphere light
     and the environment, from its panorama, become the world's light), with soft shadows;
   · the figure: a mesh built from body.json, skinned each frame in numpy with three.js's own matrices (so it deforms
@@ -32,7 +35,8 @@ What it does, so the frames match the three.js film they came from:
   · Khronos PBR Neutral tone mapping, as the page's renderer uses.
 --tune (and the film's own, from the page: FILM.blender) adjusts the look: a light's name on the page (key, front, rim,
 …), env or hemi multiply that light; exposure adds stops; coat, sss, rough set the skin's clear coat, subsurface and
-roughness; cavity multiplies how dark the creases between muscles are; cloth multiplies the clothing's colour, sheen
+roughness; cavity multiplies how dark the creases between muscles are; fibers presses the muscles' fibres into the
+bare skin (0 none, .5 clear); cloth multiplies the clothing's colour, sheen
 sets its sheen. (The figure's own settings don't touch the empty gym, so changing them keeps the plate.)
 Positions arrive in three.js's axes (y up) and are turned into Blender's (z up): (x, y, z) → (x, -z, y).
 """
@@ -50,7 +54,7 @@ ap.add_argument('--samples', type=int, default=16, help='Cycles samples per pixe
 ap.add_argument('--plate-samples', type=int, default=128, help='the quick way: samples for the empty gym, drawn once')
 ap.add_argument('--full', action='store_true', help='draw every frame whole, with the moving camera (slow without a graphics card)')
 ap.add_argument('--device', default='auto', choices=['auto', 'cpu', 'gpu'])
-ap.add_argument('--fstop', type=float, default=.8, help='the camera aperture (lower: a softer background)')
+ap.add_argument('--fstop', type=float, default=0, help='the camera aperture (lower: a softer background); 0, the default: from each shot, so all of the figure is sharp')
 ap.add_argument('--resume', action='store_true', help='skip frames already written (and keep a plate drawn the same way)')
 ap.add_argument('--keep', action='store_true', help='the quick way: keep each frame\'s box as drawn, in OUT/box (checking)')
 ap.add_argument('--tune', default='', help='adjustments k=v,… (see above)')
@@ -87,7 +91,13 @@ def with_nodes(idb):   # a world or material's node tree (Blender 5 always gives
 def say(s): print(f'[blender{" " + A.tag if A.tag else ""} {time.time() - t_start:6.1f}s] {s}', flush=True)
 W, H = SC['width'], SC['height']
 QUICK = not A.full
-BASE = 0   # the quick way: the frame whose camera Blender's stands still at (the widest view: the page pushes in from it)
+BASE = 0   # the frame whose camera sets the lens (the film's field of view is the same throughout)
+# the shots (the page's cuts): the quick way, each has its own still camera, at its first frame's (the widest view: the
+# page pushes in from it), and its own plate
+SHOT = [fr.get('shot', 0) for fr in FR]
+SHOT_BASE = {}
+for f_, s_ in enumerate(SHOT): SHOT_BASE.setdefault(s_, f_)
+def frames_of(s): return [f for f in range(NF) if SHOT[f] == s]
 
 # ——— the quick way's 2D camera: per frame, the zoom and shift that turn the still camera's view into the page's ———
 def proj(cam16, fov, P):
@@ -97,9 +107,10 @@ def proj(cam16, fov, P):
     return np.stack([fpx * pc[:, 0] / -pc[:, 2], -fpx * pc[:, 1] / -pc[:, 2]], 1)
 if QUICK:
     PL = np.array([(x, y, 0.) for x in (-.5, 0, .5) for y in (.2, 1., 1.8)])   # the plane the figure stands in
-    q = proj(FR[BASE]['camera'], FR[BASE]['fov'], PL); qm = q.mean(0)
     MOVES = []
-    for fr in FR:
+    for f_, fr in enumerate(FR):   # each frame's view as a zoom and shift of its shot's still view
+        b_ = FR[SHOT_BASE[SHOT[f_]]]
+        q = proj(b_['camera'], b_['fov'], PL); qm = q.mean(0)
         r_ = proj(fr['camera'], fr['fov'], PL); rm = r_.mean(0)
         s = ((q - qm) * (r_ - rm)).sum() / ((q - qm) ** 2).sum()
         MOVES.append((s, rm - s * qm))
@@ -121,6 +132,10 @@ addon_utils.enable('io_scene_gltf2', default_set=True)
 scene = bpy.context.scene
 bpy.ops.import_scene.gltf(filepath=os.path.join(DATA, 'scene.glb'))
 props = {o.name[5:].split('.')[0]: o for o in scene.objects if o.name.startswith('prop_')}
+PARTS = {}   # a prop's name → it and everything under it (Blender doesn't hide an object's children with it)
+for name_, ob_ in props.items():
+    st_, PARTS[name_] = [ob_], []
+    while st_: o_ = st_.pop(); PARTS[name_].append(o_); st_.extend(o_.children)
 def in_prop(o):
     while o is not None:
         if o.name.startswith('prop_'): return True
@@ -180,7 +195,7 @@ def sock(socks, name, typ=None):
         if s.name == name and (typ is None or s.type == typ): return s
     raise KeyError(name)
 done_m, n_surf = set(), 0
-for o in ROOM:
+for o in ROOM + PROP_MESHES:   # the room's and the kit's (a wood box)
     kind = o.get('surface')
     if kind and o.type == 'MESH':
         for slot in o.material_slots:
@@ -284,6 +299,9 @@ attr('cav', 'FLOAT', CAV)
 # the fibres' phase: along the muscle (aFib, in steps), with the slight waver body.js gives them
 fibph = FIB / SH['fibStep'] + np.sin(P0[:, 0] * 95 + P0[:, 2] * 60 + P0[:, 1] * 40) * .35
 attr('fibph', 'FLOAT', fibph)
+# how much of each point is muscle (not a joint's or the hand's mask): where --tune fibers presses the fibres into the bare skin
+REAL = np.array([m not in ('none', 'grip', 'neck', 'elbows', 'knees', 'hips', 'shoulders') for m in BODY['muscles']])
+attr('mcov', 'FLOAT', np.minimum(1, (MWT * REAL[MID]).sum(1)))
 attr('rest', 'FLOAT_VECTOR', np.stack([P0[:, 0], -P0[:, 2], P0[:, 1]], 1), 'vector')   # textures stay on the body as it moves
 attr('glow', 'FLOAT_COLOR', np.zeros((NV, 4)), 'color')
 attr('glowI', 'FLOAT', np.zeros(NV))
@@ -324,7 +342,10 @@ uncloth = math_('SUBTRACT', 1., cloth)
 stitch = band(cd_, .0055, .0075, .0012)                                  # a line of stitching just inside every edge
 wband = band(a_band.outputs['Fac'], .0012, .039, .0015)                 # the waistband and the underband: a strip along their edge,
 seam = band(a_band.outputs['Fac'], .0405, .0425, .0009)                  # sewn on
-hw = math_('MULTIPLY', math_('MULTIPLY', smooth(a_glow.outputs['Alpha'], .24, .48), smooth(a_gi.outputs['Fac'], .5, .8)), uncloth)
+GLOW_OVER = SH.get('glowOver', 0)                                        # 1: the working muscles show through the clothes;
+over_v = N_('ShaderNodeValue'); over_v.outputs[0].default_value = float(GLOW_OVER)   # each frame's own (its 'over') in apply()
+hw = math_('MULTIPLY', math_('MULTIPLY', smooth(a_glow.outputs['Alpha'], .24, .48), smooth(a_gi.outputs['Fac'], .5, .8)),
+           math_('ADD', uncloth, math_('MULTIPLY', cloth, over_v.outputs[0])))
 fib = math_('MULTIPLY_ADD', math_('SINE', math_('MULTIPLY', a_fib.outputs['Fac'], 2 * math.pi)), .5, .5)
 fibk = math_('SUBTRACT', 1., math_('MULTIPLY', SH['fiber'], math_('SUBTRACT', 1., fib)))
 hc = scale_rgb(a_glow.outputs['Color'], fibk)                            # the muscle's colour, striped darker along its fibres
@@ -338,6 +359,10 @@ weave = N_('ShaderNodeTexNoise'); Lk(a_rest.outputs['Vector'], weave.inputs['Vec
 weave.inputs['Scale'].default_value = 650; weave.inputs['Detail'].default_value = 1
 height = math_('ADD', math_('SUBTRACT', math_('MULTIPLY', math_('MULTIPLY', weave.outputs['Fac'], cloth), .5), math_('ADD', stitch, math_('MULTIPLY', seam, 1.2))),
                math_('MULTIPLY', wband, .7))
+FIBERS = TUNE.get('fibers', 0)   # the fibres pressed into the bare skin, like an anatomy model's striations (0: none)
+if FIBERS > 0:
+    height = math_('ADD', height, math_('MULTIPLY', math_('MULTIPLY', math_('SUBTRACT', fib, .5),
+                                                      math_('MULTIPLY', attr_node('mcov').outputs['Fac'], uncloth)), FIBERS))
 bump = N_('ShaderNodeBump'); bump.inputs['Strength'].default_value = .55; bump.inputs['Distance'].default_value = .0009
 Lk(height, bump.inputs['Height'])
 bsdf = N_('ShaderNodeBsdfPrincipled'); outm = N_('ShaderNodeOutputMaterial')
@@ -372,13 +397,20 @@ def set_glow(f):
 # —— the camera ——
 cd = bpy.data.cameras.new('camera'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_start = .1; cd.clip_end = 80
 cam = bpy.data.objects.new('camera', cd); scene.collection.objects.link(cam); scene.camera = cam
-cd.dof.use_dof = A.fstop > 0; cd.dof.aperture_fstop = max(A.fstop, .1)
+cd.dof.use_dof = A.fstop >= 0; cd.dof.aperture_fstop = max(A.fstop, .1)
+def fstop_for(fr):
+    """The aperture for frame fr: --fstop, or one that keeps the subject sharp all through its depth (the page's depth,
+    seen from the camera) while what is further off softens, as a photographer stops down for a close shot."""
+    if A.fstop > 0: return A.fstop
+    d = max(.3, fr.get('focus', 3.)) * 1000; D = max(.25, fr.get('depth', .6)) * 1000 * 1.15   # mm
+    f = 12 / math.tan(math.radians(fr['fov']) / 2)     # the film's focal length (a 24 mm sensor, fitted vertically)
+    return min(22., max(1.4, D * f * f / (2 * .02 * d * d)))   # depth of field ≈ 2·N·c·d²/f², c a pixel or so
 def place_camera(fr, tall=H):
     """The page's camera of frame fr, for a picture `tall` pixels high at the film's focal length (taller: a wider view)."""
     cam.matrix_world = Matrix((C4 @ mat(fr['camera'])).tolist())
     cd.angle_y = 2 * math.atan(math.tan(math.radians(fr['fov']) / 2) * tall / H)
     if 'focus' in fr: cd.dof.focus_distance = max(.2, fr['focus'])
-if QUICK: place_camera(FR[BASE], BH)
+    if A.fstop >= 0: cd.dof.aperture_fstop = fstop_for(fr)
 
 # ——————————————————————————————— rendering ———————————————————————————————
 r = scene.render
@@ -426,13 +458,20 @@ vs.look = 'None'; vs.exposure = math.log2(.9) + TUNE.get('exposure', 0)
 say(f'Cycles on {dev}, {"the quick way (still camera, " + str(BW) + "×" + str(BH) + ") for " if QUICK else ""}{W}×{H}, '
     f'{A.samples} samples, view {vs.view_transform}{", tune " + str(TUNE) if TUNE else ""}')
 
+def show_props(fr, only=None):
+    """Each prop where frame fr places it; hidden if fr has none of it (only: of those, show just these names)."""
+    for name, parts in PARTS.items():
+        on = name in fr['props'] and (only is None or name in only)
+        if on: props[name].matrix_world = Matrix((C4 @ mat(fr['props'][name]) @ C4.T).tolist())
+        for o in parts: o.hide_render = not on
+
 def apply(f):
     fr = FR[f]
     V = skinned(f)
     me.vertices.foreach_set('co', V.ravel()); me.update()
     set_glow(f)
-    for name, ob in props.items():
-        if name in fr['props']: ob.matrix_world = Matrix((C4 @ mat(fr['props'][name]) @ C4.T).tolist())
+    over_v.outputs[0].default_value = float(fr.get('over', GLOW_OVER))
+    show_props(fr)
     if not QUICK: place_camera(fr)
     return V
 
@@ -447,16 +486,24 @@ if QUICK:
     MARGIN, FEATHER = 30, 18                       # pixels round the box; the soft edge it is laid in with
     REACH = 1.                                     # metres from the body a shadow is followed: further, it is too faint and soft to see
     SAMP = np.arange(0, NV, 23); SAMP_SH = np.arange(0, NV, 131)
-    Mbi = np.linalg.inv(np.array(cam.matrix_world))
+    def still_props(s):
+        """The props shown all through shot s that never move in it, by name, with their matrix: they go in its plate."""
+        fs = frames_of(s); out = {}
+        for name, m in FR[fs[0]]['props'].items():
+            m0 = np.array(m)
+            if all(name in FR[f]['props'] and np.abs(np.array(FR[f]['props'][name]) - m0).max() < 1e-6 for f in fs): out[name] = m
+        return out
+    STILL_OF = {s: still_props(s) for s in sorted(set(SHOT))}
     def to_px(P):   # Blender world points → the still view's pixels (x right, y down)
         pc = P @ Mbi[:3, :3].T + Mbi[:3, 3]; z = np.maximum(-pc[:, 2], 1e-3)
         return np.stack([BW / 2 + FPX * pc[:, 0] / z, BH / 2 - FPX * pc[:, 1] / z], 1)
     def corners(objs): return [np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in objs]
-    def shadow_hits(V):
-        """Where the figure's shadow lands: rays from each shadow-casting light, past the figure, onto the room."""
+    def shadow_hits(V, live):
+        """Where the figure's shadow lands (and that of what moves with it, live): rays from each shadow-casting light,
+        past them, onto the room and the kit standing still."""
         dg = bpy.context.evaluated_depsgraph_get(); hits = []
-        skip = {'figure', *(o.name for o in PROP_OBJS)}
-        pts = np.concatenate([V[SAMP_SH]] + corners(PROP_MESHES))
+        skip = {'figure', *(o.name for o in live)}
+        pts = np.concatenate([V[SAMP_SH]] + corners([o for o in live if o.type == 'MESH']))
         for kind, s in SHADOW_FROM:
             for p in pts:
                 d = s if kind == 'sun' else p - s
@@ -465,13 +512,15 @@ if QUICK:
                     ok, loc, _n, _i, ob, _m = scene.ray_cast(dg, o, d, distance=60)
                     if not ok: break
                     orig = ob.original
-                    if orig.name in skip or orig.get('cameraOnly'): o = loc + d * .005; continue
+                    if orig.name in skip or orig.get('cameraOnly') or orig.hide_render: o = loc + d * .005; continue
                     if (loc - Vector(p)).length <= REACH: hits.append(tuple(loc))
                     break
         return np.array(hits).reshape(-1, 3)
-    def frame_box(V):
+    def frame_box(V, f):
         bpy.context.view_layer.update()
-        px = to_px(np.concatenate([V[SAMP]] + corners(PROP_MESHES) + [shadow_hits(V)]))
+        still = STILL_OF[SHOT[f]]
+        live = [o for name in FR[f]['props'] if name not in still for o in PARTS.get(name, [])]   # what moves in this shot
+        px = to_px(np.concatenate([V[SAMP]] + corners([o for o in live if o.type == 'MESH']) + [shadow_hits(V, live)]))
         x0, y0 = np.floor(px.min(0)) - MARGIN; x1, y1 = np.ceil(px.max(0)) + MARGIN
         return int(max(0, x0)), int(max(0, y0)), int(min(BW, x1)), int(min(BH, y1))
     def set_border(x0, y0, x1, y1):   # pixel box (y down) → Blender's border (fractions, y up); +.5 so its rounding lands on our pixels
@@ -487,31 +536,39 @@ if QUICK:
         if y1 < BH: d = np.minimum(d, h - yy)
         m = np.clip(d / FEATHER, 0, 1); return (m * m * (3 - 2 * m))[..., None]
 
-    # the plate: the room without the figure, from the still camera, once
-    plate_path = os.path.join(OUT, 'plate.png'); plate_meta = os.path.join(OUT, 'plate.json')
-    want = {'size': [BW, BH], 'samples': A.plate_samples, 'fstop': A.fstop, 'camera': FR[BASE]['camera'],
-            'tune': {k: v for k, v in TUNE.items() if k not in FIGURE_ONLY},
-            'scene': hashlib.sha1(b''.join(open(os.path.join(DATA, n), 'rb').read() for n in ('scene.glb', 'scene.json')
-                                           + (('env.bin',) if os.path.exists(os.path.join(DATA, 'env.bin')) else ()))).hexdigest()}
-    if not (A.resume and os.path.exists(plate_path) and os.path.exists(plate_meta) and json.load(open(plate_meta)) == want):
-        body.hide_render = True
-        for o in PROP_OBJS: o.hide_render = True
+    # the plates: each shot's room without the figure (with the kit standing still in it), from its still camera, once
+    SCENE_SUM = hashlib.sha1(b''.join(open(os.path.join(DATA, n), 'rb').read() for n in ('scene.glb', 'scene.json')
+                                      + (('env.bin',) if os.path.exists(os.path.join(DATA, 'env.bin')) else ()))).hexdigest()
+    def plate_path(s): return os.path.join(OUT, f'plate{s:03d}.png')
+    def draw_plate(s):
+        b = FR[SHOT_BASE[s]]; still = STILL_OF[s]; path = plate_path(s); meta = path[:-4] + '.json'
+        want = {'size': [BW, BH], 'samples': A.plate_samples, 'fstop': A.fstop, 'camera': b['camera'],
+                'kit': {k: [round(x, 5) for x in v] for k, v in sorted(still.items())},
+                'tune': {k: v for k, v in TUNE.items() if k not in FIGURE_ONLY}, 'scene': SCENE_SUM}
+        if A.resume and os.path.exists(path) and os.path.exists(meta) and json.load(open(meta)) == want: return
+        place_camera(b, BH); body.hide_render = True; show_props(b, only=still)
         r.use_border = False; t = time.time()
-        render_to(plate_path, A.plate_samples, .01)
-        json.dump(want, open(plate_meta, 'w'))
-        say(f'plate {BW}×{BH} in {time.time() - t:.1f}s')
+        render_to(path, A.plate_samples, .01)
+        json.dump(want, open(meta, 'w'))
         body.hide_render = False
-        for o in PROP_OBJS: o.hide_render = False
-    if A.plate_only: say('done (the plate)'); sys.exit(0)
-    PLATE = np.asarray(Image.open(plate_path).convert('RGB'), np.float32)
+        say(f'plate for shot {s} ({BW}×{BH}{", with " + ", ".join(sorted(still)) if still else ""}) in {time.time() - t:.1f}s')
+    PLATE, Mbi, cur_shot = None, None, [None]
+    def use_shot(s):   # the still camera and the plate of shot s
+        global PLATE, Mbi
+        if cur_shot[0] == s: return
+        cur_shot[0] = s
+        place_camera(FR[SHOT_BASE[s]], BH); bpy.context.view_layer.update()
+        Mbi = np.linalg.inv(np.array(cam.matrix_world))
+        PLATE = np.asarray(Image.open(plate_path(s)).convert('RGB'), np.float32)
     BOXDIR = os.path.join(OUT, 'box'); os.makedirs(BOXDIR, exist_ok=True)
 
     TIMES = {}
     def lap(k, t0): TIMES[k] = TIMES.get(k, 0) + time.time() - t0; return time.time()
     def quick_frame(f, path):
         t0 = time.time()
+        use_shot(SHOT[f])
         V = apply(f); t0 = lap('pose', t0)
-        x0, y0, x1, y1 = frame_box(V); t0 = lap('box', t0)
+        x0, y0, x1, y1 = frame_box(V, f); t0 = lap('box', t0)
         set_border(x0, y0, x1, y1)
         bp = os.path.join(BOXDIR, f'{f:05d}.png' if A.keep else f'box{A.offset}.png')   # one per worker
         render_to(bp, A.samples, .03); t0 = lap('cycles', t0)
@@ -533,6 +590,9 @@ else: todo = list(range(NF))
 todo = todo[A.offset::max(1, A.stride)]
 left = [f for f in todo if not (A.resume and os.path.exists(os.path.join(OUT, f'{f:05d}.png')))]
 if len(left) < len(todo): say(f'{len(todo) - len(left)} frames already drawn; {len(left)} to go')
+if QUICK:   # the plates of the shots these frames are in (--plate-only: of every shot asked for, before the workers start)
+    for s in sorted({SHOT[f] for f in (todo if A.plate_only else left)}): draw_plate(s)
+    if A.plate_only: say(f'done (the plates of {len({SHOT[f] for f in todo})} shots)'); sys.exit(0)
 spent = []
 for n, f in enumerate(left):
     path = os.path.join(OUT, f'{f:05d}.png')

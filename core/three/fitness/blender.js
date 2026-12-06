@@ -1,8 +1,11 @@
 // A film handed to Blender: everything core/three/fitness/blender/render.py needs to draw the same frames with Cycles.
 // A demo sets window.BLENDER = blenderHooks({ ... }) and core/three/fitness/blender/export.mjs reads it:
-//   scene()   the set and the moving props as one GLB (base64), and the lights and the world (as three.js has them)
+//   scene()   the set, the kit and the moving props as one GLB (base64), and the lights and the world (as three.js has them)
 //   body()    the figure: its rest shape (carved), skin weights, clothing, crease shading, fibres and muscle regions
-//   frame(t)  one frame: the skinning matrices, the camera, the muscles at work and where each prop is
+//   frame(t)  one frame: the skinning matrices, the camera, the muscles at work, where each prop and piece of kit is
+//             (those not in the frame are left out), and the shot it belongs to
+// Kit is what comes and goes with the shots but stands still within one (a bench, a cable tower): render.py draws it
+// into each shot's plate. Props move every frame (a barbell, a cable, a machine's lever): it draws them with the figure.
 // Blender does the rest: the same skinning (in numpy), the same clothing edges and muscle colours (in its shader nodes),
 // lit by the same lights. Positions are three.js's (metres, y up); render.py turns them into Blender's (z up).
 import * as THREE from 'three';
@@ -21,17 +24,21 @@ const lin = c => [c.r, c.g, c.b];   // three.js keeps colours linear, as Blender
 
 /**
  * The set (every visible mesh in `set`, placed as it stands in the world; an instanced mesh becomes one mesh per
- * instance, keeping its colour) and the props that move (each at the origin, named, for render.py to place frame by
- * frame), as a GLB in base64. A mesh's userData goes along (as glTF extras, which Blender keeps as custom
- * properties): userData.cameraOnly = true makes it a thing the camera sees but light passes through (render.py), for
- * a ceiling that three.js's environment light, unblocked, shines through.
+ * instance, keeping its colour), the props and the kit (each in its own frame, named prop_<name>, for render.py to
+ * place frame by frame; a prop or kit inside another goes on its own, not as part of the other), as a GLB in base64.
+ * A mesh's userData goes along (as glTF extras, which Blender keeps as custom properties): userData.cameraOnly = true
+ * makes it a thing the camera sees but light passes through (render.py), for a ceiling that three.js's environment
+ * light, unblocked, shines through.
  */
-export async function sceneGLB(set, props = {}) {
+export async function sceneGLB(set, props = {}, kit = {}) {
   const root = new THREE.Group(), M = new THREE.Matrix4(), col = new THREE.Color();
+  const own = { ...kit, ...props }, owned = new Set(Object.values(own));
+  const inOwned = (o, stop = null) => { for (let p = o; p && p !== stop; p = p.parent) if (owned.has(p)) return true; return false; };
   set.updateMatrixWorld(true);
+  for (const o of owned) o.updateWorldMatrix(true, true);
   let k = 0;
   set.traverse(o => {
-    if (!o.isMesh || !o.visible) return;
+    if (!o.isMesh || !o.visible || inOwned(o)) return;
     const place = (mesh, m) => { mesh.matrixAutoUpdate = false; mesh.matrix.copy(m); mesh.name = `set_${k++}_${o.name || o.type}`; mesh.userData = { ...o.userData }; root.add(mesh); };
     if (o.isInstancedMesh) {
       for (let i = 0; i < o.count; i++) {
@@ -42,9 +49,16 @@ export async function sceneGLB(set, props = {}) {
       }
     } else place(new THREE.Mesh(o.geometry, o.material), o.matrixWorld);
   });
-  for (const [name, o] of Object.entries(props)) {
+  for (const [name, o] of Object.entries(own)) {
     const g = new THREE.Group(); g.name = 'prop_' + name;
-    for (const c of o.children) g.add(c.clone(true));
+    const inv = new THREE.Matrix4().copy(o.matrixWorld).invert();
+    o.traverse(c => {
+      if (!c.isMesh || (c !== o && inOwned(c.parent, o)) || (c !== o && owned.has(c))) return;
+      for (let p = c; p && p !== o; p = p.parent) if (!p.visible) return;   // hidden by design inside it (its own visibility is the frame's)
+      const m = new THREE.Mesh(c.geometry, c.material); m.matrixAutoUpdate = false; m.matrix.multiplyMatrices(inv, c.matrixWorld);
+      m.name = `${name}_${c.name || 'part'}`; m.userData = { ...c.userData }; for (const key of Object.keys(m.userData)) if (typeof m.userData[key] === 'function' || m.userData[key]?.isVector3) delete m.userData[key];
+      g.add(m);
+    });
     root.add(g);
   }
   const glb = await new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true });
@@ -109,7 +123,7 @@ export function envPanoramaOrNull(renderer, ...a) {
 export function bodyData(fig) {
   const geo = fig.mesh.geometry, at = geo.attributes, u = fig.skin.userData, o = fig.opts;
   const color = c => lin(new THREE.Color(c));
-  // the weights as floats (the GLB stores them as normalized bytes; getComponent undoes that)
+  // the weights as floats (the GLB stores them as normalized integers; getComponent undoes that)
   const sw = at.skinWeight, weights = new Float32Array(sw.count * 4);
   for (let i = 0; i < sw.count; i++) for (let k = 0; k < 4; k++) weights[i * 4 + k] = sw.getComponent(i, k);
   return {
@@ -121,14 +135,16 @@ export function bodyData(fig) {
     bones: fig.mesh.skeleton.bones.length, muscles: MUSCLES,
     skin: color(o.skin || '#a9afb6'), clothColor: color(o.cloth || '#f07a1c'), highlight: color(o.highlight || '#ff4a1c'),
     // the shader's settings (body.js skinMaterial), so Blender's version can match it
-    shade: { glow: u.uGlow.value, fiber: u.uFiber.value, fibStep: u.uFibStep.value, cavity: u.uCavity.value, clothRough: u.uClothRough.value },
+    shade: { glow: u.uGlow.value, fiber: u.uFiber.value, fibStep: u.uFibStep.value, cavity: u.uCavity.value, clothRough: u.uClothRough.value, glowOver: u.uGlowOver.value },
   };
 }
 
+/** Whether o shows: it and everything it hangs from visible. */
+const shows = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
 /**
  * One frame, after the demo has posed everything for time t: per bone, the matrix taking a rest vertex to where it
  * is now in the world (three.js's skinning, with the figure's own placing folded in); the camera; the muscles at work;
- * and each prop's world matrix.
+ * and the world matrix of each prop (and piece of kit) that shows in it.
  */
 export function frameData(fig, camera, props = {}, extra = {}) {
   fig.root.updateMatrixWorld(true); camera.updateMatrixWorld(true);
@@ -139,18 +155,21 @@ export function frameData(fig, camera, props = {}, extra = {}) {
   const st = fig.muscleState();
   return {
     bones: b64(out), camera: camera.matrixWorld.toArray(), fov: camera.fov, act: st.act, col: st.col,
-    props: Object.fromEntries(Object.entries(props).map(([k, o]) => [k, o.matrixWorld.toArray()])), ...extra,
+    props: Object.fromEntries(Object.entries(props).filter(([, o]) => shows(o)).map(([k, o]) => [k, o.matrixWorld.toArray()])), ...extra,
   };
 }
 
 /**
- * window.BLENDER for a demo: set, the scene, the figure, the camera, the props, update(t) that poses them, and tune:
- * the film's adjustments to Blender's look (render.py --tune; e.g. FILM.blender = { key: 1.6, env: .55 }).
+ * window.BLENDER for a demo: set, the scene, the figure, the camera, the props (that move), the kit (that comes and goes
+ * with the shots), update(t) that poses them, extra(t) (more for each frame: focus, and shot, the shot it belongs to:
+ * a new shot is a cut, with its own still camera and plate the quick way), and tune: the film's adjustments to
+ * Blender's look (render.py --tune; e.g. FILM.blender = { key: 1.6, env: .55 }).
  */
-export function blenderHooks({ set, scene, fig, camera, renderer, props = {}, update, extra = () => ({}), tune = null }) {
+export function blenderHooks({ set, scene, fig, camera, renderer, props = {}, kit = {}, update, extra = () => ({}), tune = null }) {
+  const all = { ...kit, ...props };
   return {
-    scene: async () => ({ glb: await sceneGLB(set, props), ...lightsOf(scene), env: scene.environment && renderer ? envPanoramaOrNull(renderer) : null, tune }),
+    scene: async () => ({ glb: await sceneGLB(set, props, kit), statics: Object.keys(kit), ...lightsOf(scene), env: scene.environment && renderer ? envPanoramaOrNull(renderer) : null, tune }),
     body: () => bodyData(fig),
-    frame: t => { update(t); return frameData(fig, camera, props, extra(t)); },
+    frame: t => { update(t); return frameData(fig, camera, all, extra(t)); },
   };
 }

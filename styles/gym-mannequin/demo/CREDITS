@@ -1,4 +1,4 @@
-Gym Mannequin demo · Shoulders & Arms · third-party assets and sources
+Workout Style demo · Chest day · third-party assets and sources
 
 ## The body
 - core/assets/fitness/female.glb and male.glb are built by core/three/fitness/tools/make_bodies.py from the MakeHuman
@@ -6,6 +6,13 @@ Gym Mannequin demo · Shoulders & Arms · third-party assets and sources
   make_bodies.sh takes those files out of the MPFB 2.0.18 package on extensions.blender.org, which carries them; only the
   CC0 files are used. The muscle carving, the clothing and the muscle regions are this library's own code.
 - make_bodies.sh --blender can shape the bodies with MPFB itself (GPL-3.0) in Blender: it is only run, never shipped.
+
+## The exercise library
+- core/three/fitness/exercises/exercises.json: the exercises' names, body parts, equipment, target and helper muscles and
+  instructions, from the Exercises Dataset by Hasan Emir Yıldırım (MIT License; https://github.com/hasaneyldrm/exercises-dataset),
+  trimmed by core/three/fitness/tools/get_exercises.py. The license and the commit used are in core/three/fitness/exercises/LICENSE.
+  Only its data is used: its pictures and animations (© Gym visual) are not part of the library and are never shown.
+- The moves, the equipment (core/three/fitness/kit.js), the poses and which exercises each move shows are this library's own.
 
 ## Rendering
 - three.js (MIT), as the library uses it everywhere. In a cloud workspace the film is drawn by Blender's Cycles
@@ -20,5 +27,5 @@ Gym Mannequin demo · Shoulders & Arms · third-party assets and sources
   core/audio/sfx.py helpers: no samples, no recordings, no voice.
 
 ## Images
-- None. The gym, the equipment and the anatomy thumbnails are drawn by code. No photographs, no AI-generated images.
+- None. The studio, the gym, the equipment and the anatomy thumbnails are drawn by code. No photographs, no AI-generated images.
 - No brand: the gym, the clothing and the screen carry no names or logos.

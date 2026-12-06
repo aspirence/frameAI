@@ -9,12 +9,13 @@
 //   m.setMuscles({ deltFront: 1 });         // glow strength 0..1 in the highlight colour,
 //   m.setMuscles({ quads: ['#2bd96b', 1] }) // or a colour of its own
 //
-// The detail of a fitness model's figure comes with the GLB: the grooves between muscles (tools/anatomy.py, stored as
-// _CARVE, carved in at load as deep as `definition` asks, never under the clothes) and how far each point sits in a
-// hollow (_CAVITY carved, _CAVITY0 smooth; mixed to match the carve), which shades the creases like soft contact
-// shadow. A working muscle is painted, not lit: its mask's colour, matte, with the fibres running along it as darker
-// stripes; muscles helping at under half strength fade out, so only the movers read. uGlowOver = 1 shows them
-// through the clothes too, for anatomy charts (the gym's thumbnails).
+// The detail of a fitness model's figure comes with the GLB: the muscles' masses and the creases between them
+// (tools/anatomy.py, stored as _CARVE, carved in at load as deep as `definition` asks, never under the clothes) and how
+// far each point sits in a hollow (_CAVITY carved, _CAVITY0 smooth; mixed to match the carve), which shades the creases
+// like soft contact shadow. A working muscle is painted, not lit: its mask's colour, matte, with the fibres running
+// along it as darker stripes; muscles helping at under half strength fade out, so only the movers read. glowOver: 1
+// (uGlowOver) shows them through the clothes too, for anatomy charts (the gym's thumbnails) or a woman's chest workout;
+// 0 (the default) keeps them under the clothes.
 //
 // Units are metres; the figure stands on y = 0 and faces +z. Every bone rests unrotated (make_bodies.py), so the
 // body's own axes are the world's in the rest pose: x to the figure's left, y up, z forward.
@@ -29,13 +30,13 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 /** Clothing per sex: the regions are measured from the skeleton (see clothAt). */
 const CLOTHES = {
   female: { top: 'bra', shorts: { to: .6, waist: .05 } },     // a cropped sports bra with wide straps; shorts to a third of the thigh, the waistband under the navel
-  male: { top: null, shorts: { to: .22, waist: .07 } },       // shorts to above the knee
+  male: { top: null, shorts: { to: .45, waist: .07 } },       // shorts to mid-thigh, the quads bare below them
 };
 
 function skinMaterial(o) {
   const u = {
     uGlow: { value: .3 }, uFiber: { value: .45 }, uFibStep: { value: .007 }, uCavity: { value: .32 },
-    uGlowOver: { value: 0 },   // 1: the muscles show through the clothes (an anatomy chart)
+    uGlowOver: { value: o.glowOver ?? 0 },   // 1: the muscles show through the clothes (an anatomy chart; loadBody's glowOver)
     uCloth: { value: new THREE.Color(o.cloth || '#f07a1c') }, uClothRough: { value: .78 },
     // the body's landmarks for the clothing (set by loadBody): bust height, collarbones, knees, hips; the waist (root),
     // the shorts' leg (share of the thigh left bare), their waistband and the shoulder joints' x; then 1 for a bra,
@@ -135,7 +136,7 @@ export async function loadBody(o = {}) {
   const GROUPS = {
     arm: /^(upperarm|lowerarm|wrist|finger|metacarpal)/, upperArm: /^upperarm/, shoulder: /^(shoulder01|clavicle)/,
     fore: /^lowerarm/, hand: /^(wrist|finger|metacarpal)/, torso: /^(root|spine|breast|clavicle)/, pelvis: /^pelvis/,
-    thigh: /^upperleg/, shin: /^lowerleg/, neck: /^neck/,
+    thigh: /^upperleg/, shin: /^lowerleg/, neck: /^neck/, foot: /^(foot|toe)/, head: /^head/,
   };
   const GN = Object.keys(GROUPS), inGroup = names.map(nm => GN.map(g => GROUPS[g].test(nm)));
   const gw = Object.fromEntries(GN.map(g => [g, 0]));
@@ -190,6 +191,12 @@ export async function loadBody(o = {}) {
     return Math.atan2(b.dot(l.e2), b.dot(l.e1)) * l.r;
   };
   const mw = new Float32Array(MUSCLES.length), pr = new THREE.Vector3();
+  // the places the body can rest on (setPose's support): which vertices are the soles, the knees, the back…, each also
+  // by side (solesL, handsR, …)
+  const REG = {};
+  for (const k of ['soles', 'heels', 'toes', 'knees', 'shins', 'hands', 'forearms', 'thighsBack', 'butt', 'back', 'upperBack', 'backside', 'head', 'lap'])
+    for (const s of ['', 'L', 'R']) REG[k + s] = [];
+  const footY = R('foot_L').y, footZ = R('foot_L').z, toeZ = R('toe1-1_L').z, rootZ = R('root').z;
   for (let i = 0; i < N; i++) {
     p.fromBufferAttribute(pos, i); n.fromBufferAttribute(nor, i);
     for (const g of GN) gw[g] = 0;
@@ -198,6 +205,26 @@ export async function loadBody(o = {}) {
       const ig = inGroup[si.getComponent(i, k)]; for (let q = 0; q < GN.length; q++) if (ig[q]) gw[GN[q]] += w;
     }
     const side = Math.sign(p.x) || 1, ax = Math.abs(p.x), L = side > 0 ? 'L' : 'R';
+    {
+      const add = k => { REG[k].push(i); REG[k + L].push(i); };
+      if (gw.foot > .5) {
+        if (p.y < footY * .4) { add('soles'); if (p.z < footZ + .02) add('heels'); }
+        if (p.z > toeZ - .005) add('toes');
+      }
+      if (gw.shin + gw.thigh > .5 && p.distanceTo(R('lowerleg01_' + L)) < .075 && n.z > .25) add('knees');
+      if (gw.shin > .5 && n.z > .4) add('shins');
+      if (gw.hand > .5) add('hands');
+      if (gw.fore > .5) add('forearms');
+      if (gw.thigh > .5 && n.z < -.35 && p.y > kneeY + .08) add('thighsBack');
+      const butt = gw.torso + gw.pelvis + gw.thigh > .5 && n.z < -.3 && p.y < rootY + .03 && p.y > hipY - .13 && p.z < rootZ;
+      const back = gw.torso > .5 && n.z < -.45 && p.y > rootY + .02 && p.y < clavY + .03;
+      if (butt) add('butt');
+      if (back) { add('back'); if (p.y > nip) add('upperBack'); }
+      if (butt || back) add('backside');
+      if (gw.head > .5) add('head');
+      // the lap: the front of the hips, where a bar rests in a hip thrust
+      if (gw.torso + gw.pelvis + gw.thigh > .5 && n.z > .35 && p.y < rootY + .02 && p.y > hipY - .1 && ax < .19) add('lap');
+    }
     // clothing is drawn by the shader (clothAt); it needs only how far a vertex is from being the arm's
     aOffArm[i] = (.5 - gw.arm) * .06;
     // muscles
@@ -263,10 +290,12 @@ export async function loadBody(o = {}) {
       if (k === 0) aFib[i] = fibreAt(id, L, ax);
     }
   }
-  // the muscles' definition (make_bodies.py, anatomy.py): each vertex sinks along its normal into the grooves between
-  // muscles, as deep as the film asks (definition 0 smooth, 1 as built, 2 twice as deep, ...), except under the clothes,
-  // where the fabric lies smooth over them; then the normals for the light, and the cavity shading to match, mixed
-  // from its measures on the smooth figure and on the carved one
+  // (a sample of each place is enough to find where it touches down)
+  for (const k in REG) { const a = REG[k], st = Math.ceil(a.length / 160); REG[k] = Int32Array.from(a.filter((_, q) => q % st === 0)); }
+  // the muscles' definition (make_bodies.py, anatomy.py): each vertex moves along its normal, out on a muscle's mass
+  // and in at the creases between muscles, as far as the film asks (definition 0 smooth, 1 as built, 2 twice as deep,
+  // ...), except under the clothes, where the fabric lies smooth over them; then the normals for the light, and the
+  // cavity shading to match, mixed from its measures on the smooth figure and on the carved one
   const def = o.definition ?? 1, carve = geo.attributes._carve;
   if (carve) {
     const c1 = geo.attributes._cavity, c0 = geo.attributes._cavity0, cav = new Float32Array(N), q = new Float32Array(N);
@@ -336,7 +365,7 @@ export async function loadBody(o = {}) {
 
   // —— posing (mannequin.js's pose format) ——
   const qE = (x = 0, y = 0, z = 0, order = 'YXZ') => new THREE.Quaternion().setFromEuler(new THREE.Euler(x * D, y * D, z * D, order));
-  const DOWN = new THREE.Vector3(0, -1, 0), UPY = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
+  const DOWN = new THREE.Vector3(0, -1, 0), UPY = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0), Z1 = new THREE.Vector3(0, 0, 1);
   const aimQ = (s, f = 0, ab = 0, tw = 0) => {
     const F = Math.min(f, 176) * D, A = ab * D;
     const v = new THREE.Vector3(s * Math.sin(A), -Math.cos(A) * Math.cos(F), Math.cos(A) * Math.sin(F)).normalize();
@@ -352,14 +381,46 @@ export async function loadBody(o = {}) {
     bone.parent.getWorldQuaternion(pw); root.getWorldQuaternion(tmpQ);
     bone.quaternion.copy(pw.invert().multiply(tmpQ).multiply(W));
   }
+  // palms flat and facing down, fingers ahead (pose.hands = 'floor'): the hand's frame as mannequin.js's angles see it
+  const FLAT = {};
+  for (const [s, L] of [[1, 'L'], [-1, 'R']])
+    FLAT[L] = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, s, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-s, 0, 0)));
   /**
    * pose: { hips: [lean forward, turn, tilt], chest, neck, head: same; shoulderL/R: [flex, abduct, twist];
    *   elbowL/R: bend; wristL/R: [flex, twist, deviate]; hipL/R: [flex, abduct, twist]; kneeL/R: bend; ankleL/R: toes up;
    *   valgus: how far the shins angle out from the knees (both legs; with the hips drawn in, knees together, feet apart);
-   *   grip: 0..1 (default 1, a closed hand); seat: [x, y, z] for the hips (seated moves; otherwise the feet stay
-   *   planted on the floor); root: [x, y, z] extra offset }   (degrees and metres, as in mannequin.js)
+   *   grip: 0..1 (default 1, a closed hand); hands: 'floor' lays the palms flat, facing down, fingers ahead, whatever
+   *   the arms do (push-ups, planks, dips off a bench; the wrist's twist still turns the forearm);
+   *   feet: 'floor' keeps the soles flat on the ground (the default, except with support), 'free' turns them with the
+   *   shins (ankle then counts from square to the shin);
+   *   shrug: degrees the collarbones lift (a shrug, an upright row's top);
+   *   seat: [x, y, z] for the hips (seated moves); otherwise the feet stay planted on the floor: plant 'L' or 'R' keeps
+   *   that foot where it stands and lets the other step (a lunge), else the two share the move;
+   *   support: the body rests on something other than its feet (a bench, the floor, a bar; see support below);
+   *   root: [x, y, z] extra offset }   (degrees and metres, as in mannequin.js)
    */
   function setPose(p = {}) {
+    poseJoints(p);
+    if (p.support) support(p);
+    else if (p.seat) bones.root.position.set(p.seat[0], p.seat[1], p.seat[2]);
+    else {
+      // keep the feet where they stand: move the body so the ankles return to their place on the floor
+      const fa = bones['foot_L'].getWorldPosition(a), fb = bones['foot_R'].getWorldPosition(b);
+      root.worldToLocal(fa); root.worldToLocal(fb);
+      if (p.plant === 'L' || p.plant === 'R') {
+        const f = p.plant === 'L' ? fa : fb, f0 = R('foot_' + p.plant);
+        bones.root.position.x -= f.x - f0.x; bones.root.position.z -= f.z - f0.z;
+      } else {
+        bones.root.position.x -= (fa.x + fb.x) / 2 - ankleRest.x;
+        bones.root.position.z -= (fa.z + fb.z) / 2 - ankleRest.z;
+      }
+      bones.root.position.y -= Math.min(fa.y, fb.y) - ankleRest.y;
+    }
+    if (p.root) bones.root.position.add(a.set(p.root[0], p.root[1], p.root[2]));
+    root.updateMatrixWorld(true);
+  }
+  /** The joints of a pose, the body standing where it rests (root at its rest place). */
+  function poseJoints(p) {
     const Wh = qE(...(p.hips || []));
     bones.root.quaternion.copy(Wh); bones.root.position.copy(rootRest);
     const c = qE(...(p.chest || [])), step = I.clone().slerp(c, 1 / spine.length);
@@ -368,41 +429,160 @@ export async function loadBody(o = {}) {
     const nq = I.clone().slerp(qE(...(p.neck || [])), 1 / neck.length);
     for (const k of neck) bones[k].quaternion.copy(nq);
     bones.head.quaternion.copy(qE(...(p.head || [])));
+    // a shrug lifts the collarbones (the arms keep their angles; their joints ride up with them). An arm raised high
+    // lifts its collarbone as well, as the shoulder blade turns up with the arm (none below 60° from hanging, some 9° at
+    // shoulder height, 28° overhead): without it the skin between the back and a raised arm stretches flat
+    for (const [s, L] of [[1, 'L'], [-1, 'R']]) if (bones['clavicle_' + L]) {
+      const [f = 0, ab = 0] = p['shoulder' + L] || [], elev = Math.acos(Math.cos(ab * D) * Math.cos(Math.min(f, 176) * D)) / D;
+      const lift = Math.min(28, Math.max(0, (elev - 60) * .3));
+      bones['clavicle_' + L].quaternion.setFromAxisAngle(Z1, s * ((p.shrug ?? 0) + lift) * D);
+    }
+    const freeFeet = p.feet ? p.feet === 'free' : !!p.support;
     for (const [s, L] of [[1, 'L'], [-1, 'R']]) {
       const Ws = Wc.clone().multiply(aimQ(s, ...(p['shoulder' + L] || [])));
       const We = Ws.clone().multiply(qE(-(p['elbow' + L] ?? 0), 0, 0, 'XYZ'));
       const [wf = 0, wt = 0, wd = 0] = p['wrist' + L] || [];
-      const Ww = We.clone().multiply(qE(-wf, s * wt, s * wd));
+      const Ww = p.hands === 'floor' ? FLAT[L].clone() : We.clone().multiply(qE(-wf, s * wt, s * wd));
       setWorld(bones['upperarm01_' + L], Ws.clone().multiply(Cinv['upperarm01_' + L]));
       setWorld(bones['lowerarm01_' + L], We.clone().multiply(Cinv['lowerarm01_' + L]));
       // the forearm turns along its length, most of it near the wrist, so the wrist itself never twists hard
       const foreAxis = new THREE.Vector3(0, -1, 0).applyQuaternion(C['lowerarm01_' + L]);
       bones['lowerarm02_' + L].quaternion.setFromAxisAngle(foreAxis, -s * wt * .6 * D);
-      setWorld(bones['wrist_' + L], Ww.clone().multiply(Cinv['wrist_' + L]));
+      setWorld(bones['wrist_' + L], Ww.multiply(Cinv['wrist_' + L]));
       const Wl = Wh.clone().multiply(aimQ(s, ...(p['hip' + L] || [])));
       const Wk = Wl.clone().multiply(qE(p['knee' + L] ?? 0, 0, s * (p.valgus ?? 0), 'XYZ'));
       setWorld(bones['upperleg01_' + L], Wl.clone().multiply(Cinv['upperleg01_' + L]));
-      setWorld(bones['lowerleg01_' + L], Wk.clone().multiply(Cinv['lowerleg01_' + L]));
+      const Wsh = Wk.clone().multiply(Cinv['lowerleg01_' + L]);
+      setWorld(bones['lowerleg01_' + L], Wsh);
+      // the foot: flat on the floor and facing ahead, or square to the shin; then any toes-up angle
+      const toes = p['ankle' + L] || 0, up = new THREE.Quaternion().setFromAxisAngle(X1, -toes * D);
+      setWorld(bones['foot_' + L], freeFeet ? Wsh.multiply(up) : up);
     }
     setGrip(p.grip ?? 1);
     root.updateMatrixWorld(true);
-    if (p.seat) bones.root.position.set(p.seat[0], p.seat[1], p.seat[2]);
-    else {
-      // keep the feet where they stand: move the body so the ankles return to their place on the floor
-      const fa = bones['foot_L'].getWorldPosition(a), fb = bones['foot_R'].getWorldPosition(b);
-      root.worldToLocal(fa); root.worldToLocal(fb);
-      bones.root.position.x -= (fa.x + fb.x) / 2 - ankleRest.x;
-      bones.root.position.z -= (fa.z + fb.z) / 2 - ankleRest.z;
-      bones.root.position.y -= Math.min(fa.y, fb.y) - ankleRest.y;
+  }
+
+  // —— support: resting on a bench, the floor, a bar … ——
+  //   support: { rest: [[place, height], …], pin: { place: [x, z] }, free: [angle, …], start }
+  //   rest: each place's lowest point sits at that height (metres above the floor); the first one sets how high the body is.
+  //     A height can also be a tilted surface, { tilt, at: [x, y, z] }: a plane through that point, raised by tilt degrees
+  //     towards −z (an incline bench's back pad: tilt 30 at its hinge); 'lowest' is then measured square to it.
+  //     Places: soles, heels, toes, knees, shins, hands, forearms, thighsBack, butt, back, upperBack, backside (back and
+  //     butt), head, lap (the front of the hips), each also by side (handsL, kneesR, …), and grip, gripL, gripR (the
+  //     middle of the fists, on a bar).
+  //   pin: where a place's middle stays, in the figure's own frame ([x, z]; null leaves one free): planted hands and feet
+  //     don't slide through a rep. 'start' keeps it where the move's first pose (support.start) has it.
+  //   free: the angles setPose may change to make all that true, as little as it can: pitch (the hips' lean), roll, turn,
+  //     chest, hip, knee, shoulder, elbow, abduct (both sides), or one side (hipL, kneeR, shoulderL, …).
+  const DOF = { pitch: [['hips', 0]], turn: [['hips', 1]], roll: [['hips', 2]], chest: [['chest', 0]],
+    hip: [['hipL', 0], ['hipR', 0]], knee: [['kneeL'], ['kneeR']], shoulder: [['shoulderL', 0], ['shoulderR', 0]],
+    elbow: [['elbowL'], ['elbowR']], abduct: [['hipL', 1], ['hipR', 1]] };
+  for (const L of ['L', 'R']) Object.assign(DOF, { ['hip' + L]: [['hip' + L, 0]], ['knee' + L]: [['knee' + L]], ['shoulder' + L]: [['shoulder' + L, 0]], ['elbow' + L]: [['elbow' + L]] });
+  const withDofs = (p, free, d) => {
+    const q = { ...p };
+    free.forEach((k, c) => {
+      if (!DOF[k]) throw new Error(`setPose: support can't change "${k}"`);
+      for (const [key, i] of DOF[k]) {
+        if (i == null) q[key] = (q[key] ?? 0) + d[c];
+        else { const v = (q[key] || [0, 0, 0]).slice(); v[i] = (v[i] ?? 0) + d[c]; q[key] = v; }
+      }
+    });
+    return q;
+  };
+  const lp = new THREE.Vector3(), toFig = new THREE.Matrix4();
+  /** Where a place of the body is now, in the figure's own frame: its lowest point's height, and its middle. */
+  const UP = new THREE.Vector3(0, 1, 0);
+  function place(name, nrm = UP) {
+    if (name.startsWith('grip')) {
+      const g = name === 'grip' ? [j.handL, j.handR] : [j['hand' + name.slice(4)]];
+      let x = 0, z = 0, low = Infinity;
+      for (const o of g) { o.getWorldPosition(lp); root.worldToLocal(lp); x += lp.x; z += lp.z; low = Math.min(low, lp.dot(nrm)); }
+      return { low, x: x / g.length, z: z / g.length };
     }
-    if (p.root) bones.root.position.add(a.set(p.root[0], p.root[1], p.root[2]));
-    root.updateMatrixWorld(true);
-    // feet flat on the floor and facing ahead, then any toes-up angle
-    for (const L of ['L', 'R']) {
-      const toes = p['ankle' + L] || 0;
-      setWorld(bones['foot_' + L], toes ? new THREE.Quaternion().setFromAxisAngle(X1, -toes * D) : I);
+    const ids = REG[name]; if (!ids) throw new Error(`setPose: no place called "${name}"`);
+    toFig.copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
+    let low = Infinity, x = 0, z = 0;
+    for (let q = 0; q < ids.length; q++) { mesh.getVertexPosition(ids[q], lp).applyMatrix4(toFig); const h = lp.dot(nrm); if (h < low) low = h; x += lp.x; z += lp.z; }
+    return { low, x: x / ids.length, z: z / ids.length };
+  }
+  /** A rest's surface as a plane n·x = d (a height is a level plane). */
+  const surface = h => {
+    if (typeof h === 'number') return { n: UP, d: h };
+    const t = (h.tilt || 0) * D, n = new THREE.Vector3(0, Math.cos(t), Math.sin(t)), at = h.at || [0, 0, 0];
+    return { n, d: n.x * at[0] + n.y * at[1] + n.z * at[2] };
+  };
+  const solveLin = (M, g) => {   // M x = g, small and dense (Gaussian elimination, partial pivoting)
+    const n = g.length, A = M.map((r, i) => [...r, g[i]]);
+    for (let c = 0; c < n; c++) {
+      let piv = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+      [A[c], A[piv]] = [A[piv], A[c]];
+      if (Math.abs(A[c][c]) < 1e-12) continue;
+      for (let r = c + 1; r < n; r++) { const f = A[r][c] / A[c][c]; for (let k = c; k <= n; k++) A[r][k] -= f * A[c][k]; }
     }
-    root.updateMatrixWorld(true);
+    const x = new Array(n).fill(0);
+    for (let c = n - 1; c >= 0; c--) { if (Math.abs(A[c][c]) < 1e-12) continue; let s = A[c][n]; for (let k = c + 1; k < n; k++) s -= A[c][k] * x[k]; x[c] = s / A[c][c]; }
+    return x;
+  };
+  const pinsAtStart = new WeakMap();
+  function support(p) {
+    const S = p.support, free = S.free || [];
+    if (!S.rest?.length) throw new Error('setPose: support needs rest: [[place, height], …]');
+    const rest = S.rest.map(([k, h]) => [k, surface(h)]);
+    let pin = S.pin || {};
+    if (Object.values(pin).includes('start')) {
+      if (!S.start) throw new Error("setPose: a 'start' pin needs support.start (the move's first pose)");
+      const key = JSON.stringify([S.rest, pin]);
+      let byKey = pinsAtStart.get(S.start); if (!byKey) pinsAtStart.set(S.start, byKey = new Map());
+      let at = byKey.get(key);
+      if (!at) {
+        const fixed = Object.fromEntries(Object.entries(pin).filter(([, v]) => v !== 'start'));
+        setPose({ ...S.start, support: { ...S, pin: fixed, start: null } });
+        at = Object.fromEntries(Object.keys(pin).filter(k => pin[k] === 'start').map(k => { const P = place(k); return [k, [P.x, P.z]]; }));
+        byKey.set(key, at);
+      }
+      pin = { ...pin, ...at };
+    }
+    const pk = Object.keys(pin);
+    let t = [0, 0, 0];
+    // with the angles changed by d: pose; move the body so the first rest place lies on its surface and the first pin is
+    // in place (three equations, three unknowns); say how far the other places are from where they should be
+    const evalAt = d => {
+      poseJoints(free.length ? withDofs(p, free, d) : p);
+      const [k0, s0] = rest[0], n0 = s0.n, M = [[n0.x, n0.y, n0.z]], g = [s0.d - place(k0, n0).low];
+      const v0 = pk.length ? pin[pk[0]] : [null, null], P0 = pk.length ? place(pk[0]) : null;
+      if (v0[0] != null) { M.push([1, 0, 0]); g.push(v0[0] - P0.x); } else { M.push([1, 0, 0]); g.push(0); }
+      if (v0[1] != null) { M.push([0, 0, 1]); g.push(v0[1] - P0.z); } else { M.push([0, 0, 1]); g.push(0); }
+      t = solveLin(M, g);
+      const r = [];
+      for (let q = 1; q < rest.length; q++) { const [k, sf] = rest[q]; r.push(place(k, sf.n).low + sf.n.x * t[0] + sf.n.y * t[1] + sf.n.z * t[2] - sf.d); }
+      for (let q = 1; q < pk.length; q++) {
+        const P = place(pk[q]), v = pin[pk[q]];
+        if (v[0] != null) r.push(P.x + t[0] - v[0]);
+        if (v[1] != null) r.push(P.z + t[2] - v[1]);
+      }
+      return r;
+    };
+    let d = free.map(() => 0), r = evalAt(d);
+    // the angles by damped Gauss-Newton: few unknowns, a few steps (each measures the body afresh)
+    for (let it = 0; it < 14 && free.length && r.some(x => Math.abs(x) > 3e-4); it++) {
+      const h = .35, J = free.map((_, c) => { const d2 = d.slice(); d2[c] += h; return evalAt(d2).map((x, i) => (x - r[i]) / h); });
+      const n = free.length, M = [], g = [];
+      for (let u = 0; u < n; u++) {
+        g.push(-J[u].reduce((s, x, i) => s + x * r[i], 0)); M.push([]);
+        for (let v = 0; v < n; v++) M[u].push(J[u].reduce((s, x, i) => s + x * J[v][i], 0));
+      }
+      const lam = 1e-3 * Math.max(1e-9, ...M.map((row, u) => row[u]));
+      M.forEach((row, u) => { row[u] += lam; });
+      const step = solveLin(M, g).map(x => Math.max(-20, Math.min(20, x)));
+      const before = r.reduce((s, x) => s + x * x, 0);
+      let k = 1, d1, r1;
+      for (let back = 0; back < 4; back++, k /= 2) {   // halve a step that makes things worse
+        d1 = d.map((x, c) => x + step[c] * k); r1 = evalAt(d1);
+        if (r1.reduce((s, x) => s + x * x, 0) <= before) break;
+      }
+      d = d1; r = r1;
+    }
+    bones.root.position.add(a.set(t[0], t[1], t[2]));
   }
 
   const highlight = new THREE.Color(o.highlight || '#ff4a1c');
@@ -439,6 +619,9 @@ export async function loadBody(o = {}) {
   // what another renderer needs to draw the same figure (core/three/fitness/blender.js): the muscles' regions (three per
   // vertex: ids into MUSCLES and weights), the clothing, the colours, and the muscles working now with their colours
   const muscleState = () => ({ act: Array.from(act), col: Array.from(col), highlight: [highlight.r, highlight.g, highlight.b] });
-  return { root, j, bones, mesh, setPose, setMuscles, setGrip, skin, cloth: skin, height, hipY: rest.root.y, rest,
+  // where a place of the body is (setPose's places: soles, knees, grip, butt …), in the figure's own frame: its lowest
+  // point and its middle (for lining kit up with the body: a machine's pivot at the knees, a bar in the hands)
+  const placeOf = (name, nrm) => { root.updateMatrixWorld(true); return place(name, nrm); };
+  return { root, j, bones, mesh, setPose, setMuscles, setGrip, placeOf, skin, cloth: skin, height, hipY: rest.root.y, rest,
     masks: { ids: mIds, wts: mWts }, clothD, clothBand, muscleState, opts: o };
 }
