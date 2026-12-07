@@ -75,8 +75,9 @@ Each new chat has a new sandbox, so paste the key again in each chat where you w
 
 ## Using it
 
-Ask for it when you plan a film, for example "use my ElevenLabs voice, the Hindi one called …". Claude says in the plan that the
-narration uses ElevenLabs and which voice, and makes the lines once you agree.
+Before each new film, Claude asks how to make the narration: frameAI's free voice or your ElevenLabs key. Choose ElevenLabs and
+say which voice, for example "my ElevenLabs key, the Hindi voice called …". If your request already says so, Claude doesn't need
+to ask. Claude says in the plan that the narration uses ElevenLabs and which voice, and makes the lines once you agree.
 
 For Claude, the commands are:
 
