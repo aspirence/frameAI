@@ -15,8 +15,14 @@ choice they haven't seen.
    this skill's base directory: the first run downloads the library to `~/frameai`). It reports missing system tools (Node 20+, ffmpeg 7+,
    Python 3.11+) and prints `LIB=<path>`: work from that folder.
 2. **Ask first, and wait.** Before you write a script, install packages or render anything, ask the user about each point below that
-   their request hasn't settled, in one short numbered list, then stop until they answer. Say back what they already told you, so they can
-   correct it, and give a suggestion with each question, so that "go with your suggestions" is a real answer. If their request settles
+   their request hasn't settled, then stop until they answer. Say back what they already told you, so they can correct it. Ask with
+   answers to pick, not as a list to answer in writing: a Claude chat can show questions as options to click or tap (its interactive
+   options), and Claude Code and Cowork have `AskUserQuestion`. Make each point one question with two to four short options, your
+   suggestion first and marked "(Recommended)", each with a few words on what it means; they can always type their own answer instead.
+   Keep your message short: say back what they told you, and leave the choices and what they mean to the options instead of writing them
+   out as well. If only a few questions fit at a time, ask the ones that shape the film most first (story, style, length and format,
+   voice) and the rest in a second round. Where you can't show options, write one short numbered list with lettered options under each
+   question and your suggestion marked, so that "1a, 2b" or "go with your suggestions" is a full answer. If their request settles
    everything, including which way to make the voice (below), go straight to the plan (step 3).
    - **Story:** what it's about, the one thing viewers should take away, and who it's for; facts, names, numbers or sources it must
      use, and anything to leave out.
@@ -53,7 +59,8 @@ choice they haven't seen.
    length, format, style, language, voice (free or their ElevenLabs key, and which voice) and music, then the script scene by scene
    (what's on screen, the narration, the on-screen text). Read the chosen style's `demo/` code only to learn how the look is built;
    don't reuse the demo's story. Show the user the plan and ask about each choice in it they didn't make: a fact you couldn't check, a
-   legend or tradition and how to tell it, a name or number you'd otherwise invent, anything sensitive. Change it until they say go, and
+   legend or tradition and how to tell it, a name or number you'd otherwise invent, anything sensitive. Ask these the same way as in
+   step 2, with options, and ask for the go as a choice too: go ahead, or change something. Change the plan until they say go, and
    render nothing before that.
 4. Once they say go, run `... setup.sh deps` (once), adding `voice` or `music` if the film needs them. Build the film, render it with
    the tools in `core/render/`, add voice/sfx from `core/tts/` and `core/audio/`, mux with `core/render/mux.sh`, then watch stills of
