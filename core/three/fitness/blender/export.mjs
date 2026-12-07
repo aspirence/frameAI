@@ -57,12 +57,18 @@ await browser.close();
 if (HUD) {
   const hudDir = path.join(out, 'hud'); fs.rmSync(hudDir, { recursive: true, force: true }); fs.mkdirSync(hudDir, { recursive: true });
   const o = await openDemo(dir, { w, h, q: 'hud=only' + and });
+  const made = new Map();   // a page that says what its overlay looks like (window.HUDKEY(t), a line of text) has each one drawn once
+  let drawn = 0;
   for (let f = 0; f < N; f++) {
+    const file = path.join(hudDir, String(f).padStart(5, '0') + '.png'), key = await o.page.evaluate(t => window.HUDKEY?.(t) ?? null, f / FPS);
+    if (made.has(key)) { fs.copyFileSync(made.get(key), file); continue; }
     await o.page.evaluate(t => window.render(t), f / FPS);
-    await o.page.screenshot({ path: path.join(hudDir, String(f).padStart(5, '0') + '.png'), omitBackground: true, type: 'png' });
+    await o.page.screenshot({ path: file, omitBackground: true, type: 'png' });
+    if (key != null) made.set(key, file);
+    drawn++;
   }
   await o.browser.close();
-  say(`overlay: ${N} frames`);
+  say(`overlay: ${N} frames (${drawn} different)`);
 }
 closeServer();
 console.log(out);

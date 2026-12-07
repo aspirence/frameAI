@@ -104,6 +104,8 @@ a change to the project's copy of `gym.js`, `main.js` or `kit.js`. The user's wi
 ## Motion and camera
 
 - Each exercise lasts 3 to 5.6 seconds at the move's own pace, about two slow reps. A hard cut separates exercises.
+- A rep comes down at the pace it went up, in whole frames (24 a second), and every exercise starts on one. This lets
+  Blender use a pose's picture again on the way down and in the next rep.
 - With `cuts: 2` (the default), the first shot frames the body through the whole rep from the move's own angle. Past
   the middle of the exercise it cuts to a close-up, turned toward the side the working muscles face (a back exercise
   from behind, a chest exercise from in front). The close-up keeps the working muscles and whatever moves through the
@@ -138,9 +140,11 @@ switched off in `film.js` (`sound`).
      `sh plugin/skills/frameai/scripts/setup.sh deps blender` once, then
      `nohup sh <project>/build.sh --blender > build.log 2>&1 &` and read `build.log`.
    - Blender renders at 720x1280 with Cycles on the CPU. For each shot it draws the empty room with that shot's
-     station once. Then for each frame it draws only the box round the figure and what moves with it.
-   - The log gives each frame's time and the time left. If that is too long, stop it and use `QUALITY=draft` or a
-     shorter workout. Run it again after a stop and it carries on where it was.
+     station once. Then it draws the box round the figure, and what moves with it, once for each different pose: about
+     half of the film's frames.
+   - The log gives each picture's time and the time left. If that is too long, stop it. `cuts: 1` (one angle for each
+     exercise) halves the pictures again; a shorter workout or `QUALITY=draft` helps too. Run it again after a stop and
+     it carries on where it was.
 5. Watch the result before delivering. Check that:
    - the right muscles are lit and the hands are on the bar or handles;
    - no kit cuts through the body;

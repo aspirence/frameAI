@@ -2,7 +2,7 @@
 
     python render.py --data DIR [--out DIR/frames] [--frames 0:360] [--still 24,96] [--samples 16] [--plate-samples 128]
                      [--full] [--device auto|cpu|gpu] [--fstop 0.8] [--resume] [--keep] [--tune key=1.3,front=.5,env=.7]
-                     [--stride 2 --offset 0] [--threads 4] [--plate-only] [--tag w1]
+                     [--stride 2 --offset 0] [--threads 4] [--plate-only] [--every] [--tag w1]
 
 Run it with the Python that has Blender's bpy module (render.sh finds it: .frameai-tools/blender/venv; setup.sh deps blender
 installs it, with numpy and Pillow). Writes one PNG per frame (00000.png …) into --out; render.sh lays the overlay over
@@ -14,7 +14,9 @@ Two ways to draw the film:
     many samples), with the kit that stands still through the shot (a bench, a cable tower); then each frame draws only
     the box round the figure, what moves with it (a barbell, a cable, a machine's lever) and their shadows (few
     samples, denoised) and lays it into the plate with a soft edge. The page's slow push-in and sway are done
-    afterwards in 2D, on a frame drawn a little larger than the film for that.
+    afterwards in 2D, on a frame drawn a little larger than the film for that. So frames of a shot with the same pose
+    need one picture between them, and a rep goes down as it went up and then starts again (motions.js repOf): about
+    half of a film's frames have a picture of their own, a quarter with one shot per exercise. --every draws them all.
   · --full: every frame drawn whole, with the page's moving camera (for a graphics card).
 For the quick way to be right, the figure must not change the room outside its box: so only the lights that cast
 shadows on the page (castShadow; in the gym, the key) throw the figure's shadow, as three.js does. The room's own
@@ -51,7 +53,7 @@ ap.add_argument('--out', help='where the frames go (default DATA/frames)')
 ap.add_argument('--frames', help='a range a:b (default all)')
 ap.add_argument('--still', help='only these frames, e.g. 24,96')
 ap.add_argument('--samples', type=int, default=16, help='Cycles samples per pixel for a frame, at most (adaptive; denoised)')
-ap.add_argument('--plate-samples', type=int, default=128, help='the quick way: samples for the empty gym, drawn once')
+ap.add_argument('--plate-samples', type=int, default=48, help='the quick way: samples for the empty gym, drawn once')
 ap.add_argument('--full', action='store_true', help='draw every frame whole, with the moving camera (slow without a graphics card)')
 ap.add_argument('--device', default='auto', choices=['auto', 'cpu', 'gpu'])
 ap.add_argument('--fstop', type=float, default=0, help='the camera aperture (lower: a softer background); 0, the default: from each shot, so all of the figure is sharp')
@@ -60,7 +62,8 @@ ap.add_argument('--keep', action='store_true', help='the quick way: keep each fr
 ap.add_argument('--tune', default='', help='adjustments k=v,… (see above)')
 ap.add_argument('--bounces', type=int, default=0, help='light bounces at most (default: 4 the quick way, 6 with --full)')
 ap.add_argument('--fast-gi', action='store_true', help='Cycles\' quicker, rougher bounced light (for a slow computer)')
-ap.add_argument('--stride', type=int, default=1, help='draw every stride-th frame of those asked for, from --offset (several workers at once)')
+ap.add_argument('--every', action='store_true', help='the quick way: draw every frame, also those that look the same (checking)')
+ap.add_argument('--stride', type=int, default=1, help='draw every stride-th picture of those asked for, from --offset (several workers at once)')
 ap.add_argument('--offset', type=int, default=0)
 ap.add_argument('--threads', type=int, default=0, help='CPU threads for Cycles (default: all)')
 ap.add_argument('--plate-only', action='store_true', help='the quick way: draw the plate and stop (before starting workers)')
@@ -98,6 +101,19 @@ SHOT = [fr.get('shot', 0) for fr in FR]
 SHOT_BASE = {}
 for f_, s_ in enumerate(SHOT): SHOT_BASE.setdefault(s_, f_)
 def frames_of(s): return [f for f in range(NF) if SHOT[f] == s]
+def pictures(want):
+    """The frames asked for, in groups that share a picture: the quick way, a shot's frames with the figure, its lit muscles
+    and what it holds all in the same place (to half a millimetre). [[0, 58], [1, 57, 59], …]"""
+    if not QUICK or A.every: return [[f] for f in want]
+    groups, seen = [], {}
+    for f in want:
+        fr = FR[f]; names = sorted(fr['props'])
+        v = np.concatenate([BONES[f].ravel(), fr['act'], fr['col'], [fr.get('over', 0)], *(fr['props'][n] for n in names)])
+        like = seen.setdefault((SHOT[f], *names), [])
+        g = next((g for u, g in like if np.abs(u - v).max() < 5e-4), None)
+        if g is None: g = []; like.append((v, g)); groups.append(g)
+        g.append(f)
+    return groups
 
 # ——— the quick way's 2D camera: per frame, the zoom and shift that turn the still camera's view into the page's ———
 def proj(cam16, fov, P):
@@ -483,6 +499,8 @@ def render_to(path, samples, threshold):
 # —— the quick way: the plate, each frame's box, the 2D camera ——
 if QUICK:
     from PIL import Image
+    from mathutils.bvhtree import BVHTree
+    body.hide_viewport = True                      # the renders still see it; nothing else has to work it out again each frame
     MARGIN, FEATHER = 30, 18                       # pixels round the box; the soft edge it is laid in with
     REACH = 1.                                     # metres from the body a shadow is followed: further, it is too faint and soft to see
     SAMP = np.arange(0, NV, 23); SAMP_SH = np.arange(0, NV, 131)
@@ -498,29 +516,34 @@ if QUICK:
         pc = P @ Mbi[:3, :3].T + Mbi[:3, 3]; z = np.maximum(-pc[:, 2], 1e-3)
         return np.stack([BW / 2 + FPX * pc[:, 0] / z, BH / 2 - FPX * pc[:, 1] / z], 1)
     def corners(objs): return [np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in objs]
+    def room_tree(s):
+        """What shot s's shadows fall on, for rays: the room and the kit standing still in it (as they are placed now)."""
+        kit = {o for parts in PARTS.values() for o in parts}; still = {o for name in STILL_OF[s] for o in PARTS.get(name, [])}
+        P, F, n = [], [], 0
+        for o in scene.objects:
+            if o.type != 'MESH' or o is body or (o in kit and o not in still) or o.get('cameraOnly') or (o not in kit and o.hide_render): continue
+            m = o.data; m.calc_loop_triangles()
+            p = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', p)
+            t = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get('vertices', t)
+            M = np.array(o.matrix_world); P.append(p.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); F.append(t.reshape(-1, 3) + n); n += len(m.vertices)
+        return BVHTree.FromPolygons(np.concatenate(P).tolist(), np.concatenate(F).tolist(), all_triangles=True)
     def shadow_hits(V, live):
-        """Where the figure's shadow lands (and that of what moves with it, live): rays from each shadow-casting light,
-        past them, onto the room and the kit standing still."""
-        dg = bpy.context.evaluated_depsgraph_get(); hits = []
-        skip = {'figure', *(o.name for o in live)}
-        pts = np.concatenate([V[SAMP_SH]] + corners([o for o in live if o.type == 'MESH']))
+        """Where the figure's shadow lands (and that of what moves with it, live): rays on from them, away from each
+        shadow-casting light, to the room and the kit standing still."""
+        hits = []
+        pts = np.concatenate([V[SAMP_SH]] + corners(live))
         for kind, s in SHADOW_FROM:
-            for p in pts:
-                d = s if kind == 'sun' else p - s
-                d = Vector(d / max(np.linalg.norm(d), 1e-9)); o = Vector(p) + d * .02
-                for _ in range(5):
-                    ok, loc, _n, _i, ob, _m = scene.ray_cast(dg, o, d, distance=60)
-                    if not ok: break
-                    orig = ob.original
-                    if orig.name in skip or orig.get('cameraOnly') or orig.hide_render: o = loc + d * .005; continue
-                    if (loc - Vector(p)).length <= REACH: hits.append(tuple(loc))
-                    break
+            D = np.broadcast_to(s, pts.shape) if kind == 'sun' else pts - s
+            D = D / np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9)
+            for o, d in zip((pts + D * .02).tolist(), D.tolist()):
+                at = ROOM.ray_cast(o, d, REACH)[0]
+                if at is not None: hits.append(tuple(at))
         return np.array(hits).reshape(-1, 3)
     def frame_box(V, f):
         bpy.context.view_layer.update()
         still = STILL_OF[SHOT[f]]
-        live = [o for name in FR[f]['props'] if name not in still for o in PARTS.get(name, [])]   # what moves in this shot
-        px = to_px(np.concatenate([V[SAMP]] + corners([o for o in live if o.type == 'MESH']) + [shadow_hits(V, live)]))
+        live = [o for name in FR[f]['props'] if name not in still for o in PARTS.get(name, []) if o.type == 'MESH']   # what moves in this shot
+        px = to_px(np.concatenate([V[SAMP]] + corners(live) + [shadow_hits(V, live)]))
         x0, y0 = np.floor(px.min(0)) - MARGIN; x1, y1 = np.ceil(px.max(0)) + MARGIN
         return int(max(0, x0)), int(max(0, y0)), int(min(BW, x1)), int(min(BH, y1))
     def set_border(x0, y0, x1, y1):   # pixel box (y down) → Blender's border (fractions, y up); +.5 so its rounding lands on our pixels
@@ -552,19 +575,20 @@ if QUICK:
         json.dump(want, open(meta, 'w'))
         body.hide_render = False
         say(f'plate for shot {s} ({BW}×{BH}{", with " + ", ".join(sorted(still)) if still else ""}) in {time.time() - t:.1f}s')
-    PLATE, Mbi, cur_shot = None, None, [None]
-    def use_shot(s):   # the still camera and the plate of shot s
-        global PLATE, Mbi
+    PLATE, ROOM, Mbi, cur_shot = None, None, None, [None]
+    def use_shot(s):   # the still camera and the plate of shot s, and its room for the shadow's rays
+        global PLATE, ROOM, Mbi
         if cur_shot[0] == s: return
         cur_shot[0] = s
-        place_camera(FR[SHOT_BASE[s]], BH); bpy.context.view_layer.update()
-        Mbi = np.linalg.inv(np.array(cam.matrix_world))
-        PLATE = np.asarray(Image.open(plate_path(s)).convert('RGB'), np.float32)
+        place_camera(FR[SHOT_BASE[s]], BH); show_props(FR[SHOT_BASE[s]]); bpy.context.view_layer.update()
+        Mbi = np.linalg.inv(np.array(cam.matrix_world)); ROOM = room_tree(s)
+        PLATE = np.asarray(Image.open(plate_path(s)).convert('RGB'))
     BOXDIR = os.path.join(OUT, 'box'); os.makedirs(BOXDIR, exist_ok=True)
 
     TIMES = {}
     def lap(k, t0): TIMES[k] = TIMES.get(k, 0) + time.time() - t0; return time.time()
-    def quick_frame(f, path):
+    def draw_box(f):
+        """The still view of frame f's shot with the figure as it is in f, and how much of it had to be drawn (0 to 1)."""
         t0 = time.time()
         use_shot(SHOT[f])
         V = apply(f); t0 = lap('pose', t0)
@@ -576,31 +600,38 @@ if QUICK:
         h, w = R_.shape[:2]
         if (w, h) != (x1 - x0, y1 - y0): say(f'frame {f}: the box came out {w}×{h}, not {x1 - x0}×{y1 - y0}; laid in from its corner')
         full = PLATE.copy(); m = feather(w, h, x0, y0, x0 + w, y0 + h)
-        full[y0:y0 + h, x0:x0 + w] = full[y0:y0 + h, x0:x0 + w] * (1 - m) + R_ * m
-        s, t = MOVES[f]   # the page's push-in and sway: film pixel (X, Y) shows still-view pixel ((X - W/2 - tx)/s + BW/2, …)
-        im = Image.fromarray(np.clip(full + .5, 0, 255).astype(np.uint8))
+        full[y0:y0 + h, x0:x0 + w] = full[y0:y0 + h, x0:x0 + w] * (1 - m) + R_ * m + .5
+        lap('lay in', t0)
+        return Image.fromarray(full), w * h / (BW * BH)
+    def write_frame(im, f, path):
+        """Frame f of the film from its still view: the page's push-in and sway."""
+        t0 = time.time()
+        s, t = MOVES[f]   # film pixel (X, Y) shows still-view pixel ((X - W/2 - tx)/s + BW/2, …)
         im = im.transform((W, H), Image.AFFINE, (1 / s, 0, BW / 2 - (W / 2 + t[0]) / s, 0, 1 / s, BH / 2 - (H / 2 + t[1]) / s),
                           resample=Image.BICUBIC)
-        tmp = path[:-4] + '.part.png'; im.save(tmp); os.replace(tmp, path); lap('lay in', t0)   # whole, or not at all (for --resume)
-        return w * h / (BW * BH)
+        tmp = path[:-4] + '.part.png'; im.save(tmp, compress_level=1); os.replace(tmp, path); lap('write', t0)   # whole, or not at all (for --resume)
 
 if A.still: todo = [int(x) for x in A.still.split(',')]
 elif A.frames: a, b = (int(x) for x in A.frames.split(':')); todo = list(range(a, min(b, NF)))
 else: todo = list(range(NF))
-todo = todo[A.offset::max(1, A.stride)]
-left = [f for f in todo if not (A.resume and os.path.exists(os.path.join(OUT, f'{f:05d}.png')))]
-if len(left) < len(todo): say(f'{len(todo) - len(left)} frames already drawn; {len(left)} to go')
+def path_of(f): return os.path.join(OUT, f'{f:05d}.png')
+todo = pictures(todo)[A.offset::max(1, A.stride)]
+left = [g for g in ([f for f in g if not (A.resume and os.path.exists(path_of(f)))] for g in todo) if g]
+n_todo, n_left = sum(map(len, todo)), sum(map(len, left))
+if n_left < n_todo: say(f'{n_todo - n_left} frames already drawn; {n_left} to go')
 if QUICK:   # the plates of the shots these frames are in (--plate-only: of every shot asked for, before the workers start)
-    for s in sorted({SHOT[f] for f in (todo if A.plate_only else left)}): draw_plate(s)
-    if A.plate_only: say(f'done (the plates of {len({SHOT[f] for f in todo})} shots)'); sys.exit(0)
+    for s in sorted({SHOT[g[0]] for g in (todo if A.plate_only else left)}): draw_plate(s)
+    if A.plate_only: say(f'done (the plates of {len({SHOT[g[0]] for g in todo})} shots; {n_todo} frames need {len(todo)} pictures)'); sys.exit(0)
 spent = []
-for n, f in enumerate(left):
-    path = os.path.join(OUT, f'{f:05d}.png')
-    t = time.time()
-    if QUICK: part = quick_frame(f, path)
-    else: apply(f); render_to(path[:-4] + '.part.png', A.samples, .02); os.replace(path[:-4] + '.part.png', path)
+for n, g in enumerate(left):
+    t = time.time(); f = g[0]
+    if QUICK:
+        im, part = draw_box(f)
+        for x in g: write_frame(im, x, path_of(x))
+    else: apply(f); render_to(path_of(f)[:-4] + '.part.png', A.samples, .02); os.replace(path_of(f)[:-4] + '.part.png', path_of(f))
     spent.append(time.time() - t); rest = sum(spent[-12:]) / len(spent[-12:]) * (len(left) - n - 1)
-    say(f'frame {f} ({n + 1}/{len(left)}) in {spent[-1]:.1f}s' + (f', {part * 100:.0f}% of the picture drawn' if QUICK else '')
+    say(f'picture {n + 1} of {len(left)} (frame{"s" if len(g) > 1 else ""} {", ".join(map(str, g))}) in {spent[-1]:.1f}s'
+        + (f', {part * 100:.0f}% of it drawn' if QUICK else '')
         + (f'; about {rest / 60:.0f} min to go' if rest >= 60 else f'; about {rest:.0f}s to go' if n + 1 < len(left) else ''))
 if QUICK and TIMES: say('time spent: ' + ', '.join(f'{k} {v:.1f}s' for k, v in TIMES.items()))
 say('done')

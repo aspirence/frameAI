@@ -81,6 +81,8 @@ styles/*/demo/stills/*
 !styles/*/demo/stills/frame_*.jpg
 !styles/*/demo/stills/alt_*.jpg
 !styles/*/demo/stills/engine*.jpg
+# The Workout Style's font is committed: its films are made in Claude chats, which can't reach Google Fonts
+!styles/gym-mannequin/demo/fonts/InterTight-var.woff2
 # Illustrative plates a demo's build needs (AI-generated, credited in CREDITS) are committed, not re-fetched
 !styles/news-package/demo/assets/plates/*.jpg
 

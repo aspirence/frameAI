@@ -19,8 +19,8 @@ Workout Style demo · Chest day · third-party assets and sources
   through the bpy module from PyPI (GPL-3.0): installed by setup.sh deps blender, run as a tool, not shipped.
 
 ## Fonts (SIL Open Font License 1.1)
-- Inter Tight: Rasmus Andersson and contributors, https://github.com/google/fonts/tree/main/ofl/intertight
-- Instrument Serif: Instrument, https://github.com/google/fonts/tree/main/ofl/instrumentserif
+- Inter Tight: Copyright 2022 The Inter Project Authors, https://github.com/rsms/inter-tight (fonts/InterTight-var.woff2 is
+  Google Fonts' Latin cut of it, kept with the style)
 
 ## Sound
 - Nothing third-party. The music and the effects are synthesised in demo/audio.py (numpy / scipy) with the library's

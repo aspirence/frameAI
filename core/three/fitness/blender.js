@@ -148,6 +148,7 @@ const shows = o => { for (let p = o; p; p = p.parent) if (!p.visible) return fal
  */
 export function frameData(fig, camera, props = {}, extra = {}) {
   fig.root.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+  for (const o of Object.values(props)) o.updateWorldMatrix(true, false);   // placed after the figure was posed: without this, they'd be a frame behind it
   const mesh = fig.mesh, sk = mesh.skeleton; sk.update();
   const out = new Float32Array(sk.bones.length * 16), M = new THREE.Matrix4();
   const W = new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld, mesh.bindMatrixInverse);
