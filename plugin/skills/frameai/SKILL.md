@@ -28,7 +28,8 @@ choice they haven't seen.
    - **For a workout film** (the Workout Style, `gym-mannequin`): the body part or the exercises (`node core/three/fitness/tools/exercises.mjs
      --pick "<their words>"` shows what the exercise library would pick), how many, the equipment (any, dumbbells, barbell, machines,
      bodyweight), a woman or a man, and the room (a light studio or a dark gym).
-   - **Voice:** narration or none; a woman's or a man's voice, the accent and the pace; or a recording of their own.
+   - **Voice:** narration or none; a woman's or a man's voice, the accent and the pace; or a recording of their own. Ask whether they
+     have an ElevenLabs account to use: it is the best choice for Hindi and the other languages the offline voice reads poorly (below).
    - **Music and sound:** music or none, and its mood; sound effects or none.
    - **Their own material:** a script, a logo, photos, brand colours or fonts, music; ask them to attach the files.
    - **Ending:** a last line, a call to action, a website or handle on the final frame.
@@ -37,6 +38,11 @@ choice they haven't seen.
    (voices `af_`, `am_`; `"lang"` en-us), British English (`bf_`, `bm_`; en-gb), Spanish (`e`; es), French (`f`; fr-fr), Hindi
    (`h`; hi), Italian (`i`; it), Brazilian Portuguese (`p`; pt-br) and Mandarin (`z`; cmn), and Japanese (`j`; ja) only written in
    kana: it can't read kanji. `core/tts/tts_zh.py` uses Microsoft's online voices, which a cloud sandbox usually can't reach.
+   Kokoro's Hindi can be understood but sounds flat: it blurs aspirated consonants and English words. Write Hindi lines in Devanagari
+   with `"lang": "hi"`. Before you plan narration in Hindi, tell the user this and offer their own ElevenLabs account instead, which
+   sounds natural in Hindi and many other languages: `core/tts/tts_elevenlabs.py` takes the same lines.json. Connecting it takes a key
+   and, in a Claude chat, one setting. `plugin/skills/frameai/voice-services.md` has the steps: walk the user through them in their
+   own language. The key goes in the library's `.env` and nowhere else: never print it or put it in the film's files.
 3. **Agree on the plan.** Work in a new project folder (never inside `styles/` or `core/`). From their answers, write the plan: title,
    length, format, style, language, voice and music, then the script scene by scene (what's on screen, the narration, the on-screen
    text). Read the chosen style's `demo/` code only to learn how the look is built; don't reuse the demo's story. Show the user the
@@ -59,6 +65,10 @@ to the user should stay under 30 MB.
 - The shared fonts in `core/fonts/` cover Latin and some Chinese, and a cloud sandbox has few others. For text in another script
   (Devanagari for Hindi, Arabic and so on), install a font that has it from npm (for Hindi, `@fontsource/noto-sans-devanagari`) and
   check a still.
+- An ElevenLabs voice needs two things from the user: the sandbox allowed to reach `api.elevenlabs.io` (a setting in Claude) and
+  the key, pasted in the chat. Write the key to `<library>/.env` as `ELEVENLABS_API_KEY=…` (chmod 600) without repeating it back, then
+  run `python core/tts/tts_elevenlabs.py --check`. If it says the network blocks it, give the user the setting from
+  `voice-services.md` (3b). Don't switch to another voice without asking: that changes the plan.
 - Software rendering is slow: render at 720p (`--size 1280x720`; `720x1280` for 9:16, `720x720` for 1:1), keep films short, and
   check a few stills before the full render. Start a render that takes more than a few minutes in the background
   (`nohup node core/render/video.mjs … > render.log 2>&1 &`) and check its log, rather than holding one command open.
