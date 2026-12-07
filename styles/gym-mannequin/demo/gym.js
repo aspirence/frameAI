@@ -117,7 +117,7 @@ export function makeStudio(scene, renderer, set, accent) {
   const cyc = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: wallC, roughness: .92, metalness: 0, side: THREE.DoubleSide }));
   cyc.receiveShadow = true; cyc.name = 'cyclorama'; G.add(cyc);
 
-  const white = new THREE.Color(set.light || '#fffaf3');
+  const white = new THREE.Color(set.studioLight || '#fffdfa');
   const spot = (name, p, tgt, inten, angle, pen, shadow = false, c = white) => {
     const s = new THREE.SpotLight(c, inten, 0, angle, pen, 2); s.position.set(...p); s.target.position.set(...tgt); s.name = name;
     G.add(s, s.target);

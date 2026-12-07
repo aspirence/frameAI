@@ -33,6 +33,9 @@ const CLOTHES = {
   male: { top: null, shorts: { to: .45, waist: .07 } },       // shorts to mid-thigh, the quads bare below them
 };
 
+/** The person's skin tones: what the skin picture's colours are multiplied by. */
+export const TONES = { light: [1.75, 2.05, 2.35], medium: [1, 1, 1], dark: [.46, .4, .37] };
+
 function skinMaterial(o) {
   const u = {
     uGlow: { value: .3 }, uFiber: { value: .45 }, uFibStep: { value: .007 }, uCavity: { value: .32 },
@@ -41,18 +44,21 @@ function skinMaterial(o) {
     // the body's landmarks for the clothing (set by loadBody): bust height, collarbones, knees, hips; the waist (root),
     // the shorts' leg (share of the thigh left bare), their waistband and the shoulder joints' x; then 1 for a bra or 2
     // for a tank top, 1 for shorts
+    uReal: { value: o.person ? 1 : 0 },      // 1: the person's own colour at each point (_skin), times uTone
+    uTone: { value: new THREE.Vector3(...(TONES[o.skinTone] || TONES.medium)) },
     uLandA: { value: new THREE.Vector4() }, uLandB: { value: new THREE.Vector4() }, uWear: { value: new THREE.Vector2() },
   };
   const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(o.skin || '#a9afb6'), roughness: .5, metalness: 0, clearcoat: .18, clearcoatRoughness: .55 });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 aGlow; attribute float aGlowI; attribute float aOffArm; attribute float aFib; attribute float _cavity; attribute vec3 aRestN;\nout vec4 vGlow; out float vGlowI; out float vOffArm; out float vFib; out float vCav; out vec3 vRest; out vec3 vRestN;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = aGlow; vGlowI = aGlowI; vOffArm = aOffArm; vFib = aFib; vCav = _cavity; vRest = position; vRestN = aRestN;');
+      .replace('#include <common>', '#include <common>\nattribute vec4 aGlow; attribute float aGlowI; attribute float aOffArm; attribute float aFib; attribute float _cavity; attribute vec3 aRestN; attribute vec4 _skin; out vec3 vSkin;\nout vec4 vGlow; out float vGlowI; out float vOffArm; out float vFib; out float vCav; out vec3 vRest; out vec3 vRestN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin = _skin.rgb; vGlow = aGlow; vGlowI = aGlowI; vOffArm = aOffArm; vFib = aFib; vCav = _cavity; vRest = position; vRestN = aRestN;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
         in vec4 vGlow; in float vGlowI; in float vOffArm; in float vFib; in float vCav; in vec3 vRest; in vec3 vRestN;
         uniform float uGlow; uniform float uGlowOver; uniform float uFiber; uniform float uFibStep; uniform vec3 uCloth; uniform float uClothRough; uniform float uCavity;
+        in vec3 vSkin; uniform float uReal; uniform vec3 uTone;
         uniform vec4 uLandA; uniform vec4 uLandB; uniform vec2 uWear;
         // the clothing as a signed distance (metres, > 0 inside) on the rest pose, so hems run smooth however big the
         // mesh's triangles are. They keep off the arms and the hands hanging beside them (vOffArm < 0 there)
@@ -92,6 +98,7 @@ function skinMaterial(o) {
         float fib = mix(.5, .5 + .5 * sin(ph * 6.2832), 1. - smoothstep(.25, .6, fwidth(ph)));
         // the muscle drawn as on an anatomy chart: its colour, striped darker along the fibres
         vec3 hc = vGlow.rgb * (1. - uFiber * (1. - fib));
+        if (uReal > .5) { diffuseColor.rgb = pow(max(vSkin, 0.), vec3(2.2)) * uTone; hc = mix(diffuseColor.rgb, hc * clamp(dot(diffuseColor.rgb / uTone, vec3(.2126, .7152, .0722)) * 4.5, .35, 1.3), .85); }
         diffuseColor.rgb = mix(mix(diffuseColor.rgb, uCloth, cloth), hc, hw);
         // the grooves between muscles a shade darker, the bulges lighter (fabric smooths over them)
         diffuseColor.rgb *= 1. - uCavity * clamp(vCav, -.6, 1.) * (1. - .75 * cloth);`)
@@ -107,16 +114,19 @@ function skinMaterial(o) {
  * Loads a body. Options: sex 'female' | 'male'; skin, cloth, highlight (colours); definition (how deeply the lines
  * between muscles are carved: 0 smooth, 1 as built, 2 a fitness model's, 3 shredded); top 'bra' | 'tank' | null and shorts
  * { to: share of the thigh left bare above the knee, waist: how far above the hips the waistband sits }, both
- * defaulting to CLOTHES; url (another GLB built by make_bodies.py, e.g. a build with more muscle).
+ * defaulting to CLOTHES; person (the folder of a real-looking person made by make_people.py --skin, such as './assets/man/':
+ * their own skin, face and shoes; skinTone 'light' | 'medium' | 'dark'); url (another GLB built by make_bodies.py, e.g. a build with more muscle).
  */
 export async function loadBody(o = {}) {
   const sex = o.sex === 'male' ? 'male' : 'female';
-  const gltf = await new GLTFLoader().loadAsync(o.url || `/core/assets/fitness/${sex}.glb`);
+  if (o.person) o = { cloth: '#1b1c20', ...o, skinTone: TONES[o.skinTone] ? o.skinTone : 'medium' };
+  const gltf = await new GLTFLoader().loadAsync(o.url || (o.person ? o.person + 'body.glb' : `/core/assets/fitness/${sex}.glb`));
   const mesh = gltf.scene.getObjectByProperty('type', 'SkinnedMesh');
   const geo = mesh.geometry; geo.computeVertexNormals();
   // (the smooth surface's normals are kept as aRestN: the clothing's hems and the muscles' regions are measured on
   // them, so a groove never puts a kink in a hem)
   geo.setAttribute('aRestN', geo.attributes.normal.clone());
+  if (!geo.attributes._skin) geo.setAttribute('_skin', new THREE.BufferAttribute(new Uint8Array(geo.attributes.position.count * 4), 4, true));
   if (!geo.attributes._cavity) geo.setAttribute('_cavity', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count), 1));   // an older GLB
   const bones = Object.fromEntries(mesh.skeleton.bones.map(b => [b.name, b]));
   const root = new THREE.Group(); root.add(gltf.scene);

@@ -81,7 +81,8 @@ styles/*/demo/stills/*
 !styles/*/demo/stills/frame_*.jpg
 !styles/*/demo/stills/alt_*.jpg
 !styles/*/demo/stills/engine*.jpg
-# The Workout Style's font is committed: its films are made in Claude chats, which can't reach Google Fonts
+# The Workout Video Style's font and its real-looking man are committed: its films are made in Claude chats
+!styles/gym-mannequin/demo/assets/man/*
 !styles/gym-mannequin/demo/fonts/InterTight-var.woff2
 # Illustrative plates a demo's build needs (AI-generated, credited in CREDITS) are committed, not re-fetched
 !styles/news-package/demo/assets/plates/*.jpg
@@ -104,6 +105,7 @@ styles/*/demo/**/*.otf
 styles/*/demo/**/*.tif
 styles/*/demo/**/*.tiff
 styles/*/demo/**/*.npz
+!styles/gym-mannequin/demo/assets/man/person.npz
 styles/*/demo/assets/raw/
 # Downloaded archive sources (footage, scans, PDFs) and edit caches stay local; each demo's build.sh re-fetches them from SOURCES.jsonl
 styles/*/demo/raw/

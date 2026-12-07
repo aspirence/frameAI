@@ -1,4 +1,4 @@
-// Workout Style · style demo. A grey anatomical mannequin works through a run of exercises, the muscles each
+// Workout Video Style · style demo. A real-looking muscular man (or a grey anatomical mannequin) works through a run of exercises, the muscles each
 // one trains glowing, each named on screen with its sets and reps. Every exercise is its own shot (or two), at its own
 // station: a bench, a cable tower, the power tower, a leg machine, a mat; the barbell, the cable and the machine's lever
 // move with the body. What to show comes from film.js: a workout the exercise library picks for a part of the body
@@ -42,8 +42,11 @@ if (LOOK === 'studio') { post.vig.uniforms.amt.value = .16; post.bloom.strength 
 renderer.toneMappingExposure = +(QS.get('exp') || FILM.exposure || (LOOK === 'studio' ? .7 : .9));   // the light studio's lights are many and bright
 
 // —— the figure, on a stage that turns so the camera (always in front of the room) sees each move from its angle ——
-const figure = { ...FILM.figure, ...(QS.has('def') ? { definition: +QS.get('def') } : {}), ...(QS.has('sex') ? { sex: QS.get('sex') } : {}), ...(QS.has('over') ? { glowOver: +QS.get('over') } : {}) };   // ?sex=male, ?def=0..3, ?over=1 (checking)
-const fig = await loadBody({ ...figure, glowOver: typeof figure.glowOver === 'number' ? figure.glowOver : 0 });   // 'auto': per exercise, below
+const figure = { ...FILM.figure, ...(QS.has('def') ? { definition: +QS.get('def') } : {}), ...(QS.has('sex') ? { sex: QS.get('sex') } : {}), ...(QS.has('figure') ? { look: QS.get('figure') } : {}), ...(QS.has('over') ? { glowOver: +QS.get('over') } : {}) };   // ?sex=male, ?figure=mannequin, ?def=0..3, ?over=1 (checking)
+// the real-looking person (figure.look 'real'), where there is one: the man so far. The woman, and look 'mannequin', are the grey figure
+const PERSON = { male: './assets/man/' }, REAL = figure.look !== 'mannequin' && PERSON[figure.sex === 'male' ? 'male' : 'female'];
+const { look: _look, skinTone, hairColor, shoes, socks, ...grey } = figure, person = REAL ? { person: REAL, skinTone, hairColor, shoes, socks, shorts: { to: .6, ...figure.shorts }, cloth: figure.cloth || '#1b1c20' } : { cloth: figure.cloth || '#dd7430' };
+const fig = await loadBody({ ...grey, ...person, glowOver: typeof figure.glowOver === 'number' ? figure.glowOver : 0 });   // 'auto': per exercise, below
 const stage = new THREE.Group(); scene.add(stage); stage.add(fig.root);
 
 // —— the workout: from the library (catalog.js), by focus or as a list ——
@@ -343,7 +346,7 @@ async function makeThumbs() {
   ts.add(new THREE.HemisphereLight('#ffffff', '#6d737c', 1.15));
   const key = new THREE.DirectionalLight('#ffffff', 2.6); ts.add(key);
   // an anatomy chart's figure, the lines between the muscles drawn deeper than on the film's own figure
-  const tf = await loadBody({ ...figure, skin: FILM.thumbSkin || (LOOK === 'studio' ? '#aab0b8' : '#d9dde2'), cloth: '#eef0f3', highlight: FILM.accent, definition: 1.5, glowOver: 1 });   // a chart: the muscles over the clothes
+  const tf = await loadBody({ ...grey, skin: FILM.thumbSkin || (LOOK === 'studio' ? '#aab0b8' : '#d9dde2'), cloth: '#eef0f3', highlight: FILM.accent, definition: 1.5, glowOver: 1 });   // a chart: the muscles over the clothes
   const tu = tf.skin.userData;
   tu.uFiber.value = .1; tu.uGlow.value = .45; tu.uGlowOver.value = 1; tu.uCavity.value = .6;
   tf.skin.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), tf.rest.neck01.y + .02)];   // no head
@@ -455,7 +458,7 @@ const partsOf = (root, pre) => root.traverse(o => { if (o !== root && o.userData
 for (const [k, o] of Object.entries(PROPS)) partsOf(o, k);
 for (const s of SEGS) partsOf(s.station.group, 's' + s.i);
 window.BLENDER = blenderHooks({ set: room.group, scene, fig, camera, renderer, props: MOVING, kit: KITS, update,
-  extra: () => ({ focus: post.dof.focus, shot: shotNow, depth: SHOTS[shotNow].depth, over: SHOTS[shotNow].s.over }), tune: { ...FILM.blender, ...(LOOK === 'studio' ? FILM.blenderStudio : FILM.blenderGym) } });
+  extra: () => ({ focus: post.dof.focus, shot: shotNow, depth: SHOTS[shotNow].depth, over: SHOTS[shotNow].s.over }), tune: { ...FILM.blender, ...(REAL ? FILM.blenderReal : {}), ...(LOOK === 'studio' ? FILM.blenderStudio : FILM.blenderGym) } });
 window.FILMINFO = { exercises: SEGS.map(s => ({ id: s.e.id, move: s.e.move, name: s.name, sets: s.sets, t0: s.t0, t1: s.t1 })), shots: SHOTS.map(x => ({ t0: x.t0, t1: x.t1, kind: x.kind, yaw: x.yaw, framed: x.framed, why: x.why })),
   over: SEGS.map(s => s.over), ...(QS.has('cover') ? { cover: Object.fromEntries(MUSCLES.map(m => [m, +hidden({ [m]: 1 }).toFixed(2)])) } : {}) };
 window.DUR = DUR;

@@ -76,9 +76,10 @@ DATA = os.path.abspath(A.data); OUT = os.path.abspath(A.out or os.path.join(DATA
 os.makedirs(OUT, exist_ok=True)
 SC = json.load(open(os.path.join(DATA, 'scene.json')))
 BODY = json.load(open(os.path.join(DATA, 'body.json')))
+PERSON = BODY.get('person')             # the real-looking person (figure.look 'real'): their colours; their files are in DATA/person
 FR = json.load(open(os.path.join(DATA, 'frames.json')))
 TUNE = {**(SC.get('tune') or {}), **{k.strip(): float(v) for k, v in (kv.split('=') for kv in A.tune.split(',') if kv.strip())}}
-FIGURE_ONLY = ('coat', 'sss', 'rough', 'cavity', 'cloth', 'sheen')   # settings of the figure's shader alone (not the room's)
+FIGURE_ONLY = ('coat', 'sss', 'rough', 'cavity', 'cloth', 'sheen', 'stain', 'tint', 'glow', 'pores', 'fiber', 'skinrough', 'skincoat', 'skinsss')   # settings of the figure's shader alone (not the room's)
 NF = len(FR)
 DT = {'float32': np.float32, 'uint32': np.uint32, 'uint16': np.uint16, 'uint8': np.uint8, 'int32': np.int32}
 def body_arr(k): m = BODY[k]; return np.fromfile(os.path.join(DATA, m['file']), DT[m['dtype']])
@@ -228,6 +229,8 @@ def look_at(obj, frm, to):
 # the room alone blocks the lights that cast no shadow on the page: the figure throws only the shadow-casters' shadows
 room_blocks = bpy.data.collections.new('room_blocks')
 for o in ROOM: room_blocks.objects.link(o)
+figure_set = bpy.data.collections.new('figure_set'); others = bpy.data.collections.new('others')
+for o in scene.objects: others.objects.link(o)
 world_sky = np.zeros(3); world_ground = np.zeros(3)
 SOFT = {'key': .5, 'front': .9, 'rim': .25}   # the light's radius by its name on the page: big, soft sources on the figure
 SHADOW_FROM = []                               # the lights that throw the figure's shadows: (lamp, 'sun' and its direction or 'at' and its place, radius)
@@ -247,7 +250,11 @@ for i, L in enumerate(SC['lights']):
         look_at(ob, L['pos'], L.get('target', [L['pos'][0], 0, L['pos'][2]]))
         if L.get('shadow'):
             at = np.array(v3(L['pos'])); SHADOW_FROM.append((ob, 'sun', np.array(v3(L['target'])) - at, 0) if L['type'] == 'sun' else (ob, 'at', at, ld.shadow_soft_size))
-        elif hasattr(ob, 'light_linking'): ob.light_linking.blocker_collection = room_blocks
+        elif hasattr(ob, 'light_linking'):
+            ob.light_linking.blocker_collection = room_blocks
+            if PERSON:      # a real body needs its own shadows on itself: it has copies of these lights, which nothing lets through
+                ob.light_linking.receiver_collection = others; own = bpy.data.objects.new(f'light{i}f', ld.copy()); scene.collection.objects.link(own)
+                own.data.specular_factor = {'rim': .3, 'wash': .4}.get(L.get('name'), .8); own.location = ob.location; own.rotation_euler = ob.rotation_euler; own.light_linking.receiver_collection = figure_set
         else: ld.use_shadow = False
     elif L['type'] == 'hemi':
         # three.js's hemisphere light gives irradiance mix(ground, sky, n·up/2 + 1/2) × I; a world of radiance about
@@ -291,6 +298,16 @@ JW /= np.maximum(JW.sum(1, keepdims=True), 1e-9)
 CLOTH = body_arr('cloth'); CAV = body_arr('cavity'); FIB = body_arr('fib')
 MID = body_arr('maskIds').reshape(-1, 3).astype(np.int64); MWT = body_arr('maskWts').reshape(-1, 3).astype(np.float64)
 SH = BODY['shade']
+def hexc(h): c = np.array([int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+if PERSON:
+    PER = dict(np.load(os.path.join(DATA, 'person', 'person.npz'))); PART = PER['part']; assert len(PART) == NV, 'assets and body.glb are from different builds'
+    HAIRC = hexc(PERSON.get('hair', '#1c1410')); TONE = np.array(PERSON.get('tone', [1, 1, 1]), float); REF = PER['ref'] * TONE; HEADB = int(PER['head'])
+    CLOTH = np.where(PART > 0, -.02, CLOTH); MID = PER['mids'].astype(np.int64); MWT = PER['mwts'].astype(np.float64); FIB = PER['fib']      # (their own muscle map: muscle by muscle, as anatomy.py has them)
+    _t = IDX.reshape(-1, 3); _fn = np.cross(P0[_t[:, 1]] - P0[_t[:, 0]], P0[_t[:, 2]] - P0[_t[:, 0]]); N0 = np.zeros_like(P0)
+    for c_ in range(3): np.add.at(N0, _t[:, c_], _fn)
+    N0 /= np.maximum(np.linalg.norm(N0, axis=1, keepdims=True), 1e-12)
+    for d_, a_, b_, h_ in ((CLOTH, .003, .0045, .0028), (PER['sock'], .001, .003, .0016)):      # the fabric's thickness
+        _k = np.clip((d_ + a_) / b_, 0, 1); P0 = P0 + N0 * (h_ * _k * _k * (3 - 2 * _k))[:, None]
 
 def skinned(f):
     """Every vertex where three.js puts it in frame f (world, three.js axes), turned into Blender's axes."""
@@ -307,15 +324,21 @@ me.loops.add(len(IDX)); me.loops.foreach_set('vertex_index', IDX)
 NT = len(IDX) // 3
 me.polygons.add(NT); me.polygons.foreach_set('loop_start', np.arange(0, len(IDX), 3, dtype=np.int32))
 me.update(calc_edges=True)
+if PERSON: _u = np.zeros((NT, 3, 2), np.float32); _u[:len(PER['uvt'])] = PER['uvt'] / 65535; me.uv_layers.new(name='skinuv').data.foreach_set('uv', _u.ravel())
 me.shade_smooth()
 def attr(name, typ, data, key='value'):
     a = me.attributes.get(name) or me.attributes.new(name=name, type=typ, domain='POINT')
     a.data.foreach_set(key, np.ascontiguousarray(data, np.float32).ravel())
 attr('cloth', 'FLOAT', CLOTH)
 attr('cband', 'FLOAT', body_arr('clothBand') if 'clothBand' in BODY else np.ones(NV))   # in from a band's edge (waistband, underband)
-attr('cav', 'FLOAT', CAV)
+attr('cav', 'FLOAT', CAV * (1 - .6 * np.clip(PER['headw'], 0, 1)) * (1 - PER['scalp']) * (PART != 3) if PERSON else CAV)
+if PERSON:
+    for k_ in ('sole', 'outsole', 'panel', 'sock', 'scalp'): attr(k_ + '_d', 'FLOAT', PER[k_])
+    attr('shoe', 'FLOAT', (PART > 0) * 1.); attr('lace', 'FLOAT', (PART == 2) * 1.); attr('eye', 'FLOAT', (PART == 3) * 1.)
+    _w = np.full(NV, -.02); _w[:len(PER['wear'])] = PER['wear']; attr('wear_d', 'FLOAT', _w)            # where the skin picture has clothes
+    _c = np.ones((NV, 4)); _e = PER['eyec'] / 255.; _c[-len(_e):, :3] = np.where(_e <= .04045, _e / 12.92, ((_e + .055) / 1.055) ** 2.4); attr('eyec', 'FLOAT_COLOR', _c, 'color')
 # the fibres' phase: along the muscle (aFib, in steps), with the slight waver body.js gives them
-fibph = FIB / SH['fibStep'] + np.sin(P0[:, 0] * 95 + P0[:, 2] * 60 + P0[:, 1] * 40) * .35
+fibph = FIB / .0085 if PERSON else FIB / SH['fibStep'] + np.sin(P0[:, 0] * 95 + P0[:, 2] * 60 + P0[:, 1] * 40) * .35
 attr('fibph', 'FLOAT', fibph)
 # how much of each point is muscle (not a joint's or the hand's mask): where --tune fibers presses the fibres into the bare skin
 REAL = np.array([m not in ('none', 'grip', 'neck', 'elbows', 'knees', 'hips', 'shoulders') for m in BODY['muscles']])
@@ -323,7 +346,31 @@ attr('mcov', 'FLOAT', np.minimum(1, (MWT * REAL[MID]).sum(1)))
 attr('rest', 'FLOAT_VECTOR', np.stack([P0[:, 0], -P0[:, 2], P0[:, 1]], 1), 'vector')   # textures stay on the body as it moves
 attr('glow', 'FLOAT_COLOR', np.zeros((NV, 4)), 'color')
 attr('glowI', 'FLOAT', np.zeros(NV))
-body = bpy.data.objects.new('figure', me); scene.collection.objects.link(body)
+body = bpy.data.objects.new('figure', me); scene.collection.objects.link(body); figure_set.objects.link(body)
+# —— the person's hair: strands that ride on the head bone ——
+HEADOBS = []
+if PERSON:
+    ST = PER['strands'].astype(np.float64) + PER['hair0']; NS, NK = ST.shape[:2]; HEADPTS = ST[::23].reshape(-1, 3)
+    hc_ = bpy.data.hair_curves.new('hair'); hc_.add_curves([NK] * NS)
+    hc_.position_data.foreach_set('vector', np.stack([ST[..., 0], -ST[..., 2], ST[..., 1]], -1).astype(np.float32).ravel())
+    ra_ = hc_.attributes.get('radius') or hc_.attributes.new('radius', 'FLOAT', 'POINT')
+    ra_.data.foreach_set('value', (PER['radius'][:, None] * np.linspace(1, .35, NK)[None]).astype(np.float32).ravel())
+    ho = bpy.data.objects.new('head_hair', hc_); scene.collection.objects.link(ho); figure_set.objects.link(ho); HEADOBS.append(ho)
+    m_ = bpy.data.materials.new('head_hair'); hc_.materials.append(m_); nt_ = with_nodes(m_); nt_.nodes.clear(); n_ = nt_.nodes.new; l_ = nt_.links.new
+    out_ = n_('ShaderNodeOutputMaterial'); bs_ = n_('ShaderNodeBsdfHairPrincipled')
+    try: bs_.parametrization = 'COLOR'
+    except TypeError: pass
+    bs_.inputs['Color'].default_value = (*HAIRC, 1); bs_.inputs['Roughness'].default_value = .42; bs_.inputs['Radial Roughness'].default_value = .5; bs_.inputs['IOR'].default_value = 1.32
+    if 'Random Roughness' in bs_.inputs: bs_.inputs['Random Roughness'].default_value = .2
+    df_ = n_('ShaderNodeBsdfDiffuse'); df_.inputs['Color'].default_value = (*(HAIRC * 1.3), 1); mx_ = n_('ShaderNodeMixShader'); mx_.inputs[0].default_value = .5     # half of it matt: undyed hair shines less than glass
+    l_(bs_.outputs[0], mx_.inputs[1]); l_(df_.outputs[0], mx_.inputs[2]); l_(mx_.outputs[0], out_.inputs['Surface'])
+def place_head(f):
+    if not PERSON: return
+    M = Matrix((C4 @ BONES[f][HEADB].astype(float) @ C4.T).tolist())
+    for o in HEADOBS: o.matrix_world = M
+def head_pts(f):
+    if not PERSON: return np.zeros((0, 3))
+    M = BONES[f][HEADB].astype(float); p = HEADPTS @ M[:3, :3].T + M[:3, 3]; return np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)
 
 # —— the figure's shader: body.js's, in nodes ——
 mt = bpy.data.materials.new('figure'); body.data.materials.append(mt)
@@ -348,8 +395,11 @@ def mix_rgb(fac, a, b):
         elif isinstance(x, (int, float)): s.default_value = x
         else: Lk(x, s)
     return sock(n.outputs, 'Result', 'RGBA')
+def mixv(k, a, b): return math_('ADD', math_('MULTIPLY', a, math_('SUBTRACT', 1., k)), math_('MULTIPLY', b, k))
 def scale_rgb(c, k):
-    n = N_('ShaderNodeVectorMath'); n.operation = 'SCALE'; Lk(c, n.inputs[0])
+    n = N_('ShaderNodeVectorMath'); n.operation = 'SCALE'
+    if isinstance(c, tuple): n.inputs[0].default_value = c
+    else: Lk(c, n.inputs[0])
     if isinstance(k, (int, float)): n.inputs['Scale'].default_value = k
     else: Lk(k, n.inputs['Scale'])
     return n.outputs['Vector']
@@ -362,43 +412,78 @@ wband = band(a_band.outputs['Fac'], .0012, .039, .0015)                 # the wa
 seam = band(a_band.outputs['Fac'], .0405, .0425, .0009)                  # sewn on
 GLOW_OVER = SH.get('glowOver', 0)                                        # 1: the working muscles show through the clothes;
 over_v = N_('ShaderNodeValue'); over_v.outputs[0].default_value = float(GLOW_OVER)   # each frame's own (its 'over') in apply()
-hw = math_('MULTIPLY', math_('MULTIPLY', smooth(a_glow.outputs['Alpha'], .24, .48), smooth(a_gi.outputs['Fac'], .5, .8)),
+hw = math_('MULTIPLY', math_('MULTIPLY', smooth(a_glow.outputs['Alpha'], *((.1, .62) if PERSON else (.24, .48))), smooth(a_gi.outputs['Fac'], .5, .8)),
            math_('ADD', uncloth, math_('MULTIPLY', cloth, over_v.outputs[0])))
 fib = math_('MULTIPLY_ADD', math_('SINE', math_('MULTIPLY', a_fib.outputs['Fac'], 2 * math.pi)), .5, .5)
-fibk = math_('SUBTRACT', 1., math_('MULTIPLY', SH['fiber'], math_('SUBTRACT', 1., fib)))
+fibk = math_('SUBTRACT', 1., math_('MULTIPLY', TUNE.get('fiber', .16) if PERSON else SH['fiber'], math_('SUBTRACT', 1., fib)))
 hc = scale_rgb(a_glow.outputs['Color'], fibk)                            # the muscle's colour, striped darker along its fibres
-base = mix_rgb(cloth, BODY['skin'], [c * TUNE.get('cloth', 1) for c in BODY['clothColor']])
-base = mix_rgb(hw, base, hc)
+if PERSON:
+    def noise(scale, detail=2):
+        n = N_('ShaderNodeTexNoise'); Lk(a_rest.outputs['Vector'], n.inputs['Vector']); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; return n.outputs['Fac']
+    def edge(name, w=.0006): return smooth(attr_node(name).outputs['Fac'], -w, w)
+    isshoe = attr_node('shoe').outputs['Fac']; iseye = attr_node('eye').outputs['Fac']; lum_ = [.2126, .7152, .0722]
+    uvn_ = N_('ShaderNodeUVMap'); uvn_.uv_map = 'skinuv'; pic = []
+    for nm_, cs_ in (('skin.jpg', 'sRGB'), ('bump.jpg', 'Non-Color')):
+        im_ = N_('ShaderNodeTexImage'); im_.image = bpy.data.images.load(os.path.join(DATA, 'person', nm_)); im_.image.colorspace_settings.name = cs_; Lk(uvn_.outputs[0], im_.inputs['Vector']); pic.append(im_.outputs['Color'])
+    gain_ = N_('ShaderNodeVectorMath'); gain_.operation = 'MULTIPLY'; Lk(pic[0], gain_.inputs[0]); gain_.inputs[1].default_value = TONE.tolist()
+    bw_ = N_('ShaderNodeRGBToBW'); Lk(pic[0], bw_.inputs[0]); fine_ = N_('ShaderNodeRGBToBW'); Lk(pic[1], fine_.inputs[0]); fine_ = fine_.outputs[0]
+    # the picture has clothes in some places (drawn in white, only their folds count) and skin in the others; a film's own
+    # clothes may be longer or shorter: plain skin where they leave a place bare that the picture has clothed
+    worn = smooth(attr_node('wear_d').outputs['Fac'], -.004, .001); rel_ = math_('MULTIPLY', bw_.outputs[0], 1 / float(PER['ref'] @ lum_))
+    folds = math_('MINIMUM', mixv(worn, math_('ADD', .45, math_('MULTIPLY', rel_, .55)), math_('MULTIPLY', bw_.outputs[0], 2.)), 2.2)
+    skinc = mix_rgb(worn, gain_.outputs[0], tuple(REF)); rel_ = mixv(worn, rel_, 1.)
+    fuzz = noise(2300, 2)                                                       # stubble: the scalp's colour under the hair, broken up
+    scalp = math_('MULTIPLY', attr_node('scalp_d').outputs['Fac'], math_('MINIMUM', math_('ADD', .45, math_('MULTIPLY', fuzz, .9)), 1.))
+    skinc = mix_rgb(math_('MULTIPLY', scalp, .9), skinc, tuple(HAIRC * 1.1))
+    COLR = {k: tuple(hexc(v)) for k, v in {'shoe': '#24272c', 'panel': '#4a4f57', 'sole': '#eceae6', 'outsole': '#33363b', 'lace': '#e4e4e2', 'sock': '#e8e8e6', **(PERSON.get('wear') or {})}.items()}
+    sockk = edge('sock_d'); skinc = mix_rgb(sockk, skinc, COLR['sock']); solek = edge('sole_d')
+    shoec = mix_rgb(edge('outsole_d'), mix_rgb(solek, mix_rgb(edge('panel_d'), COLR['shoe'], COLR['panel']), COLR['sole']), COLR['outsole'])
+    shoec = mix_rgb(iseye, mix_rgb(attr_node('lace').outputs['Fac'], shoec, COLR['lace']), attr_node('eyec').outputs['Color']); skinc = mix_rgb(isshoe, skinc, shoec)
+    knit = math_('MULTIPLY', math_('MULTIPLY', math_('MAXIMUM', math_('MULTIPLY', isshoe, math_('SUBTRACT', 1., solek)), sockk), math_('SUBTRACT', 1., iseye)), .9)
+    base = mix_rgb(cloth, skinc, scale_rgb(tuple(c * TUNE.get('cloth', 1) for c in BODY['clothColor']), math_('ADD', .45, math_('MULTIPLY', folds, .55))))
+    # the working muscle: a stain of its colour, the skin's own light and dark showing through; over clothes nearly full
+    # (the two colours would mix to mud)
+    hcs = scale_rgb(hc, math_('MULTIPLY', TUNE.get('stain', .5), mixv(cloth, math_('POWER', rel_, 1.5), folds))); TINT = TUNE.get('tint', .9)
+    base = mix_rgb(math_('MULTIPLY', hw, math_('ADD', TINT, math_('MULTIPLY', cloth, .94 - TINT))), base, hcs)
+else:
+    knit = 0.
+    base = mix_rgb(cloth, BODY['skin'], [c * TUNE.get('cloth', 1) for c in BODY['clothColor']])
+    base = mix_rgb(hw, base, hc)
 cavk = math_('SUBTRACT', 1., math_('MULTIPLY', SH['cavity'] * 1.15 * TUNE.get('cavity', 1),
              math_('MULTIPLY', math_('MINIMUM', math_('MAXIMUM', a_cav.outputs['Fac'], -.6), 1.), math_('SUBTRACT', 1., math_('MULTIPLY', cloth, .75)))))
 base = scale_rgb(base, math_('MULTIPLY', cavk, math_('SUBTRACT', 1., math_('ADD', math_('MULTIPLY', stitch, .28), math_('MULTIPLY', seam, .3)))))
 # the fabric: a fine woven grain (on the rest shape, so it moves with the body), the stitching and seams pressed in
 weave = N_('ShaderNodeTexNoise'); Lk(a_rest.outputs['Vector'], weave.inputs['Vector'])
 weave.inputs['Scale'].default_value = 650; weave.inputs['Detail'].default_value = 1
-height = math_('ADD', math_('SUBTRACT', math_('MULTIPLY', math_('MULTIPLY', weave.outputs['Fac'], cloth), .5), math_('ADD', stitch, math_('MULTIPLY', seam, 1.2))),
+height = math_('ADD', math_('SUBTRACT', math_('MULTIPLY', math_('MULTIPLY', weave.outputs['Fac'], math_('MAXIMUM', cloth, knit) if PERSON else cloth), .5), math_('ADD', stitch, math_('MULTIPLY', seam, 1.2))),
                math_('MULTIPLY', wband, .7))
 FIBERS = TUNE.get('fibers', 0)   # the fibres pressed into the bare skin, like an anatomy model's striations (0: none)
 if FIBERS > 0:
     height = math_('ADD', height, math_('MULTIPLY', math_('MULTIPLY', math_('SUBTRACT', fib, .5),
                                                       math_('MULTIPLY', attr_node('mcov').outputs['Fac'], uncloth)), FIBERS))
+if PERSON: height = math_('ADD', height, math_('MULTIPLY', math_('MULTIPLY', math_('SUBTRACT', fine_, .5), math_('SUBTRACT', 1., isshoe)), TUNE.get('pores', 1.4)))
 bump = N_('ShaderNodeBump'); bump.inputs['Strength'].default_value = .55; bump.inputs['Distance'].default_value = .0009
 Lk(height, bump.inputs['Height'])
 bsdf = N_('ShaderNodeBsdfPrincipled'); outm = N_('ShaderNodeOutputMaterial')
 Lk(base, bsdf.inputs['Base Color']); Lk(bump.outputs['Normal'], bsdf.inputs['Normal'])
-SKIN_R = TUNE.get('rough', .46)
-rough = math_('ADD', math_('MULTIPLY', math_('ADD', SKIN_R, math_('MULTIPLY', cloth, SH['clothRough'] - SKIN_R)), math_('SUBTRACT', 1., hw)), math_('MULTIPLY', hw, .66))
+SKIN_R = math_('ADD', math_('ADD', TUNE.get('skinrough', .44), math_('MULTIPLY', noise(55), .14)), math_('SUBTRACT', math_('MULTIPLY', math_('MAXIMUM', math_('MAXIMUM', isshoe, sockk), scalp), .25), math_('MULTIPLY', iseye, .6))) if PERSON else TUNE.get('rough', .46)
+rough = math_('ADD', math_('MULTIPLY', math_('ADD', SKIN_R, math_('MULTIPLY', cloth, math_('SUBTRACT', SH['clothRough'], SKIN_R) if PERSON else SH['clothRough'] - SKIN_R)), math_('SUBTRACT', 1., hw)), math_('MULTIPLY', hw, .5 if PERSON else .66))
 Lk(rough, bsdf.inputs['Roughness'])
-Lk(math_('MULTIPLY', math_('MULTIPLY', uncloth, math_('SUBTRACT', 1., hw)), TUNE.get('coat', .2)), bsdf.inputs['Coat Weight'])
-bsdf.inputs['Coat Roughness'].default_value = .5
+Lk(math_('MULTIPLY', math_('MULTIPLY', uncloth, math_('SUBTRACT', 1., hw)), TUNE.get('skincoat', 0) if PERSON else TUNE.get('coat', .2)), bsdf.inputs['Coat Weight'])
+bsdf.inputs['Coat Roughness'].default_value = .32 if PERSON else .5
 # a touch of light under the skin, so the grey reads as a soft vinyl rather than hard plastic
-SSS = TUNE.get('sss', 0 if QUICK else .12)   # (subsurface costs time: off the quick way unless the film asks)
+SSS = TUNE.get('skinsss', 0 if QUICK else .2) if PERSON else TUNE.get('sss', 0 if QUICK else .12)   # (subsurface costs time: off the quick way unless the film asks)
 if SSS > 0:
-    Lk(math_('MULTIPLY', math_('MULTIPLY', uncloth, math_('SUBTRACT', 1., hw)), SSS), bsdf.inputs['Subsurface Weight'])
-    bsdf.inputs['Subsurface Radius'].default_value = (1., .7, .5); bsdf.inputs['Subsurface Scale'].default_value = .012
+    Lk(math_('MULTIPLY', math_('MULTIPLY', uncloth, math_('SUBTRACT', 1., isshoe if PERSON else hw)), SSS), bsdf.inputs['Subsurface Weight'])
+    bsdf.inputs['Subsurface Radius'].default_value = (1., .34, .17) if PERSON else (1., .7, .5); bsdf.inputs['Subsurface Scale'].default_value = .004 if PERSON else .012
+if PERSON: bsdf.inputs['IOR'].default_value = 1.42
 Lk(math_('MULTIPLY', cloth, TUNE.get('sheen', .1)), bsdf.inputs['Sheen Weight'])   # the fabric's soft sheen
-Lk(scale_rgb(a_glow.outputs['Color'], math_('MULTIPLY', math_('MULTIPLY', hw, a_gi.outputs['Fac']), SH['glow'])), bsdf.inputs['Emission Color'])
+Lk(scale_rgb(a_glow.outputs['Color'], math_('MULTIPLY', math_('MULTIPLY', hw, a_gi.outputs['Fac']), SH['glow'] * (TUNE.get('glow', .12) if PERSON else 1))), bsdf.inputs['Emission Color'])
 bsdf.inputs['Emission Strength'].default_value = 1.
-Lk(bsdf.outputs[0], outm.inputs['Surface'])
+if PERSON:     # bounced light sees plain skin: no red cast on the stomach from bright clothes and lit muscles (and it's quicker to work out)
+    lp_ = N_('ShaderNodeLightPath'); plain = N_('ShaderNodeBsdfDiffuse'); plain.inputs['Color'].default_value = (*REF, 1); mxb = N_('ShaderNodeMixShader')
+    Lk(lp_.outputs['Is Camera Ray'], mxb.inputs[0]); Lk(plain.outputs[0], mxb.inputs[1]); Lk(bsdf.outputs[0], mxb.inputs[2]); Lk(mxb.outputs[0], outm.inputs['Surface'])
+else: Lk(bsdf.outputs[0], outm.inputs['Surface'])
 
 prev_glow = [None]
 def set_glow(f):
@@ -487,7 +572,7 @@ def apply(f):
     fr = FR[f]
     V = skinned(f)
     me.vertices.foreach_set('co', V.ravel()); me.update()
-    set_glow(f)
+    set_glow(f); place_head(f)
     over_v.outputs[0].default_value = float(fr.get('over', GLOW_OVER))
     show_props(fr)
     if not QUICK: place_camera(fr)
@@ -563,7 +648,7 @@ if QUICK:
         """Where the still camera's rays meet the room and the kit standing in it (as they are shown now), and the way it faces there."""
         P, F, n = [], [], 0
         for o in scene.objects:
-            if o.type == 'MESH' and o is not body and not o.hide_render: p, t = tris(o); P.append(p); F.append(t + n); n += len(p)
+            if o.type == 'MESH' and o is not body and o not in HEADOBS and not o.hide_render: p, t = tris(o); P.append(p); F.append(t + n); n += len(p)
         tree = BVHTree.FromPolygons(np.concatenate(P).tolist(), np.concatenate(F).tolist(), all_triangles=True)
         M = np.array(cam.matrix_world); y, x = np.mgrid[0:RH, 0:RW] * 2 + 1.
         D = np.stack([(x - BW / 2) / FPX, (BH / 2 - y) / FPX, -np.ones_like(x)], -1).reshape(-1, 3) @ M[:3, :3].T
@@ -633,7 +718,7 @@ if QUICK:
     s_dice, s_grain = S_('ShaderNodeTexWhiteNoise'), S_('ShaderNodeMapRange'); s_grain.inputs['To Min'].default_value, s_grain.inputs['To Max'].default_value = .4, 1.6
     SL(view, s_dice.inputs['Vector']); SL(s_dice.outputs['Value'], s_grain.inputs['Value']); SL(s_grain.outputs[0], s_em.inputs['Strength'])
     SL(S_('NodeGroupInput').outputs[0], s_mix.inputs[1]); SL(s_em.outputs[0], s_mix.inputs[2]); SL(s_mix.outputs[0], S_('NodeGroupOutput').inputs[0])
-    for m in {sl.material for o in scene.objects if o.type == 'MESH' and o is not body for sl in o.material_slots if sl.material}:
+    for m in {sl.material for o in scene.objects if o.type == 'MESH' and o is not body and o not in HEADOBS for sl in o.material_slots if sl.material}:
         nt_ = with_nodes(m); out = next((n for n in nt_.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None)
         if out is None or not out.inputs['Surface'].links: continue
         b = principled(m); lit = b is None or b.inputs['Emission Strength'].default_value * max(b.inputs['Emission Color'].default_value[:3]) > 0
@@ -669,6 +754,7 @@ if QUICK:
                 'tune': {k: v for k, v in TUNE.items() if k not in FIGURE_ONLY}, 'scene': SCENE_SUM}
         if A.resume and all(map(os.path.exists, (path, exr, npz, meta))) and json.load(open(meta)) == want: return
         place_camera(b, BH); body.hide_render = True; show_props(b, only=still); over_plate()
+        for o in HEADOBS: o.hide_render = True
         r.use_border = False; t = time.time()
         render_to(path, A.plate_samples, .01)
         save_light(exr); t1 = time.time()             # and as light, for the frames to be drawn over, with where its light comes from
@@ -678,6 +764,7 @@ if QUICK:
         P, N = room_points(); np.savez(npz, light=lin.astype(np.float16), P=P, N=N, **{k: np.clip(v / small, 0, 1) for k, v in (('key', key), ('sky', sky), ('room', room))})
         json.dump(want, open(meta, 'w'))
         body.hide_render = False
+        for o in HEADOBS: o.hide_render = False
         say(f'plate for shot {s} ({BW}×{BH}{", with " + ", ".join(sorted(still)) if still else ""}) in {t1 - t:.1f}s, its light in {time.time() - t1:.1f}s')
     PLATE, ROOM, Mbi, cur_shot = None, None, None, [None]
     def use_shot(s):   # the still camera and the plate of shot s, and its room as each light sees it
@@ -705,10 +792,10 @@ if QUICK:
         use_shot(SHOT[f])
         V = apply(f); t0 = lap('pose', t0)
         bpy.context.view_layer.update(); live = [o for name in FR[f]['props'] if name not in STILL_OF[SHOT[f]] for o in PARTS.get(name, []) if o.type == 'MESH']
-        keep = shade(V, live); path = os.path.join(BOXDIR, f'shade{f:05d}.png'); Image.fromarray((keep * 255 + .5).astype(np.uint8)).save(path, compress_level=1)
+        Vh = np.concatenate([V, head_pts(f)]); keep = shade(Vh, live); path = os.path.join(BOXDIR, f'shade{f:05d}.png'); Image.fromarray((keep * 255 + .5).astype(np.uint8)).save(path, compress_level=1)
         old = s_shade.image; s_shade.image = bpy.data.images.load(path); s_shade.image.colorspace_settings.name = 'Non-Color'   # (a new file each time: Cycles keeps one it has read)
         if old: os.remove(old.filepath); bpy.data.images.remove(old)
-        full = PLATE + shown(ROOM['light'] * sized(keep, BW, BH)) - ROOM['shown']; (x0, y0, x1, y1), m = what_to_draw(V, live); t0 = lap('shade', t0)
+        full = PLATE + shown(ROOM['light'] * sized(keep, BW, BH)) - ROOM['shown']; (x0, y0, x1, y1), m = what_to_draw(Vh, live); t0 = lap('shade', t0)
         set_border(x0, y0, x1, y1)
         bp = os.path.join(BOXDIR, f'{f:05d}.png' if A.keep else f'box{A.offset}.png')   # one per worker
         render_to(bp, A.samples, .03); t0 = lap('cycles', t0)

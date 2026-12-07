@@ -1,4 +1,4 @@
-Workout Style demo · Chest day · third-party assets and sources
+Workout Video Style demo · Chest day · third-party assets and sources
 
 ## The body
 - core/assets/fitness/female.glb and male.glb are built by core/three/fitness/tools/make_bodies.py from the MakeHuman
@@ -6,6 +6,11 @@ Workout Style demo · Chest day · third-party assets and sources
   make_bodies.sh takes those files out of the MPFB 2.0.18 package on extensions.blender.org, which carries them; only the
   CC0 files are used. The muscle carving, the clothing and the muscle regions are this library's own code.
 - make_bodies.sh --blender can shape the bodies with MPFB itself (GPL-3.0) in Blender: it is only run, never shipped.
+
+- demo/assets/man/ (the real-looking man) is built by core/three/fitness/tools/make_people.py from MakeHuman's base mesh, rig,
+  weights, targets, eyes and shoe shape (CC0 1.0). He is nobody: his skin picture was made for this library from AI-generated
+  photographs (FLUX.2 klein 4B by Black Forest Labs, Apache License 2.0, run on our own computer on close-ups of that mesh), laid
+  onto the mesh, with their light taken out, by our own code. The model itself is not part of the library.
 
 ## The exercise library
 - core/three/fitness/exercises/exercises.json: the exercises' names, body parts, equipment, target and helper muscles and
@@ -27,5 +32,6 @@ Workout Style demo · Chest day · third-party assets and sources
   core/audio/sfx.py helpers: no samples, no recordings, no voice.
 
 ## Images
-- None. The studio, the gym, the equipment and the anatomy thumbnails are drawn by code. No photographs, no AI-generated images.
+- None. The studio, the gym, the equipment and the anatomy thumbnails are drawn by code. No photographs. The man's skin picture is
+  AI-generated (see The body).
 - No brand: the gym, the clothing and the screen carry no names or logos.

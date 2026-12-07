@@ -31,9 +31,10 @@ choice they haven't seen.
    - **Language:** of the narration and of the on-screen text (they can differ), and whether to add subtitles.
    - **Style:** unless they named one, suggest three or four from `styles/*/style.json` that suit the topic, each with its name and a
      few words from its `line` and `uses`. Leave out styles whose `needs` you can't meet (`image-generation`).
-   - **For a workout film** (the Workout Style, `gym-mannequin`): the body part or the exercises (`node core/three/fitness/tools/exercises.mjs
+   - **For a workout film** (the Workout Video Style, `gym-mannequin`): the body part or the exercises (`node core/three/fitness/tools/exercises.mjs
      --pick "<their words>"` shows what the exercise library would pick), how many, the equipment (any, dumbbells, barbell, machines,
-     bodyweight), a woman or a man, and the room (a light studio or a dark gym).
+     bodyweight), who does it (a real-looking muscular man, or the grey anatomy mannequin as a man or a woman; there is no
+     real-looking woman yet), and the room (a light studio or a dark gym).
    - **Voice:** narration or none. If there's narration, ask which way to make it before every new film, even when everything else is
      settled, unless their request for this film already says; never choose for them. Offer the two ways side by side: **free**,
      frameAI's own voice (Kokoro), made here at no cost, clear in English but flat in Hindi (below); or **their own ElevenLabs key**,
@@ -86,7 +87,7 @@ to the user should stay under 30 MB.
 - Software rendering is slow: render at 720p (`--size 1280x720`; `720x1280` for 9:16, `720x720` for 1:1), keep films short, and
   check a few stills before the full render. Start a render that takes more than a few minutes in the background
   (`nohup node core/render/video.mjs … > render.log 2>&1 &`) and check its log, rather than holding one command open.
-- A film in the Workout Style (`gym-mannequin`) is always drawn with Blender here, never by the browser: run `setup.sh deps blender`
+- A film in the Workout Video Style (`gym-mannequin`) is always drawn with Blender here, never by the browser: run `setup.sh deps blender`
   as well, then build with `nohup sh <project>/build.sh --blender > build.log 2>&1 &` and follow the style's `STYLE.md`. The log
   gives the time left; it carries on where it stopped if run again.
 - Give the user the finished MP4 as a file to download (save it where your chat shows files to the user).

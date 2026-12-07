@@ -55,7 +55,7 @@ echo "== 1/3 the film, from its page → $WORK"
 node core/three/fitness/blender/export.mjs "$DEMO" --size "$SIZE" --fps "$FPS" --out "$WORK"
 
 # frames drawn for an earlier export (the film changed since) are thrown away; the same export keeps them
-SUM=$(cat "$WORK"/scene.* "$WORK/body.json" "$WORK"/body/*.bin "$WORK/frames.json" "$WORK/bones.bin" | cksum | cut -d' ' -f1)-$QUALITY$FULL
+SUM=$(cat "$WORK"/scene.* "$WORK/body.json" "$WORK"/body/*.bin "$WORK/frames.json" "$WORK/bones.bin" $([ ! -d "$WORK/person" ] || echo "$WORK/person/person.npz" "$WORK/person/skin.jpg") | cksum | cut -d' ' -f1)-$QUALITY$FULL
 mkdir -p "$WORK/frames"
 if [ "$(cat "$WORK/frames/.export" 2>/dev/null)" != "$SUM" ]; then rm -f "$WORK"/frames/[0-9]*.png; echo "$SUM" > "$WORK/frames/.export"; fi
 

@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MUSCLES } from './mannequin.js';
+import { TONES } from './body.js';
 
 /** A typed array as base64 (in chunks: a body is several megabytes). */
 export function b64(a) {
@@ -134,6 +135,8 @@ export function bodyData(fig) {
     maskIds: arr(fig.masks.ids), maskWts: arr(fig.masks.wts),
     bones: fig.mesh.skeleton.bones.length, muscles: MUSCLES,
     skin: color(o.skin || '#a9afb6'), clothColor: color(o.cloth || '#f07a1c'), highlight: color(o.highlight || '#ff4a1c'),
+    // the real-looking person: their folder (export.mjs copies its files along) and colours
+    ...(o.person ? { person: { dir: o.person, tone: TONES[o.skinTone], hair: o.hairColor || '#1c1410', wear: { ...(o.shoes ? { shoe: o.shoes } : {}), ...(o.socks ? { sock: o.socks } : {}) } } } : {}),
     // the shader's settings (body.js skinMaterial), so Blender's version can match it
     shade: { glow: u.uGlow.value, fiber: u.uFiber.value, fibStep: u.uFibStep.value, cavity: u.uCavity.value, clothRough: u.uClothRough.value, glowOver: u.uGlowOver.value },
   };

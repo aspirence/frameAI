@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Workout Style's real-looking people from MakeHuman's CC0 model files and assets, with Python alone (numpy,
+"""Builds the Workout Video Style's real-looking people from MakeHuman's CC0 model files and assets, with Python alone (numpy,
 scipy, Pillow).
 
     .venv/bin/python core/three/fitness/tools/make_people.py OUT_DIR [male|female ...]
@@ -36,7 +36,7 @@ BUILDS = {
 RACE = {'male': {'caucasian': .7, 'asian': .12, 'african': .18}, 'female': {'caucasian': .72, 'asian': .16, 'african': .12}}
 SHAPES = {
     'male': {'neck/measure-neck-circ-incr': .55, 'neck/measure-neck-height-decr': .25,
-             'torso/torso-vshape-incr': .55, 'torso/torso-muscle-pectoral-incr': .6, 'torso/torso-muscle-dorsi-incr': .7,
+             'torso/torso-vshape-incr': .55, 'torso/torso-muscle-pectoral-incr': .6, 'torso/torso-muscle-dorsi-incr': .5,
              'stomach/stomach-pregnant-decr': .4, 'torso/measure-waist-circ-decr': .15,
              **both('arms/{}-upperarm-shoulder-muscle-incr', .9), **both('arms/{}-upperarm-muscle-incr', 1.), **both('arms/{}-lowerarm-muscle-incr', 1.),
              **both('legs/{}-upperleg-muscle-incr', .8), **both('legs/{}-lowerleg-muscle-incr', .8)},
@@ -51,9 +51,11 @@ FACE = {   # a calm, friendly face: the hint of a smile, the brows relaxed
     'female': {X + 'mouth-corner-puller': .3, X + 'eyebrows-left-up': .15, X + 'eyebrows-right-up': .15},
 }
 TRAPS = {'male': .009, 'female': .003}
+THICK = {'male': .15}             # how much thicker the arms are made
 SKINS = {'male': ('skins/young_caucasian_male/young_lightskinned_male_diffuse.png', 'skins/young_african_male/young_darkskinned_male_diffuse.png'),
          'female': ('skins/young_caucasian_female/young_lightskinned_female_diffuse.png', 'skins/young_african_female/young_darkskinned_female_diffuse.png')}
 SHOE = 'clothes/shoes06/shoes06'
+EYES = 'eyes/materials/brown_eye.png'
 HEAD = {'male': {'eyes': 'eyes/high-poly/high-poly', 'brows': 'eyebrows/eyebrow001/eyebrow001'},
         'female': {'eyes': 'eyes/high-poly/high-poly', 'brows': 'eyebrows/eyebrow010/eyebrow010', 'lashes': 'eyelashes/eyelashes01/eyelashes01'}}
 SHARP = (.6, .97)               # where, of the skin weight the torso and an upper arm share, the hand-over starts and ends
@@ -107,9 +109,9 @@ def fit(name, P):
     return np.einsum('nk,nkd->nd', w, P[ref]) + off * k, hide
 
 
-def sample(path, uv, size=1024):
+def sample(path, uv, size=1024, mode='RGB'):
     """A skin picture's colour at each vertex (sRGB 0..1), the picture shrunk first: the vertices are millimetres apart."""
-    im = np.asarray(Image.open(path).convert('RGB').resize((size, size), Image.LANCZOS), float) / 255
+    im = np.asarray((Image.open(path).convert('RGB') if mode == 'RGB' else Image.open(path).convert('RGBA').getchannel(mode)).resize((size, size), Image.LANCZOS), float).reshape(size, size, -1) / 255
     x = np.clip(uv[:, 0], 0, 1) * size - .5; y = (1 - np.clip(uv[:, 1], 0, 1)) * size - .5
     x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int); fx = (x - x0)[:, None]; fy = (y - y0)[:, None]
     g = lambda a, b: im[np.clip(b, 0, size - 1), np.clip(a, 0, size - 1)]
@@ -257,7 +259,7 @@ class Hair:
 
 
 # ———————————————————————— the build ————————————————————————
-def build(sex, out):
+def build(sex, out, skin=None):
     b = BUILDS[sex]; mb.RACE.clear(); mb.RACE.update(RACE[sex])
     cfg = json.load(open(find('targets/macrodetails/macro.json'))); groups = json.load(open(find('mesh_metadata/basemesh_vertex_groups.json')))
     P, VT, F, FT = read_obj(find('3dobjs/base.obj'))
@@ -329,12 +331,18 @@ def build(sex, out):
     mb.TRAPS.update(TRAPS); BP = BP + N * mb.traps(BP, N, BW, names, heads, sex)[:, None]; N = mb.vertex_normals(BP, tris)
     groove = mb.relax(carve(BP, N, BW, names, heads, sex), Q); cav1, cav0 = mb.cavity(BP - N * groove[:, None], Q), mb.cavity(BP, Q)
     mids, mwts, fib = regions(BP, N, BW, names, heads, GROUPS)
+    mids, mwts = lats(BP, N, BW, names, heads, mids, mwts)
     wsum = lambda pats: BW[:, [i for i, nm in enumerate(names) if nm.startswith(pats)]].sum(1)
     hw = wsum(('head', 'neck02', 'neck03'))
     hair = Hair(BP, N, tris, wsum('head'), extra['eyes_P'], ear, sex)
     strands, radius = hair.crop() if sex == 'male' else hair.tail()
     ankle = heads[bi['foot.L'], 1]; low = wsum(('lowerleg', 'foot', 'toe')) > .5
     BP = BP - N * (np.where(low, .0045 * (1 - smooth(.078, .1, BP[:, 1])), 0))[:, None]      # the foot shrinks a little inside the shoe, so it never shows through
+    for Ls, sg in (('L', 1), ('R', -1)) if sex in THICK else ():      # thicker arms than MakeHuman's strongest: pushed out from the bones' line
+        a, b, c = (heads[bi[f'{k}.{Ls}']] for k in ('upperarm01', 'lowerarm01', 'wrist')); on = smooth(.4, .95, wsum(('upperarm', 'lowerarm'))) * (BP[:, 0] * sg > 0)
+        seg = lambda p0, p1: (BP - p0) @ (p1 - p0) / ((p1 - p0) @ (p1 - p0)); un = lambda v: v / np.linalg.norm(v); tu, tf = seg(a, b), seg(b, c)
+        past = smooth(-.04, .04, (BP - b) @ un(un(b - a) + un(c - b)))[:, None]; near = (1 - past) * (a + tu[:, None] * (b - a)) + past * (b + tf[:, None] * (c - b))
+        BP = BP + (BP - near) * (on * (THICK[sex] * smooth(.05, .4, tu) * (1 - smooth(.45, .95, tf))))[:, None]
     sock = np.where(low, ankle + .062 - BP[:, 1], -.02)
 
     # the skin's weights, crisper where the torso hands over to the upper arm, most under the armpit: the chest and the
@@ -353,20 +361,60 @@ def build(sex, out):
     for Ls, sg in (('L', 1), ('R', -1)):
         m = vs == sg; k = smooth(.66, .8, vu[m]); SW[m, bi[f'foot.{Ls}']] = 1 - k; SW[m, bi[f'toe1-1.{Ls}']] = k
     scav = mb.cavity(VP, VQ, .004, .0012)
+    # the eyes, on the head (part 3), in the colours of their picture
+    EP, EQ, ET, ef = extra.pop('eyes_P'), [list(f) for f in extra.pop('eyes_F')], extra.pop('eyes_uv'), [list(f) for f in extra.pop('eyes_FT')]
+    al = sample(os.path.join(PACK, EYES), ET, mode='A')[:, 0]; on = [k for k, f in enumerate(ef) if al[f].mean() > .6]; EQ, ef = [EQ[k] for k in on], [ef[k] for k in on]     # (the clear layer over the iris left out)
+    for vs in ('EP', 'ET'):
+        if vs == 'EP': us = np.unique(np.concatenate(EQ)); EP, EQ = EP[us], [np.searchsorted(us, f).tolist() for f in EQ]
+        else: us = np.unique(np.concatenate(ef)); ET, ef = ET[us], [np.searchsorted(us, f).tolist() for f in ef]
+    EP, q, _a = mb.catmull_clark(EP, EQ, np.zeros((len(EP), 1))); ET, t, _a = mb.catmull_clark(ET, ef, np.zeros((len(ET), 1))); q, t = np.array(q.tolist()), np.array(t.tolist())
+    euv = np.zeros((len(EP), 2)); euv[q.ravel()] = ET[t.ravel()]; eyec = sample(os.path.join(PACK, EYES), euv); ne = len(EP); EW = np.zeros((ne, len(names))); EW[:, bi['head']] = 1
+    VQ = np.vstack([VQ, q + len(VP)]); VP = np.vstack([VP, EP]); SW = np.vstack([SW, EW]); scav = np.r_[scav, np.zeros(ne)]; sole, outs, panel = (np.r_[a, np.full(ne, -.02)] for a in (sole, outs, panel)); lace = np.r_[lace, np.full(ne, 2)]
     nb, ns = len(BP), len(VP); z = np.zeros(ns); neg = np.full(nb, -.02)
     AP = np.vstack([BP, VP]); AT = np.vstack([tris, VQ[:, [0, 1, 2]] + nb, VQ[:, [0, 2, 3]] + nb]); AW = np.vstack([Ws, SW])
     order = np.argsort(-AW, axis=1); top = order[:, :4]
     tw = np.maximum(np.take_along_axis(AW, top, 1) - np.take_along_axis(AW, order[:, 4:5], 1), 0)
     tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9); q = np.round(tw * 65535).astype(int); q[:, 0] += 65535 - q.sum(1)
+    if skin: return pack(out, sex, skin, BP, N, AP, AT, top, q, names, parents, heads, np.r_[groove, z], np.r_[cav1, scav], np.r_[cav0, scav], extra['uvt'], eyec, strands, radius,
+                         dict(part=np.r_[np.zeros(nb), 1 + lace].astype(np.uint8), sole=np.r_[neg, sole], outsole=np.r_[neg, outs], panel=np.r_[neg, panel], sock=np.r_[sock, z - .02], scalp=np.r_[hair.cover, z], headw=np.r_[hw, z],
+                              mids=np.vstack([mids, np.zeros((ns, 3), int)]).astype(np.uint8), mwts=np.vstack([mwts, np.zeros((ns, 3))]), fib=np.r_[fib, z], head=bi['head']))
     mb.write_glb(f'{out}/{sex}.glb', AP, AT, top, q, [nm.replace('.', '_') for nm in names], parents, heads,
                  {'_CARVE': np.r_[groove, z], '_CAVITY': (np.r_[cav1, scav], 'i8'), '_CAVITY0': (np.r_[cav0, scav], 'i8')})
-    light, dark = (np.vstack([sample(os.path.join(PACK, s), uv), np.ones((ns, 3)) * .5]) for s in SKINS[sex])
+    light, dark = (np.vstack([sample(os.path.join(PACK, s), uv), np.ones((ns - ne, 3)) * .5, eyec]) for s in SKINS[sex])
     np.savez_compressed(f'{out}/{sex}.npz', light=light.astype(np.float32), dark=dark.astype(np.float32), part=np.r_[np.zeros(nb), 1 + lace].astype(np.uint8),
                         sole=np.r_[neg, sole].astype(np.float32), outsole=np.r_[neg, outs].astype(np.float32), panel=np.r_[neg, panel].astype(np.float32), sock=np.r_[sock, z - .02].astype(np.float32),
                         mids=np.vstack([mids, np.zeros((ns, 3), int)]).astype(np.uint8), mwts=np.vstack([mwts, np.zeros((ns, 3))]).astype(np.float32), fib=np.r_[fib, z].astype(np.float32),
                         scalp=np.r_[hair.cover, z].astype(np.float32), headw=np.r_[hw, z].astype(np.float32), rest=AP.astype(np.float32), head=bi['head'],
                         strands=strands.astype(np.float32), radius=radius.astype(np.float32), **extra)
     print(f'{sex}: {nb} skin and {ns} shoe vertices, {len(AT)} triangles, {AP[:, 1].max():.3f} m tall in shoes, {len(strands)} strands, GLB {os.path.getsize(f"{out}/{sex}.glb") // 1024} KB')
+
+
+def pack(out, sex, skin, BP, N, AP, AT, top, q, names, parents, heads, carve, cav1, cav0, uvt, eyec, strands, radius, per):
+    """The finished person, as the style carries it: body.glb (with the relief of the skin picture pressed in, and a colour
+    at each point for three.js), person.npz (what render.py needs besides) and the skin picture itself. skin: a folder with
+    skin.jpg, bump.png and shape.npz (disp, ref, wear) made for this body's picture coordinates."""
+    S = np.load(f'{skin}/shape.npz'); nb = len(BP); P = AP.copy(); P[:nb] += N * S['disp'][:, None]; pic = Image.open(f'{skin}/skin.jpg').convert('RGB'); F = AT[:len(uvt)]
+    c = sample(f'{skin}/skin.jpg', uvt.reshape(-1, 2), 2048); col = np.zeros((nb, 3)); np.add.at(col, F.ravel(), c); col /= np.maximum(np.bincount(F.ravel(), minlength=nb), 1)[:, None]
+    enc = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055); ref = enc(S['ref']); k = smooth(-.004, .002, S['wear'])[:, None]; col = col * (1 - k) + ref * k
+    k = (.9 * per['scalp'][:nb])[:, None]; col = col * (1 - k) + np.array([.11, .085, .07]) * k; col = np.where(per['sock'][:nb, None] > 0, .9, col)
+    shoe = np.where(per['sole'][nb:, None] > 0, np.array([.92, .91, .9]), np.where(per['panel'][nb:, None] > 0, np.array([.29, .31, .34]), np.array([.14, .15, .17]))); shoe = np.where(per['outsole'][nb:, None] > 0, np.array([.2, .21, .23]), shoe)
+    shoe = np.where(per['part'][nb:, None] == 2, .88, shoe); shoe[-len(eyec):] = eyec; os.makedirs(out, exist_ok=True)
+    mb.write_glb(f'{out}/body.glb', P, AT, top, q, [nm.replace('.', '_') for nm in names], parents, heads, {'_CARVE': carve * .45, '_CAVITY': (cav1, 'i8'), '_CAVITY0': (cav0, 'i8'), '_SKIN': (np.vstack([col, shoe]), 'rgb')})
+    f2 = lambda a: np.asarray(a, np.float16); per = {k: f2(v) if np.asarray(v).dtype.kind == 'f' else v for k, v in per.items()}
+    np.savez_compressed(f'{out}/person.npz', **per, uvt=np.round(np.clip(uvt, 0, 1) * 65535).astype(np.uint16), wear=f2(S['wear']), ref=S['ref'], eyec=np.round(eyec * 255).astype(np.uint8), strands=f2(strands - heads[per['head']]), hair0=heads[per['head']], radius=radius.astype(np.float32))
+    pic.save(f'{out}/skin.jpg', quality=90); Image.open(f'{skin}/bump.png').convert('L').resize((2048, 2048), Image.LANCZOS).save(f'{out}/bump.jpg', quality=88)
+    print(sex, 'packed:', {n: f'{os.path.getsize(f"{out}/{n}") / 1e6:.1f} MB' for n in ('body.glb', 'person.npz', 'skin.jpg', 'bump.jpg')})
+
+
+def lats(P, N, W, names, heads, mids, mwts):
+    """The lats as one sheet, as an anatomy chart draws them: from the armpit round the side of the ribs, narrowing down to
+    the small of the back, their inner edge a V. (regions() leaves them in pieces, with the long back muscles between.)"""
+    i = {nm: k for k, nm in enumerate(names)}; low, top = heads[i['root'], 1] + .05, heads[i['clavicle.L'], 1] - .15; ax = np.abs(P[:, 0]); t = np.clip((P[:, 1] - low) / (top - low), 0, 1)
+    on = W[:, [k for nm, k in i.items() if nm.startswith(('root', 'spine', 'pelvis', 'clavicle'))]].sum(1); out = -N[:, 2] + .45 * N[:, 0] * np.sign(P[:, 0])
+    rise = top - .035 + .09 * smooth(.06, .19, ax)
+    B = np.minimum.reduce([ax - (.022 + .075 * t ** 1.3), .075 + .42 * t - ax, (rise - P[:, 1]) * .6, P[:, 1] - low, (out - .12) * .06]); w = np.clip(.36 + B / .03, 0, 1) * smooth(.4, .8, on)
+    mids, mwts, g = mids.copy(), mwts.copy(), GROUPS.index('lats'); mwts[mids == g] = 0; mids[mids == g] = 0; k = np.argmin(mwts, 1); r = np.arange(len(P)); put = w > mwts[r, k]
+    mids[r[put], k[put]] = g; mwts[r[put], k[put]] = w[put]; return mids, mwts
 
 
 def helpers(P, W, names, parents, heads):
@@ -407,5 +455,7 @@ def big_pieces(F, n, least=300):
 
 
 if __name__ == '__main__':
-    os.makedirs(sys.argv[1], exist_ok=True)
-    for s in sys.argv[2:] or ['male', 'female']: build(s, sys.argv[1])
+    # make_people.py OUT [male|female …] [--skin DIR]: --skin packs the finished person (see pack) instead of the bare build
+    args = sys.argv[1:]; skin = args.pop(args.index('--skin') + 1) if '--skin' in args else None; args = [a for a in args if a != '--skin']
+    os.makedirs(args[0], exist_ok=True)
+    for s in args[1:] or ['male', 'female']: build(s, args[0], skin)

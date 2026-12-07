@@ -40,6 +40,10 @@ for (const [k, v] of Object.entries(body)) {
     meta[k] = { file: `body/${k}.bin`, dtype: v.dtype };
   } else meta[k] = v;
 }
+if (body.person) {   // the person's skin, hair and muscle map go along with the film's data
+  const from = path.join(dir, body.person.dir), to = path.join(out, 'person'); fs.mkdirSync(to, { recursive: true });
+  for (const f of ['person.npz', 'skin.jpg', 'bump.jpg']) fs.copyFileSync(path.join(from, f), path.join(to, f));
+}
 fs.writeFileSync(path.join(out, 'body.json'), JSON.stringify(meta, null, 1));
 say(`body: ${body.count} vertices, ${body.bones} bones`);
 
