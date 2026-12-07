@@ -1,0 +1,23 @@
+{
+ "slug": "indian-news",
+ "num": "101",
+ "en": "Indian News Documentary",
+ "cn": "印度新闻纪录片",
+ "aka": [
+  "Hindi News Documentary",
+  "Akhbar Style"
+ ],
+ "category_en": "Edit & Documentary",
+ "category_cn": "剪辑纪实",
+ "film": "Ginti (The Count)",
+ "film_cn": "数字",
+ "line": "Bhopal, 1984: the official count of the dead kept changing, from 2,660 to 5,479. An India map, old photos and a Supreme Court order on newsprint, marked up in red pen.",
+ "line_cn": "博帕尔，1984：官方的死亡人数一改再改，从 2,660 到 5,479。新闻纸上的印度地图、老照片和最高法院文件，用红笔圈出重点。",
+ "uses": [
+  "Hindi news explainers",
+  "Case files and history",
+  "Stories built on documents and numbers"
+ ],
+ "frame_sec": 5.0,
+ "dur": 20.0
+}
