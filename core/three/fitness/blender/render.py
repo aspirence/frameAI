@@ -441,7 +441,7 @@ cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except TypeError: pass
 if QUICK:
-    try: cy.denoising_prefilter = 'ACCURATE'   # (FAST leaves grain on an arm or a bar seen against the plate, which has none)
+    try: cy.denoising_prefilter = 'ACCURATE'   # (FAST leaves grain on thin things seen against the plate)
     except (TypeError, AttributeError): pass
 if A.threads > 0: r.threads_mode = 'FIXED'; r.threads = A.threads
 # a dark room lit by a few lights: few bounces are enough, and each one costs
@@ -629,6 +629,9 @@ if QUICK:
     SL(S_('ShaderNodeLightPath').outputs['Is Camera Ray'], s_cam.inputs[0]); SL(s_live.outputs['Fac'], s_cam.inputs[1]); SL(s_cam.outputs[0], s_out.inputs[0]); SL(s_on.outputs[0], s_out.inputs[1])
     SL(s_plate.outputs['Color'], s_lit.inputs[0]); SL(s_shade.outputs['Color'], s_lit.inputs[1])
     s_em, s_mix = S_('ShaderNodeEmission'), S_('ShaderNodeMixShader'); SL(s_lit.outputs[0], s_em.inputs['Color']); SL(s_out.outputs[0], s_mix.inputs[0])
+    # with grain of its own, new for each sample: beside a room with none, the denoiser takes the grain on an arm or a cable for its texture
+    s_dice, s_grain = S_('ShaderNodeTexWhiteNoise'), S_('ShaderNodeMapRange'); s_grain.inputs['To Min'].default_value, s_grain.inputs['To Max'].default_value = .4, 1.6
+    SL(view, s_dice.inputs['Vector']); SL(s_dice.outputs['Value'], s_grain.inputs['Value']); SL(s_grain.outputs[0], s_em.inputs['Strength'])
     SL(S_('NodeGroupInput').outputs[0], s_mix.inputs[1]); SL(s_em.outputs[0], s_mix.inputs[2]); SL(s_mix.outputs[0], S_('NodeGroupOutput').inputs[0])
     for m in {sl.material for o in scene.objects if o.type == 'MESH' and o is not body for sl in o.material_slots if sl.material}:
         nt_ = with_nodes(m); out = next((n for n in nt_.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None)
