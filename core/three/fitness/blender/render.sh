@@ -7,8 +7,9 @@
 #    it in .frameai-tools/blender; BLENDER_PY overrides): every frame, the quick way unless --full (render.py says what that is)
 # 3. ffmpeg: the overlay laid over the frames → <video.mp4>, with no sound (core/render/mux.sh adds it)
 # Quality: draft (fast, a little soft), good (the default), best (slow; for a graphics card, with --full).
-# Workers: Blender processes drawing frames side by side, sharing the CPU's cores (default: one to two cores, 4 at most, and
-# one to 2.5 GB of memory; 1 with --full): parts of each frame use one core only, so several at once get more done.
+# Workers: Blender processes drawing frames side by side, sharing the CPU's cores: parts of each frame use one core only, so
+# several at once get more done. By default one to two cores: on Linux up to 4, with 2.5 GB of memory for each; elsewhere up
+# to 2 (there they also share the graphics card); 1 with --full.
 # A pose that comes round again in a shot (the way down, the next rep) uses the same picture, so about half of the film's
 # frames are drawn, or a quarter when each exercise is one shot (FILM.cuts 1).
 # Without a graphics card it takes a while: render.py prints each picture's time and how long the rest will take. Run it
@@ -60,9 +61,8 @@ if [ "$(cat "$WORK/frames/.export" 2>/dev/null)" != "$SUM" ]; then rm -f "$WORK"
 
 CORES=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)
 if [ -z "$WORKERS" ]; then
-  WORKERS=$((CORES / 2)); [ "$WORKERS" -le 4 ] || WORKERS=4
-  ROOM=$(awk '/^MemAvailable/ { print int($2 / 2.5e6) }' /proc/meminfo 2>/dev/null || true)   # (Linux only)
-  [ -z "$ROOM" ] || [ "$WORKERS" -le "$ROOM" ] || WORKERS=$ROOM
+  MOST=$(awk '/^MemAvailable/ { n = int($2 / 2.5e6); print (n > 4 ? 4 : n) }' /proc/meminfo 2>/dev/null || true); MOST=${MOST:-2}
+  WORKERS=$((CORES / 2)); [ "$WORKERS" -le "$MOST" ] || WORKERS=$MOST
   [ "$WORKERS" -ge 1 ] && [ -z "$FULL" ] || WORKERS=1
 fi
 case "$WORKERS" in ''|*[!0-9]*|0) die "--workers is a number from 1, not '$WORKERS'" ;; esac
