@@ -305,6 +305,77 @@ def masses(P, N, W, names, heads, sex, L, keep=False):
     return (h, id1) if keep else h
 
 
+# which of the film's muscle groups (mannequin.js MUSCLES) a muscle lights up with; a tuple: one for each of its cells.
+# The muscles left out (tendons, the kneecap, the shin) belong to no group, and end the groups beside them
+LIGHTS = {
+    'pectoralis': 'pecs', **{f'rectus{i}': 'abs' for i in (1, 2, 3, 4)}, 'oblique': 'obliques', **{f'serratus{i}': 'obliques' for i in range(4)},
+    'trapezius': ('traps', 'upperBack', 'upperBack'), 'infraspinatus': 'upperBack', 'teresminor': 'upperBack', 'teresmajor': 'upperBack',
+    'latissimus': 'lats', 'erector': 'lowerBack', 'lumbarfascia': 'lowerBack', 'deltoid': ('deltFront', 'deltSide', 'deltRear'),
+    'biceps': 'biceps', 'brachialis': 'biceps', 'triceps': 'triceps', 'tricepstendon': 'triceps', 'coracobrachialis': 'triceps',
+    **{m: 'forearms' for m in ('brachioradialis', 'extcarpirad', 'extdigitorum', 'extcarpiuln', 'flexcarpiuln', 'flexors', 'pronator')},
+    'vastuslat': 'quads', 'rectusfem': 'quads', 'vastusmed': 'quads', 'sartorius': 'quads', 'adductors': 'adductors', 'gracilis': 'adductors',
+    'bicepsfem': 'hamstrings', 'semitend': 'hamstrings', 'itband': 'quads',
+    'gastromed': 'calves', 'gastrolat': 'calves', 'soleusmed': 'calves', 'soleuslat': 'calves', 'glutemax': 'glutes', 'glutemed': 'glutes',
+    'clavicular': 'pecs', 'rhomboid': 'upperBack', 'thightop': 'quads', 'calfmid': 'calves', 'hammid': 'hamstrings',
+}
+# drawn only to light up: the glutes, whose shape is the body's own, and what the masses leave bare: the top of the chest,
+# between the shoulder blades, between the heads of the thigh's and the calf's muscles
+LIT = [
+    ('glutemax', (T, TH), 0, [
+        C([('B', 3.5, 99, 0), ('B', 9, 95, 0), ('TH', -42, .05, 0)], 40, 0, 90),
+        C([('B', 3.2, 91, 0), ('B', 8, 88, 0), ('TH', -62, .1, 0)], 40, 0, 90)]),
+    ('glutemed', (T, TH), 0, [C([('S', .42, 101, 0), ('TH', -12, -.1, 0)], 30, 0, 80)]),
+    ('clavicular', (T,), 0, [C([('F', 3.5, 150.3, 0), ('F', 10, 149.8, 0), ('F', 14.5, 148.2, 0)], 12)]),
+    ('rhomboid', (T,), 0, [C([('B', 3.2, 147, 0), ('B', 4.5, 141, 0), ('B', 3.2, 133, 0)], 20)]),
+    ('thightop', (TH, T), 0, [C([('TH', 62, .06, 0), ('TH', 58, .3, 0), ('TH', 62, .5, 0)], 24), C([('TH', 88, .0, 0), ('TH', 90, .2, 0)], 26), C([('TH', 112, .28, 0), ('TH', 114, .52, 0)], 22)]),
+    ('hammid', (TH,), 0, [C([('TH', -90, .14, 0), ('TH', -92, .6, 0)], 26)]),
+    ('calfmid', (CA,), 0, [C([('CA', -92, .08, 0), ('CA', -92, .4, 0)], 16), C([('CA', -92, .42, 0), ('CA', -92, .6, 0)], 24)]),
+]
+FILL = .012                      # a gap between two muscles of one group is filled in up to about twice this (m)
+EDGE = .04                       # a group's weight runs from 0 to 1 over this much of the skin (m), .36 at its edge
+
+
+def regions(P, N, W, names, heads, groups, L=None):
+    """The muscle groups' regions, for lighting them up: each vertex's three strongest groups (their index in `groups`,
+    0 for none), their weights (0..1: .36 on the group's edge, rising inwards, so the edge can be drawn between
+    vertices), and the fibre coordinate (m): how far the vertex lies to one side of its muscle's line, so lines of equal
+    value run along the muscle. A group ends halfway to the nearest muscle of another group, or a little past its own
+    muscle's rounding where it has no neighbour."""
+    L = L or landmarks(P, N, W, names, heads); S = Surface(P, N, W, names, heads, L)
+    # on the torso the skin's direction is taken over some 4 cm, so a breast or a rib doesn't bend the regions' edges
+    u = np.flatnonzero(S.wsum(TORSO) > .6)[::9]; d, i = cKDTree(P[u]).query(P, k=28); w = np.exp(-(d / .03) ** 2)
+    Nt = np.einsum('nk,nkd->nd', w, N[u][i]); Nt /= np.maximum(np.linalg.norm(Nt, axis=1, keepdims=True), 1e-9)
+    k = smooth(.6, .9, S.wsum(TORSO))[:, None]; N = N + (Nt - N) * k; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+    n = len(P); G = len(groups); far = .09
+    D = np.full((n, G + 1), far, np.float32); E = np.zeros((n, G), np.float32)     # distance (the last: no group), room left
+    best = np.full(n, np.inf, np.float32); fib = np.zeros(n, np.float32)
+    for name, parts, _, cl in MUSCLES + LIT:
+        if name in ('scm', 'throat'): continue
+        member = np.minimum(sum(S.wsum(GROUPS[p]) for p in parts), 1); to = LIGHTS.get(name)
+        for side in (1, -1):
+            for k, (pts, R, w, reach) in enumerate(cl):
+                vi = np.array([S.find(p, side) for p in pts]); g = groups.index(to[k] if isinstance(to, tuple) else to) if to else G
+                d, _ = cell_distance(P, N, vi, np.zeros(len(vi), np.float32), member, reach * 1e-3); d = d - np.float32(w * 1e-3)
+                D[:, g] = np.minimum(D[:, g], d)
+                if g == G: continue
+                E[:, g] += np.where(np.isfinite(d), np.exp(np.minimum((R * 1.1 + 4) * 1e-3 - d, .06) / FILL), 0)      # (a soft maximum over the group's cells)
+                idx = np.flatnonzero(d < best)
+                if not len(idx): continue
+                best[idx] = d[idx]; a3, n3 = P[vi], N[vi]; q = np.full(len(idx), np.inf); f = np.zeros(len(idx))
+                for i in range(max(1, len(vi) - 1)):      # the side of the line's nearest stretch
+                    ab = a3[min(i + 1, len(vi) - 1)] - a3[i]; l2 = max(ab @ ab, 1e-9); r = P[idx] - a3[i]
+                    t = np.clip(r @ ab / l2, 0, 1); r = r - t[:, None] * ab; dd = np.sum(r * r, 1); m = dd < q
+                    q[m] = dd[m]; f[m] = (r @ np.cross(n3[i], ab / np.sqrt(l2)))[m]
+                fib[idx] = f * side
+    near = np.sort(D, 1)[:, :2]; other = np.where(D[:, :G] <= near[:, :1], near[:, 1:], near[:, :1])     # the nearest of another group
+    B = np.clip(np.minimum((other - D[:, :G]) / 2, FILL * np.log(np.maximum(E, 1e-3))), -.03, .04)
+    nb_d, nb = cKDTree(P).query(P, k=9); wk = np.exp(-(nb_d / .008) ** 2); wk /= wk.sum(1, keepdims=True)
+    for _ in range(5): B = np.einsum('nk,nkg->ng', wk, B[nb])
+    wt = np.clip(.36 + B / EDGE, 0, 1); wt[:, 0] = 0
+    ids = np.argsort(-wt, 1)[:, :3]; wts = np.take_along_axis(wt, ids, 1)
+    return np.where(wts > 0, ids, 0), wts, fib
+
+
 def carve(P, N, W, names, heads, sex):
     """How far each vertex moves in along its normal (m; < 0 out): the bare surface's sink (none on the head, the hands
     and the feet, which have no muscles drawn) less the muscles' height, and nothing round the armpits."""
