@@ -18,11 +18,12 @@ choice they haven't seen.
    their request hasn't settled, then stop until they answer. Say back what they already told you, so they can correct it. Ask with
    answers to pick, not as a list to answer in writing: a Claude chat can show questions as options to click or tap (its interactive
    options), and Claude Code and Cowork have `AskUserQuestion`. Make each point one question with two to four short options, your
-   suggestion first and marked "(Recommended)", each with a few words on what it means; they can always type their own answer
-   instead. If only a few questions fit at a time, ask the ones that shape the film most first (story, style, length and format,
-   voice) and the rest in a second round. Where you can't show options, write one short numbered list with lettered options under
-   each question and your suggestion marked, so that "1a, 2b" or "go with your suggestions" is a full answer. If their request
-   settles everything, including which way to make the voice (below), go straight to the plan (step 3).
+   suggestion first and marked "(Recommended)", each with a few words on what it means; they can always type their own answer instead.
+   Keep your message short: say back what they told you, and leave the choices and what they mean to the options instead of writing them
+   out as well. If only a few questions fit at a time, ask the ones that shape the film most first (story, style, length and format,
+   voice) and the rest in a second round. Where you can't show options, write one short numbered list with lettered options under each
+   question and your suggestion marked, so that "1a, 2b" or "go with your suggestions" is a full answer. If their request settles
+   everything, including which way to make the voice (below), go straight to the plan (step 3).
    - **Story:** what it's about, the one thing viewers should take away, and who it's for; facts, names, numbers or sources it must
      use, and anything to leave out.
    - **Length and format:** how long, and where it will be shown: 16:9 (YouTube, a website, a slide), 9:16 (Reels, Shorts, TikTok)
