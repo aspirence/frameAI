@@ -48,6 +48,7 @@ const HANG = { rest: [['grip', BAR]], pin: { grip: [0, 0] } };
  * The moves. Each: name (how the film writes it), kit ('dumbbells' | 'bar' | 'cable' | 'machine' | null),
  * muscles (strength 0..1 of each group it works), rep (seconds, up and down), hold (share of the rep held at the peak),
  * start and peak poses, grip (dumbbell turn in the hand: 0 hammer, 90 across),
+ * wide (optional: the hands hold a bar this far outside the shoulders, metres, the forearms upright: the elbows bend to keep them there),
  * view (optional: degrees the figure turns towards the camera's right so a front camera sees the move; bent-over
  * moves read best at about 40), cam (the first shot: yaw round the figure, 0 in front and 90 its left side; pitch from
  * above; frame 'full' | 'upper' | 'lower'), close (optional: the close-up's { yaw, pitch, fill } when the film's own
@@ -81,8 +82,8 @@ export const MOVES = {
   },
   shoulderPress: {
     name: 'Shoulder press', kit: 'dumbbells', muscles: { deltFront: 1, deltSide: .6, triceps: .55 }, rep: 1.9, hold: .08, grip: 90,
-    start: from(STAND, { shoulder: [12, 86, 0], elbow: 96, wrist: [0, 90, 0] }),
-    peak: from(STAND, { shoulder: [6, 168, 0], elbow: 8, wrist: [0, 90, 0] }),
+    start: from(STAND, { shoulder: [10, 74, 86], elbow: 106 }),
+    peak: from(STAND, { shoulder: [6, 164, 86], elbow: 12 }),
   },
   hammerCurl: {
     name: 'Hammer curl', kit: 'dumbbells', muscles: { biceps: .8, forearms: 1 }, rep: 1.8, hold: .08, grip: 0,
@@ -108,8 +109,9 @@ export const MOVES = {
     name: 'Lat pulldown', kit: 'cable', attach: 'lat', muscles: { lats: 1, biceps: .45, upperBack: .5 }, rep: 2.2, hold: .08, grip: 90,
     station: { tower: { seat: 'pulldown', turn: 180, align: ['seat', 'butt'] } }, cam: { yaw: 180, pitch: 4, frame: 'upper' },
     support: { rest: [['butt', .5], ['soles', 0]], free: ['knee'], pin: { butt: [0, 0] } },
-    start: from(STAND, { ...seated, shoulder: [164, 24, 0], elbow: 10, wrist: [0, 90, 0] }),
-    peak: from(STAND, { ...seated, hips: [-16, 0, 0], shoulder: [-14, 48, 0], elbow: 112, wrist: [0, 90, 0], chest: [-8, 0, 0], neck: [6, 0, 0] }),
+    wide: .24,
+    start: from(STAND, { ...seated, shoulder: [4, 150, 88] }),
+    peak: from(STAND, { ...seated, hips: [-16, 0, 0], shoulder: [-6, 40, 88], chest: [-8, 0, 0], neck: [6, 0, 0] }),
   },
   legExtension: {
     name: 'Leg extension', kit: null, muscles: { quads: 1 }, rep: 2, hold: .12, grip: 0,
@@ -229,8 +231,9 @@ export const MOVES = {
     name: 'Pull-up', kit: null, muscles: { lats: 1, biceps: .55, upperBack: .6, forearms: .4 }, rep: 2.4, hold: .08, grip: 90,
     station: { pullUp: { align: ['bar', 'grip'] } }, cam: { yaw: -160, pitch: -4, frame: 'upper' },
     support: HANG,
-    start: from(STAND, { hips: [-4, 0, 0], shoulder: [168, 26, 0], elbow: 6, hip: [12, 4, 0], knee: 50, valgus: 0, feet: 'free', ankle: -30, wrist: [0, 90, 0] }),
-    peak: from(STAND, { hips: [-8, 0, 0], shoulder: [6, 62, 0], elbow: 148, hip: [20, 4, 0], knee: 60, valgus: 0, feet: 'free', ankle: -30, chest: [-12, 0, 0], neck: [-14, 0, 0], wrist: [0, 90, 0] }),
+    wide: .24,
+    start: from(STAND, { hips: [-4, 0, 0], shoulder: [4, 152, 88], hip: [12, 4, 0], knee: 50, valgus: 0, feet: 'free', ankle: -30 }),
+    peak: from(STAND, { hips: [-8, 0, 0], shoulder: [0, 36, 88], hip: [20, 4, 0], knee: 60, valgus: 0, feet: 'free', ankle: -30, chest: [-12, 0, 0], neck: [-14, 0, 0] }),
   },
   chinUp: {
     name: 'Chin-up', kit: null, muscles: { lats: 1, biceps: .8, upperBack: .5, forearms: .4 }, rep: 2.4, hold: .08, grip: 90,
@@ -360,8 +363,8 @@ export const MOVES = {
     name: 'Seated dumbbell shoulder press', kit: 'dumbbells', muscles: { deltFront: 1, deltSide: .6, triceps: .55 }, rep: 2, hold: .08, grip: 90,
     station: { bench: { incline: 85 } }, cam: { yaw: -30, pitch: 6, frame: 'upper' },
     support: UPRIGHT_SEAT,
-    start: from(STAND, { ...SIT_UP, shoulder: [12, 86, 0], elbow: 96, wrist: [0, 90, 0] }),
-    peak: from(STAND, { ...SIT_UP, shoulder: [6, 168, 0], elbow: 8, wrist: [0, 90, 0] }),
+    start: from(STAND, { ...SIT_UP, shoulder: [10, 74, 86], elbow: 106 }),
+    peak: from(STAND, { ...SIT_UP, shoulder: [6, 164, 86], elbow: 12 }),
   },
   arnoldPress: {
     name: 'Arnold press', kit: 'dumbbells', muscles: { deltFront: 1, deltSide: .7, triceps: .5 }, rep: 2.4, hold: .06, grip: 90, view: 25,
@@ -502,10 +505,14 @@ function mirrorSupport(S) {
     pin: S.pin && Object.fromEntries(Object.entries(S.pin).map(([k, v]) => [swapLR(k), Array.isArray(v) ? [v[0] == null ? null : -v[0], v[1]] : v])) };
 }
 
+/** How far the elbows bend with the upper arms raised sideways by deg and the hands on a bar, out metres outside the shoulders. */
+function onBar(out, deg) { const D = Math.PI / 180; return 180 - deg - Math.asin(Math.max(-1, Math.min(1, (out - .28 * Math.sin(deg * D)) / .3))) / D; }
+
 /** The pose at a point of the lift (k: 0 the start, 1 the peak; mirrored: the other side's peak), ready for setPose. */
 export function movePoseAt(move, k, mirrored = false) {
   const m = typeof move === 'string' ? MOVES[move] : move;
   const p = blendPose(m.start, mirrored ? (m.peakR ||= mirrorPose(m.peak)) : m.peak, k);
+  if (m.wide) { p.elbowL = p.elbowR = onBar(m.wide, p.shoulderL[1]); }
   if (m.support) p.support = { ...(mirrored ? (m.supportR ||= mirrorSupport(m.support)) : m.support), start: m.start };
   if (m.seated) p.seat = m.seat || p.seat;
   return p;

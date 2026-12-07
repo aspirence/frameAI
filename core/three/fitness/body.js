@@ -65,7 +65,7 @@ function skinMaterial(o) {
           if (uWear.y > .5) {
             // the leg's hem curves: higher on the outside of the thigh, lower behind, under the glutes
             vec3 nn = normalize(n); float out_ = nn.x * sign(p.x);
-            float hem = kneeY + uLandB.y * (hipY - kneeY) + .035 * smoothstep(.1, .9, out_) - .012 * smoothstep(.2, .8, -nn.z);
+            float hem = kneeY + uLandB.y * (hipY - kneeY) + .026 * smoothstep(-.7, 1.1, out_) - .012 * smoothstep(.2, .8, -nn.z);
             float waist = uLandB.x + uLandB.z - .022 * smoothstep(.2, .8, nn.z) * (1. - smoothstep(.03, .14, ax));   // dips in front
             d = max(d, min(min(p.y - hem, waist - p.y), vOffArm));
           }
@@ -162,7 +162,7 @@ export async function loadBody(o = {}) {
   const clothAt = (q, m, offArm, out) => {
     const ax = Math.abs(q.x); let d = -.02, band = 1;
     if (cl.shorts) {
-      const hem = kneeY + cl.shorts.to * (hipY - kneeY) + .035 * smooth(.1, .9, m.x * (Math.sign(q.x) || 1)) - .012 * smooth(.2, .8, -m.z);
+      const hem = kneeY + cl.shorts.to * (hipY - kneeY) + .026 * smooth(-.7, 1.1, m.x * (Math.sign(q.x) || 1)) - .012 * smooth(.2, .8, -m.z);
       const waist = rootY + cl.shorts.waist - .022 * smooth(.2, .8, m.z) * (1 - smooth(.03, .14, ax));   // dips in front
       const ds = Math.min(q.y - hem, waist - q.y, offArm);
       d = Math.max(d, ds); if (ds > 0) band = Math.min(band, waist - q.y);
@@ -386,6 +386,14 @@ export async function loadBody(o = {}) {
     bone.parent.getWorldQuaternion(pw); root.getWorldQuaternion(tmpQ);
     bone.quaternion.copy(pw.invert().multiply(tmpQ).multiply(W));
   }
+  // a body with helper bones (make_people.py helpers) bends and turns without pinching: the half-way bones turn half as
+  // far as their limb, and the upper arm only swings, its turn taken up along its length
+  const halves = []; for (const L of ['L', 'R']) for (const k of ['upperarm', 'lowerarm', 'upperleg', 'lowerleg']) if (bones[`${k}H_${L}`]) halves.push([bones[`${k}H_${L}`], bones[`${k}01_${L}`], k === 'lowerarm' && bones['upperarmT_' + L]]);
+  function untwist(L) {
+    const up = bones['upperarm01_' + L], q = up.quaternion, d = dir('upperarm01_' + L, 'lowerarm01_' + L), k = q.x * d.x + q.y * d.y + q.z * d.z;
+    const tw = new THREE.Quaternion(d.x * k, d.y * k, d.z * k, q.w); if (tw.lengthSq() < 1e-9) return; tw.normalize(); if (tw.w < 0) tw.set(-tw.x, -tw.y, -tw.z, -tw.w);
+    q.multiply(tw.clone().invert()); bones['upperarmT_' + L].quaternion.copy(tw); bones['upperarmM_' + L].quaternion.copy(I).slerp(tw, .5);
+  }
   // palms flat and facing down, fingers ahead (pose.hands = 'floor'): the hand's frame as mannequin.js's angles see it
   const FLAT = {};
   for (const [s, L] of [[1, 'L'], [-1, 'R']])
@@ -439,7 +447,7 @@ export async function loadBody(o = {}) {
     // shoulder height, 28° overhead): without it the skin between the back and a raised arm stretches flat
     for (const [s, L] of [[1, 'L'], [-1, 'R']]) if (bones['clavicle_' + L]) {
       const [f = 0, ab = 0] = p['shoulder' + L] || [], elev = Math.acos(Math.cos(ab * D) * Math.cos(Math.min(f, 176) * D)) / D;
-      const lift = Math.min(28, Math.max(0, (elev - 60) * .3));
+      const lift = Math.min(28, Math.max(0, (elev - 60) * .3)) - (bones['upperarmT_' + L] ? Math.max(0, 45 - elev) * .2 : 0);
       bones['clavicle_' + L].quaternion.setFromAxisAngle(Z1, s * ((p.shrug ?? 0) + lift) * D);
     }
     const freeFeet = p.feet ? p.feet === 'free' : !!p.support;
@@ -449,6 +457,7 @@ export async function loadBody(o = {}) {
       const [wf = 0, wt = 0, wd = 0] = p['wrist' + L] || [];
       const Ww = p.hands === 'floor' ? FLAT[L].clone() : We.clone().multiply(qE(-wf, s * wt, s * wd));
       setWorld(bones['upperarm01_' + L], Ws.clone().multiply(Cinv['upperarm01_' + L]));
+      if (bones['upperarmT_' + L]) untwist(L);
       setWorld(bones['lowerarm01_' + L], We.clone().multiply(Cinv['lowerarm01_' + L]));
       // the forearm turns along its length, most of it near the wrist, so the wrist itself never twists hard
       const foreAxis = new THREE.Vector3(0, -1, 0).applyQuaternion(C['lowerarm01_' + L]);
@@ -463,6 +472,7 @@ export async function loadBody(o = {}) {
       const toes = p['ankle' + L] || 0, up = new THREE.Quaternion().setFromAxisAngle(X1, -toes * D);
       setWorld(bones['foot_' + L], freeFeet ? Wsh.multiply(up) : up);
     }
+    for (const [h, kid, t] of halves) h.quaternion.copy(I).slerp(t ? t.quaternion.clone().invert().multiply(kid.quaternion) : kid.quaternion, .5);
     setGrip(p.grip ?? 1);
     root.updateMatrixWorld(true);
   }

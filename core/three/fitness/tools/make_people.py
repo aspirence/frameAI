@@ -30,15 +30,16 @@ GROUPS = ['none', 'deltFront', 'deltSide', 'deltRear', 'biceps', 'triceps', 'for
           'upperBack', 'lowerBack', 'glutes', 'quads', 'hamstrings', 'adductors', 'calves', 'neck', 'elbows', 'knees', 'hips', 'shoulders']   # mannequin.js MUSCLES
 both = mb.both
 BUILDS = {
-    'male': dict(gender=1.0, age=.5, muscle=.86, weight=.5, proportions=.9, height=.555, cupsize=.5, firmness=.5),
+    'male': dict(gender=1.0, age=.5, muscle=1.0, weight=.5, proportions=1.0, height=.555, cupsize=.5, firmness=.5),
     'female': dict(gender=0.0, age=.5, muscle=.72, weight=.42, proportions=.9, height=.55, cupsize=.5, firmness=.85),
 }
 RACE = {'male': {'caucasian': .7, 'asian': .12, 'african': .18}, 'female': {'caucasian': .72, 'asian': .16, 'african': .12}}
 SHAPES = {
-    'male': {'torso/torso-vshape-incr': .4, 'torso/torso-muscle-pectoral-incr': .45, 'torso/torso-muscle-dorsi-incr': .4,
+    'male': {'neck/measure-neck-circ-incr': .55, 'neck/measure-neck-height-decr': .25,
+             'torso/torso-vshape-incr': .55, 'torso/torso-muscle-pectoral-incr': .6, 'torso/torso-muscle-dorsi-incr': .7,
              'stomach/stomach-pregnant-decr': .4, 'torso/measure-waist-circ-decr': .15,
-             **both('arms/{}-upperarm-shoulder-muscle-incr', .75), **both('arms/{}-upperarm-muscle-incr', .8), **both('arms/{}-lowerarm-muscle-incr', .7),
-             **both('legs/{}-upperleg-muscle-incr', .6), **both('legs/{}-lowerleg-muscle-incr', .5)},
+             **both('arms/{}-upperarm-shoulder-muscle-incr', .9), **both('arms/{}-upperarm-muscle-incr', 1.), **both('arms/{}-lowerarm-muscle-incr', 1.),
+             **both('legs/{}-upperleg-muscle-incr', .8), **both('legs/{}-lowerleg-muscle-incr', .8)},
     'female': {'buttocks/buttocks-volume-incr': .45, 'torso/measure-hips-circ-incr': .1, 'torso/measure-waist-circ-decr': .3, 'stomach/stomach-pregnant-decr': .5,
                **both('legs/{}-upperleg-muscle-incr', .5), **both('legs/{}-lowerleg-muscle-incr', .4),
                **both('arms/{}-upperarm-shoulder-muscle-incr', .45), **both('arms/{}-upperarm-muscle-incr', .4), **both('arms/{}-lowerarm-muscle-incr', .25),
@@ -55,7 +56,7 @@ SKINS = {'male': ('skins/young_caucasian_male/young_lightskinned_male_diffuse.pn
 SHOE = 'clothes/shoes06/shoes06'
 HEAD = {'male': {'eyes': 'eyes/high-poly/high-poly', 'brows': 'eyebrows/eyebrow001/eyebrow001'},
         'female': {'eyes': 'eyes/high-poly/high-poly', 'brows': 'eyebrows/eyebrow010/eyebrow010', 'lashes': 'eyelashes/eyelashes01/eyelashes01'}}
-SHARP = (.3, .88)                # where, of the skin weight the torso and an upper arm share, the hand-over starts and ends
+SHARP = (.6, .97)               # where, of the skin weight the torso and an upper arm share, the hand-over starts and ends
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
 
 
@@ -324,6 +325,7 @@ def build(sex, out):
             BP, q, BW = mb.catmull_clark(BP, Q, BW); UV, t, _a = mb.catmull_clark(UV, T, np.zeros((len(UV), 1))); Q, T = q.tolist(), t.tolist()
     Q, T = np.array(Q), np.array(T); BW, ear = BW[:, :-1], BW[:, -1]; uv = np.zeros((len(BP), 2)); uv[Q.ravel()] = UV[T.ravel()]
     tris = np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]]); N = mb.vertex_normals(BP, tris)
+    extra['uvt'] = UV[np.concatenate([T[:, [0, 1, 2]], T[:, [0, 2, 3]]])].astype(np.float32)     # each corner's place in the skin picture
     mb.TRAPS.update(TRAPS); BP = BP + N * mb.traps(BP, N, BW, names, heads, sex)[:, None]; N = mb.vertex_normals(BP, tris)
     groove = mb.relax(carve(BP, N, BW, names, heads, sex), Q); cav1, cav0 = mb.cavity(BP - N * groove[:, None], Q), mb.cavity(BP, Q)
     mids, mwts, fib = regions(BP, N, BW, names, heads, GROUPS)
@@ -340,8 +342,10 @@ def build(sex, out):
     Ws = mb.rigid_merge(BW, names, parents); tor = [i for i, nm in enumerate(names) if nm.startswith(('root', 'pelvis', 'spine', 'neck', 'clavicle'))]
     for Ls in 'LR':
         ua = bi[f'upperarm01.{Ls}']; u = Ws[:, ua].copy(); t = Ws[:, tor].sum(1); tot = u + t; r = u / np.maximum(tot, 1e-9)
-        below = 1 - smooth(-.07, .02, BP[:, 1] - heads[ua, 1]); r2 = r + (smooth(*SHARP, r) - r) * (.35 + .65 * below); on = (u > 0) & (t > 1e-6)
+        below = 1 - smooth(-.06, .01, BP[:, 1] - heads[ua, 1]); r2 = r + (smooth(*SHARP, r) - r) * (.35 + .65 * below); on = (u > 0) & (t > 1e-6)
         Ws[on, ua] = (tot * r2)[on]; Ws[np.ix_(on, tor)] *= ((tot * (1 - r2)) / np.maximum(t, 1e-9))[on][:, None]
+
+    names, parents, heads, Ws = helpers(BP, Ws, names, parents, heads); bi = {nm: i for i, nm in enumerate(names)}
 
     # the shoes, on the foot; their front third on the toes
     sv, sq = big_pieces(sf, len(SP)); VP, VQ, vs, vu, sole, outs, panel, lace = trainers(SP[sv], sq)
@@ -363,6 +367,30 @@ def build(sex, out):
                         scalp=np.r_[hair.cover, z].astype(np.float32), headw=np.r_[hw, z].astype(np.float32), rest=AP.astype(np.float32), head=bi['head'],
                         strands=strands.astype(np.float32), radius=radius.astype(np.float32), **extra)
     print(f'{sex}: {nb} skin and {ns} shoe vertices, {len(AT)} triangles, {AP[:, 1].max():.3f} m tall in shoes, {len(strands)} strands, GLB {os.path.getsize(f"{out}/{sex}.glb") // 1024} KB')
+
+
+def helpers(P, W, names, parents, heads):
+    """Bones that keep a bent or turned joint full, where plain skinning would pinch it: a half-way bone at each shoulder,
+    elbow, hip and knee (body.js turns it half as far as the limb), and two along the upper arm that take up its turn, so
+    the deltoid's top stays with the shoulder however the arm turns. The weights are handed out again to suit."""
+    names, parents, heads, W = list(names), list(parents), [h for h in heads], W.copy(); bi = {nm: i for i, nm in enumerate(names)}
+    def bone(nm, par, at): bi[nm] = len(names); names.append(nm); parents.append(bi[par]); heads.append(np.array(at))
+    for L in 'LR':
+        S, E = heads[bi['upperarm01.' + L]], heads[bi['lowerarm01.' + L]]
+        bone('upperarmH.' + L, 'clavicle.' + L, S); bone('upperarmM.' + L, 'upperarm01.' + L, S + (E - S) * .4); bone('upperarmT.' + L, 'upperarm01.' + L, S + (E - S) * .7)
+        bone('lowerarmH.' + L, 'upperarmT.' + L, E); bone('upperlegH.' + L, 'pelvis.' + L, heads[bi['upperleg01.' + L]]); bone('lowerlegH.' + L, 'upperleg01.' + L, heads[bi['lowerleg01.' + L]])
+    W = np.c_[W, np.zeros((len(P), len(names) - W.shape[1]))]
+    col = lambda pat, L: [i for i, nm in enumerate(names) if re.match(pat, nm) and (nm[-1] == L or nm[-2] != '.')]
+    for L in 'LR':
+        S, E = heads[bi['upperarm01.' + L]], heads[bi['lowerarm01.' + L]]; t = (P - S) @ (E - S) / ((E - S) @ (E - S))
+        u = W[:, bi['upperarm01.' + L]].copy(); g = smooth(.12, .86, t)
+        W[:, bi['upperarm01.' + L]] = u * np.maximum(1 - 2 * g, 0); W[:, bi['upperarmM.' + L]] = u * (1 - np.abs(2 * g - 1)); W[:, bi['upperarmT.' + L]] = u * np.maximum(2 * g - 1, 0)
+        for half, kid, par in (('upperarmH.', r'upperarm(01|M|T)', r'(root|spine|neck|clavicle)'), ('lowerarmH.', r'lowerarm0', r'upperarm(01|M|T)'),
+                               ('upperlegH.', r'upperleg01', r'(root|spine|pelvis)'), ('lowerlegH.', r'lowerleg01', r'upperleg01')):
+            a, b = col(kid, L), col(par, L); A, B = W[:, a].sum(1), W[:, b].sum(1); tot = A + B; on = (A > 1e-6) & (B > 1e-6); r = A / np.maximum(tot, 1e-9)
+            W[np.ix_(on, a)] *= (np.maximum(2 * r - 1, 0) * tot / np.maximum(A, 1e-9))[on][:, None]; W[np.ix_(on, b)] *= (np.maximum(1 - 2 * r, 0) * tot / np.maximum(B, 1e-9))[on][:, None]
+            W[on, bi[half + L]] = ((1 - np.abs(2 * r - 1)) * tot)[on]
+    return names, parents, np.array(heads), W
 
 
 def big_pieces(F, n, least=300):
