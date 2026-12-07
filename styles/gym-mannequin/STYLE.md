@@ -76,7 +76,7 @@ exercise (heavy barbell lifts 4 × 6–8, bodyweight 3 × 12–15, planks 3 × 4
 | a woman or a man | `figure.sex` (a woman is the mannequin; tell the user so) |
 | the man's skin, hair or shoes | `figure.skinTone: 'light'`, `'medium'` or `'dark'`, `figure.hairColor`, `figure.shoes`, `figure.socks` |
 | more or less defined muscles | `figure.definition` |
-| longer shorts, a tank top | `figure.shorts: { to: .3 }` (the share of the thigh left bare), `figure.top: 'tank'` |
+| longer shorts, a tank top | `figure.shorts: { to: .3 }` (the share of the thigh left bare), `figure.top: 'tank'` (in the shorts' colour) |
 | other colours (shorts, highlight; the mannequin's skin) | `figure.cloth`, `figure.highlight` (and `accent` for the thumbnails), `figure.skin` |
 | the muscles over the clothes, always or never | `figure.glowOver: 1` or `0` (the default, `'auto'`, shows them through the clothes only when the clothes hide most of them: the glutes, a woman's chest and back) |
 | the helping muscles lit too | `helpers: true` |

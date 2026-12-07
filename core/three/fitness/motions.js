@@ -103,7 +103,7 @@ export const MOVES = {
   lunge: {
     name: 'Reverse lunge', kit: 'dumbbells', muscles: { quads: 1, glutes: .8 }, rep: 2.6, hold: .06, grip: 0, plant: 'L', view: 35,
     start: from(STAND, {}),
-    peak: from(STAND, { hipL: [84, 4, 0], kneeL: 90, hipR: [-10, 4, 0], kneeR: 92, ankleR: -55, chest: [-2, 0, 0] }),
+    peak: from(STAND, { hipL: [84, 4, 0], kneeL: 90, hipR: [-10, 4, 0], kneeR: 92, ankleR: -55, chest: [-2, 0, 0], shoulder: [4, 15, 0] }),
   },
   latPulldown: {
     name: 'Lat pulldown', kit: 'cable', attach: 'lat', muscles: { lats: 1, biceps: .45, upperBack: .5 }, rep: 2.2, hold: .08, grip: 90,
@@ -131,7 +131,7 @@ export const MOVES = {
     name: 'Seated cable row', kit: 'cable', attach: 'vbar', muscles: { lats: .9, upperBack: 1, biceps: .4 }, rep: 2.2, hold: .1, grip: 0,
     station: { tower: { seat: 'row', turn: 180, align: ['footPlate', 'soles'] } }, cam: { yaw: -90, pitch: 6, frame: 'full' },
     support: { rest: [['butt', .42]], pin: { butt: [0, 0] } },
-    start: from(STAND, { ...seated, hips: [10, 0, 0], hip: [76, 6, 0], knee: 30, shoulder: [92, 8, 0], elbow: 6, feet: 'free', ankle: 4 }),
+    start: from(STAND, { ...seated, hips: [10, 0, 0], hip: [90, 6, 0], knee: 30, shoulder: [92, 8, 0], elbow: 6, feet: 'free', ankle: 4 }),
     peak: from(STAND, { ...seated, hips: [-4, 0, 0], hip: [76, 6, 0], knee: 30, shoulder: [-8, 14, 0], elbow: 112, chest: [-6, 0, 0], feet: 'free', ankle: 4 }),
   },
 
@@ -429,7 +429,7 @@ export const MOVES = {
   forwardLunge: {
     name: 'Dumbbell lunge', kit: 'dumbbells', muscles: { quads: 1, glutes: .8, hamstrings: .35 }, rep: 2.6, hold: .06, grip: 0, view: 60,
     start: from(STAND, { plant: 'L' }),
-    peak: from(STAND, { plant: 'L', hipR: [84, 4, 0], kneeR: 90, hipL: [-10, 4, 0], kneeL: 92, ankleL: -55, chest: [-2, 0, 0] }),
+    peak: from(STAND, { plant: 'L', hipR: [84, 4, 0], kneeR: 90, hipL: [-10, 4, 0], kneeL: 92, ankleL: -55, chest: [-2, 0, 0], shoulder: [4, 15, 0] }),
   },
   stepUp: {
     name: 'Dumbbell step-up', kit: 'dumbbells', muscles: { quads: 1, glutes: .9, hamstrings: .3 }, rep: 2.6, hold: .06, grip: 0,
@@ -450,7 +450,7 @@ export const MOVES = {
     peak: from(STAND, { shoulder: [150, 14, 0], elbow: 14, ankle: -26, root: [0, .22, 0] }),
   },
   highKnees: {
-    name: 'High knees', kit: null, muscles: { hips: 1, quads: .6, calves: .5, abs: .4 }, rep: .55, hold: 0, grip: .7, alt: true, view: 50,
+    name: 'High knees', kit: null, muscles: { quads: 1, hips: .65, calves: .5, abs: .4 }, rep: .55, hold: 0, grip: .7, alt: true, view: 50,
     start: from(STAND, { shoulder: [10, 8, 0], elbow: 90, plant: 'R' }),
     peak: from(STAND, { plant: 'R', hipL: [92, 4, 0], kneeL: 96, shoulderL: [-24, 8, 0], shoulderR: [44, 8, 0], elbow: 90, root: [0, .03, 0] }),
   },

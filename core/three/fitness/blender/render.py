@@ -425,7 +425,7 @@ if PERSON:
     uvn_ = N_('ShaderNodeUVMap'); uvn_.uv_map = 'skinuv'; pic = []
     for nm_, cs_ in (('skin.jpg', 'sRGB'), ('bump.jpg', 'Non-Color')):
         im_ = N_('ShaderNodeTexImage'); im_.image = bpy.data.images.load(os.path.join(DATA, 'person', nm_)); im_.image.colorspace_settings.name = cs_; Lk(uvn_.outputs[0], im_.inputs['Vector']); pic.append(im_.outputs['Color'])
-    gain_ = N_('ShaderNodeVectorMath'); gain_.operation = 'MULTIPLY'; Lk(pic[0], gain_.inputs[0]); gain_.inputs[1].default_value = TONE.tolist()
+    gain_ = N_('ShaderNodeVectorMath'); gain_.operation = 'MULTIPLY'; SOFT = .68 if TONE.mean() > 1.2 else 1.; soft_ = N_('ShaderNodeGamma'); soft_.inputs['Gamma'].default_value = SOFT; Lk(pic[0], soft_.inputs['Color']); Lk(soft_.outputs[0], gain_.inputs[0]); gain_.inputs[1].default_value = (TONE * PER['ref'] ** (1 - SOFT)).tolist()      # (light skin: softer creases, or they look drawn on)
     bw_ = N_('ShaderNodeRGBToBW'); Lk(pic[0], bw_.inputs[0]); fine_ = N_('ShaderNodeRGBToBW'); Lk(pic[1], fine_.inputs[0]); fine_ = fine_.outputs[0]
     # the picture has clothes in some places (drawn in white, only their folds count) and skin in the others; a film's own
     # clothes may be longer or shorter: plain skin where they leave a place bare that the picture has clothed

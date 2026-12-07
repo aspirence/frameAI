@@ -331,7 +331,7 @@ def build(sex, out, skin=None):
     mb.TRAPS.update(TRAPS); BP = BP + N * mb.traps(BP, N, BW, names, heads, sex)[:, None]; N = mb.vertex_normals(BP, tris)
     groove = mb.relax(carve(BP, N, BW, names, heads, sex), Q); cav1, cav0 = mb.cavity(BP - N * groove[:, None], Q), mb.cavity(BP, Q)
     mids, mwts, fib = regions(BP, N, BW, names, heads, GROUPS)
-    mids, mwts = lats(BP, N, BW, names, heads, mids, mwts)
+    mids, mwts = lats(BP, N, BW, names, heads, mids, mwts); mids, mwts = slope(BP, N, BW, names, heads, mids, mwts)
     wsum = lambda pats: BW[:, [i for i, nm in enumerate(names) if nm.startswith(pats)]].sum(1)
     hw = wsum(('head', 'neck02', 'neck03'))
     hair = Hair(BP, N, tris, wsum('head'), extra['eyes_P'], ear, sex)
@@ -414,6 +414,14 @@ def lats(P, N, W, names, heads, mids, mwts):
     rise = top - .035 + .09 * smooth(.06, .19, ax)
     B = np.minimum.reduce([ax - (.022 + .075 * t ** 1.3), .075 + .42 * t - ax, (rise - P[:, 1]) * .6, P[:, 1] - low, (out - .12) * .06]); w = np.clip(.36 + B / .03, 0, 1) * smooth(.4, .8, on)
     mids, mwts, g = mids.copy(), mwts.copy(), GROUPS.index('lats'); mwts[mids == g] = 0; mids[mids == g] = 0; k = np.argmin(mwts, 1); r = np.arange(len(P)); put = w > mwts[r, k]
+    mids[r[put], k[put]] = g; mwts[r[put], k[put]] = w[put]; return mids, mwts
+
+
+def slope(P, N, W, names, heads, mids, mwts):
+    """The upper traps as seen from the front: the slope from the neck to the shoulder, down to the collarbone (regions() stops at its ridge)."""
+    i = {nm: k for k, nm in enumerate(names)}; c = heads[i['clavicle.L']]; ax = np.abs(P[:, 0]); on = W[:, [k for nm, k in i.items() if nm.startswith(('spine', 'neck', 'clavicle', 'shoulder'))]].sum(1)
+    w = smooth(.2, .45, N[:, 1]) * smooth(.052, .034, P[:, 2]) * smooth(.2, .17, ax) * smooth(.035, .055, ax) * smooth(c[1] + .0, c[1] + .025, P[:, 1]) * smooth(.4, .8, on) * (P[:, 1] < c[1] + .17)
+    mids, mwts, g, r = mids.copy(), mwts.copy(), GROUPS.index('traps'), np.arange(len(P)); has = mids == g; k = np.where(has.any(1), has.argmax(1), np.argmin(mwts, 1)); put = w > mwts[r, k]
     mids[r[put], k[put]] = g; mwts[r[put], k[put]] = w[put]; return mids, mwts
 
 
