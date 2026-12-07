@@ -1,0 +1,42 @@
+Indian News Documentary demo · गिनती (The Count) · third-party assets and sources
+
+This film: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), because its photographs are share-alike.
+An independent film about a real event. It carries no channel's name or logo, and no one named below made or endorsed it.
+The photographs' titles, pages and licences are also in SOURCES.jsonl, written by tools/photos.py.
+
+## Photographs (Wikimedia Commons)
+- The title: "Union Carbide pesticide factory, Bhopal, India, 1985", Martin Stott / Bhopal Medical Appeal, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Union_Carbide_pesticide_factory,_Bhopal,_India,_1985.jpg
+- The tank: "Bhopal Plant 7" (Tank 610, 15 March 2010), Julian Nyča, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Bhopal_Plant_7.JPG
+- The statue: "Ruth Waterman Memorial Statue of the Bhopal disaster in 1985", Bhopal Medical Appeal, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Ruth_Waterman_Memorial_Statue_of_the_Bhopal_disaster_in_1985.jpg
+  The sculpture is by Ruth Waterman and stands in a public place in Bhopal.
+- Changes: cropped, turned into black newspaper dots, printed on torn paper; the statue is cut out of its background.
+  Nothing is painted into any photograph. None of them shows the night of the leak.
+
+## The document
+- Supreme Court of India, Union of India v. Union Carbide Corporation, order of 14 March 2023, page 7. The words are the court's
+  own; the paper, the pen marks and the Hindi strip are ours. Copy used: Supreme Court Observer
+  https://www.scobserver.in/wp-content/uploads/2022/10/UOI-v.-UCC-Judgement.pdf
+
+## The facts
+- 1988: 2,660. Pages 6 and 7: the High Court's order of 4 April 1988 recorded the Union of India's figure, "2660 persons died".
+- 1989: 3,000. Page 7, "about 3000 fatal cases", and page 15, the number of deaths assumed on 4 May 1989.
+- 2010: 5,295 and 2022: 5,479. Page 15, death cases as on December 2010 and 31 October 2022.
+- "The real number is far higher" is the survivors' organisations' claim, and the film says so on screen and in the voice.
+  Down To Earth, 21 October 2011
+  https://www.downtoearth.org.in/amp/story/environment/bhopal-gas-leak-curative-petition-downplays-number-of-deaths--34309
+
+## The map
+- India, Madhya Pradesh and the neighbours: Natural Earth (public domain), https://www.naturalearthdata.com. The countries are its
+  India view: the border as the Government of India draws it. tools/map.py and main.js both stop if any of ten places, from
+  Gilgit and Aksai Chin to Tawang, falls outside India.
+
+## Fonts (SIL Open Font License 1.1; fetched by tools/fonts.sh)
+- Rozha One: Indian Type Foundry, https://github.com/google/fonts/tree/main/ofl/rozhaone
+- Mukta: Ek Type, https://github.com/google/fonts/tree/main/ofl/mukta
+
+## Sound
+- Voice: Kokoro-82M (Apache 2.0), voice hf_alpha, run offline with kokoro-onnx (MIT).
+- The music and the effects are synthesised in mix.py (numpy / scipy) with the library's core/audio/sfx.py helpers: no samples, no recordings.
