@@ -32,10 +32,11 @@ const seated = { hips: [-4, 0, 0], hip: [88, 6, 0], knee: 88, chest: [0, 0, 0] }
 export const BENCH = .45, MAT = .008, BAR = 2.3, DIP = 1.22;
 const LIE = { hips: [-90, 0, 0], feet: 'floor', valgus: 0 };                  // on the back, face up
 const BENCH_LEGS = { hip: [-14, 16, 0], knee: 82 };                           // feet down on the floor either side of the bench
-const ON_BENCH = { rest: [['backside', BENCH], ['soles', 0]], free: ['hip'], pin: { butt: [0, .1] } };
+const ON_BENCH = { rest: [['backside', BENCH], ['soles', 0], ['head', BENCH + .01]], free: ['hip', 'neck'], pin: { butt: [0, .1] } };   // (the head down too, a centimetre up for the hair)
 const ON_MAT = { rest: [['backside', MAT], ['soles', MAT]], free: ['hip'], pin: { butt: [0, 0] } };
 // on an incline bench: the seat under the hips, the back on the raised pad, the feet on the floor
-const onIncline = deg => ({ rest: [['butt', BENCH], ['back', { tilt: deg, at: [0, BENCH, 0] }], ['soles', 0]], free: ['pitch', 'hip'], pin: { butt: [0, .12] } });
+const onIncline = deg => ({ rest: [['butt', BENCH], ['back', { tilt: deg, at: [0, BENCH, 0] }], ['soles', 0], ...(deg < 70 ? [['head', { tilt: deg, at: [0, BENCH + .01, 0] }]] : [])],
+  free: ['pitch', 'hip', ...(deg < 70 ? ['neck'] : [])], pin: { butt: [0, .12] } });
 const UPRIGHT_SEAT = onIncline(85);
 const SIT_UP = { hips: [-6, 0, 0], feet: 'floor', valgus: 0, hip: [90, 12, 0], knee: 88 };
 // face down on the hands and toes (a push-up's top): the palms flat, the body straight
