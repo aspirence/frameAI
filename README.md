@@ -64,9 +64,9 @@ once you say go.
 
 ## The styles
 
-98 styles in 15 categories. Name a style by its name or its folder (in backticks) when you ask for a film.
+99 styles in 15 categories. Name a style by its name or its folder (in backticks) when you ask for a film.
 
-### Edit & Documentary (8)
+### Edit & Documentary (9)
 
 | Style | Folder | Good for |
 |---|---|---|
@@ -78,6 +78,7 @@ once you say go.
 | Constructivist Montage | `kino-montage` | Industry histories, Milestones, Collective effort |
 | Sports Telestrator | `telestrator` | Sports analysis, Match recaps, Coaching |
 | Broadcast News Package | `news-package` | News round-ups, Bulletins, Market updates |
+| Indian News Documentary | `indian-news` | Hindi news explainers, Case files and history, Stories built on documents and numbers |
 
 ### Painting & Illustration (5)
 
