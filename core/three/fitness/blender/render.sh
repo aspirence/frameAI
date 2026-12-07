@@ -7,8 +7,8 @@
 #    it in .frameai-tools/blender; BLENDER_PY overrides): every frame, the quick way unless --full (render.py says what that is)
 # 3. ffmpeg: the overlay laid over the frames → <video.mp4>, with no sound (core/render/mux.sh adds it)
 # Quality: draft (fast, a little soft), good (the default), best (slow; for a graphics card, with --full).
-# Workers: Blender processes drawing frames side by side, sharing the CPU's cores (default 2 with 4 cores or more, else 1;
-# 1 with --full): parts of each frame use one core only, so two at once get more done.
+# Workers: Blender processes drawing frames side by side, sharing the CPU's cores (default: one to two cores, 4 at most, and
+# one to 2.5 GB of memory; 1 with --full): parts of each frame use one core only, so several at once get more done.
 # A pose that comes round again in a shot (the way down, the next rep) uses the same picture, so about half of the film's
 # frames are drawn, or a quarter when each exercise is one shot (FILM.cuts 1).
 # Without a graphics card it takes a while: render.py prints each picture's time and how long the rest will take. Run it
@@ -35,8 +35,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 case "$QUALITY" in
-  draft) Q="--samples 6 --plate-samples 24 --bounces 2" ;;
-  good) Q="--samples 10 --plate-samples 48 --bounces 2" ;;
+  draft) Q="--samples 5 --plate-samples 12 --bounces 2" ;;
+  good) Q="--samples 8 --plate-samples 24 --bounces 2" ;;
   best) Q="--samples 32 --plate-samples 128 --bounces 4" ;;
   *) die "--quality is draft, good or best, not '$QUALITY'" ;;
 esac
@@ -59,7 +59,12 @@ mkdir -p "$WORK/frames"
 if [ "$(cat "$WORK/frames/.export" 2>/dev/null)" != "$SUM" ]; then rm -f "$WORK"/frames/[0-9]*.png; echo "$SUM" > "$WORK/frames/.export"; fi
 
 CORES=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)
-if [ -z "$WORKERS" ]; then if [ -z "$FULL" ] && [ "$CORES" -ge 4 ]; then WORKERS=2; else WORKERS=1; fi; fi
+if [ -z "$WORKERS" ]; then
+  WORKERS=$((CORES / 2)); [ "$WORKERS" -le 4 ] || WORKERS=4
+  ROOM=$(awk '/^MemAvailable/ { print int($2 / 2.5e6) }' /proc/meminfo 2>/dev/null || true)   # (Linux only)
+  [ -z "$ROOM" ] || [ "$WORKERS" -le "$ROOM" ] || WORKERS=$ROOM
+  [ "$WORKERS" -ge 1 ] && [ -z "$FULL" ] || WORKERS=1
+fi
 case "$WORKERS" in ''|*[!0-9]*|0) die "--workers is a number from 1, not '$WORKERS'" ;; esac
 THREADS=$((CORES / WORKERS)); [ "$THREADS" -ge 1 ] || THREADS=1
 echo "== 2/3 the frames, with Blender's Cycles ($QUALITY${FULL:+, whole frames}; $WORKERS worker(s) × $THREADS threads)"

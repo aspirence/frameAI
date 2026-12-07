@@ -1,6 +1,6 @@
 """Draws a fitness film's frames with Blender's Cycles, from what export.mjs wrote (the set, the figure, every frame).
 
-    python render.py --data DIR [--out DIR/frames] [--frames 0:360] [--still 24,96] [--samples 16] [--plate-samples 128]
+    python render.py --data DIR [--out DIR/frames] [--frames 0:360] [--still 24,96] [--samples 8] [--plate-samples 24]
                      [--full] [--device auto|cpu|gpu] [--fstop 0.8] [--resume] [--keep] [--tune key=1.3,front=.5,env=.7]
                      [--stride 2 --offset 0] [--threads 4] [--plate-only] [--every] [--tag w1]
 
@@ -10,15 +10,17 @@ them and makes the film.
 
 Two ways to draw the film:
   · the quick way (the default, for a computer without a graphics card, as in a Claude chat): in each shot (the page's
-    cuts: frames.json's shot) the camera stands still in Blender. The shot's empty room is drawn once (plateNNN.png,
-    many samples), with the kit that stands still through the shot (a bench, a cable tower); then each frame draws only
-    the box round the figure, what moves with it (a barbell, a cable, a machine's lever) and their shadows (few
-    samples, denoised) and lays it into the plate with a soft edge. The page's slow push-in and sway are done
-    afterwards in 2D, on a frame drawn a little larger than the film for that. So frames of a shot with the same pose
+    cuts: frames.json's shot) the camera stands still in Blender. The shot's empty room is drawn once (plateNNN.png),
+    with the kit that stands still through the shot (a bench, a cable tower); then each frame draws only the figure and
+    what moves with it (a barbell, a cable, a machine's lever), with few samples, denoised. Without a graphics card
+    nearly all of the time goes into those samples, so none are spent on the room: the camera sees the plate on its
+    surfaces (over_plate) and a ray ends there, and the figure's shadows on it are worked out apart (shade). The room
+    still lights, shades and reflects as always. The page's slow push-in and sway are done afterwards in 2D, on a
+    frame drawn a little larger than the film for that. So frames of a shot with the same pose
     need one picture between them, and a rep goes down as it went up and then starts again (motions.js repOf): about
     half of a film's frames have a picture of their own, a quarter with one shot per exercise. --every draws them all.
   · --full: every frame drawn whole, with the page's moving camera (for a graphics card).
-For the quick way to be right, the figure must not change the room outside its box: so only the lights that cast
+For the quick way to be right, the figure must not change the room outside what is drawn: so only the lights that cast
 shadows on the page (castShadow; in the gym, the key) throw the figure's shadow, as three.js does. The room's own
 shadows stay, from every light.
 
@@ -52,8 +54,8 @@ ap.add_argument('--data', required=True, help='the folder export.mjs wrote')
 ap.add_argument('--out', help='where the frames go (default DATA/frames)')
 ap.add_argument('--frames', help='a range a:b (default all)')
 ap.add_argument('--still', help='only these frames, e.g. 24,96')
-ap.add_argument('--samples', type=int, default=16, help='Cycles samples per pixel for a frame, at most (adaptive; denoised)')
-ap.add_argument('--plate-samples', type=int, default=48, help='the quick way: samples for the empty gym, drawn once')
+ap.add_argument('--samples', type=int, default=8, help='Cycles samples per pixel for a frame, at most (adaptive; denoised)')
+ap.add_argument('--plate-samples', type=int, default=24, help='the quick way: samples for the empty gym, drawn once')
 ap.add_argument('--full', action='store_true', help='draw every frame whole, with the moving camera (slow without a graphics card)')
 ap.add_argument('--device', default='auto', choices=['auto', 'cpu', 'gpu'])
 ap.add_argument('--fstop', type=float, default=0, help='the camera aperture (lower: a softer background); 0, the default: from each shot, so all of the figure is sharp')
@@ -228,7 +230,7 @@ room_blocks = bpy.data.collections.new('room_blocks')
 for o in ROOM: room_blocks.objects.link(o)
 world_sky = np.zeros(3); world_ground = np.zeros(3)
 SOFT = {'key': .5, 'front': .9, 'rim': .25}   # the light's radius by its name on the page: big, soft sources on the figure
-SHADOW_FROM = []                               # where the figure's shadows come from (for the quick way's boxes)
+SHADOW_FROM = []                               # the lights that throw the figure's shadows: (lamp, 'sun' and its direction or 'at' and its place, radius)
 for i, L in enumerate(SC['lights']):
     col = L['color']; I = L['intensity']
     if L['type'] in ('spot', 'point', 'sun'):
@@ -244,7 +246,7 @@ for i, L in enumerate(SC['lights']):
         ob = bpy.data.objects.new(f'light{i}', ld); scene.collection.objects.link(ob)
         look_at(ob, L['pos'], L.get('target', [L['pos'][0], 0, L['pos'][2]]))
         if L.get('shadow'):
-            SHADOW_FROM.append(('sun', np.array(v3(L['target'])) - np.array(v3(L['pos']))) if L['type'] == 'sun' else ('at', np.array(v3(L['pos']))))
+            at = np.array(v3(L['pos'])); SHADOW_FROM.append((ob, 'sun', np.array(v3(L['target'])) - at, 0) if L['type'] == 'sun' else (ob, 'at', at, ld.shadow_soft_size))
         elif hasattr(ob, 'light_linking'): ob.light_linking.blocker_collection = room_blocks
         else: ld.use_shadow = False
     elif L['type'] == 'hemi':
@@ -439,7 +441,7 @@ cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except TypeError: pass
 if QUICK:
-    try: cy.denoising_prefilter = 'FAST'   # the denoiser's quicker pass: the boxes are small and the samples few
+    try: cy.denoising_prefilter = 'ACCURATE'   # (FAST leaves grain on an arm or a bar seen against the plate, which has none)
     except (TypeError, AttributeError): pass
 if A.threads > 0: r.threads_mode = 'FIXED'; r.threads = A.threads
 # a dark room lit by a few lights: few bounces are enough, and each one costs
@@ -493,17 +495,15 @@ def apply(f):
 
 def render_to(path, samples, threshold):
     cy.samples = samples; cy.adaptive_threshold = threshold
-    r.filepath = path
-    bpy.ops.render.render(write_still=True)
+    if QUICK: cy.denoising_quality = 'HIGH' if samples > 8 else 'BALANCED'   # (as good to the eye with so few, and quicker)
+    r.filepath = path or ''
+    bpy.ops.render.render(write_still=path is not None)   # (None: drawn, not saved)
 
-# —— the quick way: the plate, each frame's box, the 2D camera ——
+# —— the quick way: the plate, the figure's shadows on it, each frame's box, the 2D camera ——
 if QUICK:
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageFilter
     from mathutils.bvhtree import BVHTree
     body.hide_viewport = True                      # the renders still see it; nothing else has to work it out again each frame
-    MARGIN, FEATHER = 30, 18                       # pixels round the box; the soft edge it is laid in with
-    REACH = 1.                                     # metres from the body a shadow is followed: further, it is too faint and soft to see
-    SAMP = np.arange(0, NV, 23); SAMP_SH = np.arange(0, NV, 131)
     def still_props(s):
         """The props shown all through shot s that never move in it, by name, with their matrix: they go in its plate."""
         fs = frames_of(s); out = {}
@@ -516,73 +516,182 @@ if QUICK:
         pc = P @ Mbi[:3, :3].T + Mbi[:3, 3]; z = np.maximum(-pc[:, 2], 1e-3)
         return np.stack([BW / 2 + FPX * pc[:, 0] / z, BH / 2 - FPX * pc[:, 1] / z], 1)
     def corners(objs): return [np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in objs]
-    def room_tree(s):
-        """What shot s's shadows fall on, for rays: the room and the kit standing still in it (as they are placed now)."""
-        kit = {o for parts in PARTS.values() for o in parts}; still = {o for name in STILL_OF[s] for o in PARTS.get(name, [])}
+    def outline(q):
+        """The convex outline of some points in the picture."""
+        q = sorted(map(tuple, q)); out = []
+        for side in (q, q[::-1]):
+            h = []
+            for c in side:
+                while len(h) > 1 and (h[-1][0] - h[-2][0]) * (c[1] - h[-2][1]) <= (h[-1][1] - h[-2][1]) * (c[0] - h[-2][0]): h.pop()
+                h.append(c)
+            out += h[:-1]
+        return out
+
+    # The figure's shadows on the room are soft, faint and all over the floor: Cycles would spend most of its samples on them.
+    # So they are worked out here: for each point of the room in the picture (one to 2 × 2 pixels), how much of its light the
+    # figure and what moves with it keep from it. What that takes comes with a shot's plate (plateNNN.npz): where the point is,
+    # the way it faces, and what share of its light comes straight from the lights that cast shadows (key), from the world
+    # round the set (sky: mostly a few bright panels) and from the room itself, which throws it back (room).
+    RW, RH = BW // 2, BH // 2
+    SPAN = 1.8                                     # a light's view of the figure reaches this far to each side of its middle (metres)
+    N_KEY, N_ALL = 96, 128                         # points light comes from: on each such light; in the world, and from the room
+    GIVES = .4                                     # what the figure gives back of the light from all round that it keeps off
+    LAMPS = [o for o in scene.objects if o.type == 'LIGHT']; WORLD = [n for n in wd.node_tree.nodes if n.type == 'BACKGROUND' and n is not bgc]
+    def light_in(path):   # an EXR's light (rows from the top)
+        im = bpy.data.images.load(path, check_existing=True); w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a)
+        return a.reshape(h, w, 4)[::-1, :, :3].copy()
+    def sized(a, w, h, how=Image.BILINEAR): return np.stack([np.asarray(Image.fromarray(c).resize((w, h), how)) for c in np.moveaxis(a.astype(np.float32), -1, 0)], -1)
+    def save_light(path):   # the last render, as light
+        im = r.image_settings; im.file_format = 'OPEN_EXR'; im.color_depth = '16'
+        bpy.data.images['Render Result'].save_render(path, scene=scene); im.file_format = 'PNG'; im.color_depth = '8'
+    def straight(path, lamps, world=False):
+        """The still view, a quarter of its size, in the light that comes straight from these lamps (or the world) alone."""
+        was = cy.max_bounces, [n.inputs['Strength'].default_value for n in WORLD]
+        cy.max_bounces = 0; r.resolution_percentage = 25
+        for o in LAMPS: o.hide_render = o not in lamps
+        for n in WORLD if not world else (): n.inputs['Strength'].default_value = 0
+        render_to(None, 32, .01); save_light(path)
+        cy.max_bounces = was[0]; r.resolution_percentage = 100
+        for o in LAMPS: o.hide_render = False
+        for n, k in zip(WORLD, was[1]): n.inputs['Strength'].default_value = k
+        a = light_in(path); os.remove(path); return a
+    def tris(o):   # a mesh's corners and triangles, placed in the world
+        m = o.data; m.calc_loop_triangles(); p = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', p)
+        t = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get('vertices', t)
+        M = np.array(o.matrix_world); return p.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3], t.reshape(-1, 3)
+    def room_points():
+        """Where the still camera's rays meet the room and the kit standing in it (as they are shown now), and the way it faces there."""
         P, F, n = [], [], 0
         for o in scene.objects:
-            if o.type != 'MESH' or o is body or (o in kit and o not in still) or o.get('cameraOnly') or (o not in kit and o.hide_render): continue
-            m = o.data; m.calc_loop_triangles()
-            p = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', p)
-            t = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get('vertices', t)
-            M = np.array(o.matrix_world); P.append(p.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); F.append(t.reshape(-1, 3) + n); n += len(m.vertices)
-        return BVHTree.FromPolygons(np.concatenate(P).tolist(), np.concatenate(F).tolist(), all_triangles=True)
-    def shadow_hits(V, live):
-        """Where the figure's shadow lands (and that of what moves with it, live): rays on from them, away from each
-        shadow-casting light, to the room and the kit standing still."""
-        hits = []
-        pts = np.concatenate([V[SAMP_SH]] + corners(live))
-        for kind, s in SHADOW_FROM:
-            D = np.broadcast_to(s, pts.shape) if kind == 'sun' else pts - s
-            D = D / np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9)
-            for o, d in zip((pts + D * .02).tolist(), D.tolist()):
-                at = ROOM.ray_cast(o, d, REACH)[0]
-                if at is not None: hits.append(tuple(at))
-        return np.array(hits).reshape(-1, 3)
-    def frame_box(V, f):
-        bpy.context.view_layer.update()
-        still = STILL_OF[SHOT[f]]
-        live = [o for name in FR[f]['props'] if name not in still for o in PARTS.get(name, []) if o.type == 'MESH']   # what moves in this shot
-        px = to_px(np.concatenate([V[SAMP]] + corners(live) + [shadow_hits(V, live)]))
-        x0, y0 = np.floor(px.min(0)) - MARGIN; x1, y1 = np.ceil(px.max(0)) + MARGIN
-        return int(max(0, x0)), int(max(0, y0)), int(min(BW, x1)), int(min(BH, y1))
+            if o.type == 'MESH' and o is not body and not o.hide_render: p, t = tris(o); P.append(p); F.append(t + n); n += len(p)
+        tree = BVHTree.FromPolygons(np.concatenate(P).tolist(), np.concatenate(F).tolist(), all_triangles=True)
+        M = np.array(cam.matrix_world); y, x = np.mgrid[0:RH, 0:RW] * 2 + 1.
+        D = np.stack([(x - BW / 2) / FPX, (BH / 2 - y) / FPX, -np.ones_like(x)], -1).reshape(-1, 3) @ M[:3, :3].T
+        P, N, o = np.full((RW * RH, 3), 1e3, np.float32), np.zeros((RW * RH, 3), np.float32), Vector(M[:3, 3])
+        for i, d in enumerate(D.tolist()):
+            h = tree.ray_cast(o, d)
+            if h[0] is not None: P[i] = h[0]; N[i] = h[1]
+        return P, N * -np.sign((N * D).sum(1, keepdims=True))
+    def axes(w): w = w / np.linalg.norm(w); u = np.cross(w, (0, 0, 1) if abs(w[2]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); return np.stack([u, np.cross(w, u), w], 1)
+    def light_points(C):
+        """Where the light on the room comes from, as points: over each light that casts shadows; far off, where the world is
+        bright; and far off all round."""
+        turn = math.pi * (3 - math.sqrt(5)); key, sky, room = [], [], []
+        for _, kind, v, rad in SHADOW_FROM:
+            if kind == 'sun': v, rad = C - v / np.linalg.norm(v) * 40, 40 * math.tan(math.radians(1.5))
+            U = axes(C - v)
+            key += [v + U[:, :2] @ np.array([math.cos(i * turn), math.sin(i * turn)]) * rad * math.sqrt((i + .5) / N_KEY) for i in range(N_KEY)]
+        def far(a, z): q = math.sqrt(1 - z * z); return C + 40 * np.array([q * math.cos(a), q * math.sin(a), z])
+        h, w = SKY.shape; rows = np.cumsum(SKY.sum(1)); rows /= rows[-1]
+        for i in range(N_ALL):
+            room.append(far(i * turn, 1 - (2 * i + 1) / N_ALL)); y = min(h - 1, int(np.searchsorted(rows, (i + .5) / N_ALL)))
+            c = np.cumsum(SKY[y]); x = min(w - 1, int(np.searchsorted(c, c[-1] * ((i * .618034) % 1)))); sky.append(far(2 * math.pi * (.5 - (x + .5) / w), math.sin(math.pi * ((y + .5) / h - .5))))
+        return [[(p.astype(np.float32), axes(C - p).astype(np.float32), float(np.linalg.norm(C - p)), g) for p in ps] for ps, g in ((key, 255), (sky, 127), (room, 127))]   # (… and its view, in g × g squares)
+    def seen_from(light, X):
+        """Points as a light sees them: the square each is in (the last one: outside its view), and how far off, from the figure's middle on."""
+        p, U, far, g = light; q = (X - p) @ U; d = np.maximum(q[:, 2], 1e-3); k = far / SPAN * g / 2 / d; x, y = q[:, 0] * k + g / 2, q[:, 1] * k + g / 2
+        return np.where((x >= 0) & (x < g) & (y >= 0) & (y < g) & (q[:, 2] > .1), np.floor(y) * g + np.floor(x), g * g).astype(np.uint16), d - far
+    # how bright the world is each way (rows from straight down to straight up), by how much of the sphere a square of it covers
+    up = np.sin(np.pi * ((np.arange(64) + .5) / 64 - .5))[:, None]; SKY = np.clip((up + .67) / 1.34, 0, 1) * (world_sky - world_ground).mean() + world_ground.mean() + np.zeros((64, 128))
+    if ENV_I > 0 and ENV_MAP: SKY += ENV_I * np.asarray(Image.fromarray(np.fromfile(os.path.join(DATA, ENV_MAP['file']), np.float32).reshape(ENV_MAP['height'], ENV_MAP['width'], 4)[..., :3].mean(-1)).resize((128, 64), Image.BOX))
+    SKY = SKY * np.sqrt(1 - up * up) + 1e-9
+    CLOUD = {}
+    def cloud(o):
+        """Points all over something that moves, about a centimetre apart, where it is now: they throw its shadow."""
+        if o.name not in CLOUD:
+            p, t = tris(o); a, b, c = p[t[:, 0]], p[t[:, 1]], p[t[:, 2]]; k = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
+            g = np.random.default_rng(0); i = g.choice(len(t), int(min(4000, k.sum() / 1.2e-4)) + 1, p=k / k.sum()); u, v = np.sort(g.random((2, len(i))), 0)[..., None]
+            Mi = np.linalg.inv(np.array(o.matrix_world)); CLOUD[o.name] = (a[i] * u + b[i] * (v - u) + c[i] * (1 - v)) @ Mi[:3, :3].T + Mi[:3, 3]
+        M = np.array(o.matrix_world); return CLOUD[o.name] @ M[:3, :3].T + M[:3, 3]
+    def shade(V, live):
+        """How much of its light each point of the room still gets (RH × RW × 3, 0 to 1) with the figure and what moves with it there."""
+        X = np.concatenate([V[::5], *map(cloud, live)]).astype(np.float32); out = []
+        for lights, X, (h, w) in ((ROOM['key'], X, (RH, RW)), *((ROOM[k], X[::2], (RH // 2, RW // 2)) for k in ('sky', 'room'))):
+            kept, total = np.zeros(h * w, np.uint16), np.zeros(h * w, np.uint16) + 1
+            for light, square, off, face in lights:
+                near = np.full(light[3] ** 2 + 1, np.inf, np.float32); c, d = seen_from(light, X); np.minimum.at(near, c, d); near[-1] = np.inf
+                kept += (near.take(square) < off) * face; total += face
+            out.append(sized((kept / total).reshape(h, w, 1), RW, RH))
+        key, sky, room = out; return np.clip(1 - ROOM['share_key'] * key - (ROOM['share_sky'] * sky + ROOM['share_room'] * room) * (1 - GIVES), 0, 1)
+    def shown(c):   # light → the film's colours, 0 to 255: the exposure, Khronos PBR Neutral, sRGB
+        c = c * 2 ** vs.exposure; x = c.min(-1, keepdims=True); c = c - np.where(x < .08, x - 6.25 * x * x, .04); k = c.max(-1, keepdims=True)
+        n = np.where(k > .76, 1 - .0576 / np.maximum(k - .52, .24), k); c = c * n / np.maximum(k, 1e-6); g = 1 / (.15 * (k - n) + 1); c = np.clip(c * g + n * (1 - g), 0, 1)
+        return 255 * np.where(c < .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - .055)
+
+    # what the camera sees of the room: the plate with the figure's shadows, as light coming off its surfaces (not of what moves
+    # in this shot: its 'live'). Everything but the camera sees the real room
+    seen = bpy.data.node_groups.new('seen', 'ShaderNodeTree'); S_, SL = seen.nodes.new, seen.links.new
+    for k in ('INPUT', 'OUTPUT'): seen.interface.new_socket('Surface', in_out=k, socket_type='NodeSocketShader')
+    s_on = S_('ShaderNodeValue'); s_live = S_('ShaderNodeAttribute'); s_live.attribute_type = 'OBJECT'; s_live.attribute_name = 'live'
+    view = S_('ShaderNodeTexCoord').outputs['Window']; s_plate, s_shade = S_('ShaderNodeTexImage'), S_('ShaderNodeTexImage'); s_plate.interpolation = 'Closest'
+    for n in (s_plate, s_shade): n.extension = 'EXTEND'; SL(view, n.inputs['Vector'])
+    s_cam, s_out, s_lit = S_('ShaderNodeMath'), S_('ShaderNodeMath'), S_('ShaderNodeVectorMath'); s_cam.operation, s_out.operation, s_lit.operation = 'SUBTRACT', 'MULTIPLY', 'MULTIPLY'
+    SL(S_('ShaderNodeLightPath').outputs['Is Camera Ray'], s_cam.inputs[0]); SL(s_live.outputs['Fac'], s_cam.inputs[1]); SL(s_cam.outputs[0], s_out.inputs[0]); SL(s_on.outputs[0], s_out.inputs[1])
+    SL(s_plate.outputs['Color'], s_lit.inputs[0]); SL(s_shade.outputs['Color'], s_lit.inputs[1])
+    s_em, s_mix = S_('ShaderNodeEmission'), S_('ShaderNodeMixShader'); SL(s_lit.outputs[0], s_em.inputs['Color']); SL(s_out.outputs[0], s_mix.inputs[0])
+    SL(S_('NodeGroupInput').outputs[0], s_mix.inputs[1]); SL(s_em.outputs[0], s_mix.inputs[2]); SL(s_mix.outputs[0], S_('NodeGroupOutput').inputs[0])
+    for m in {sl.material for o in scene.objects if o.type == 'MESH' and o is not body for sl in o.material_slots if sl.material}:
+        nt_ = with_nodes(m); out = next((n for n in nt_.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None)
+        if out is None or not out.inputs['Surface'].links: continue
+        b = principled(m); lit = b is None or b.inputs['Emission Strength'].default_value * max(b.inputs['Emission Color'].default_value[:3]) > 0
+        if not lit: m.cycles.emission_sampling = 'NONE'   # the plate on it is no lamp
+        g = nt_.nodes.new('ShaderNodeGroup'); g.node_tree = seen
+        nt_.links.new(out.inputs['Surface'].links[0].from_socket, g.inputs[0]); nt_.links.new(g.outputs[0], out.inputs['Surface'])
+    def over_plate(s=None):   # the camera sees shot s's plate, or (to draw a plate) the room
+        s_on.outputs[0].default_value = float(s is not None)
+        if s is not None: s_plate.image = bpy.data.images.load(plate_path(s)[:-4] + '.exr', check_existing=True)
+    def what_to_draw(V, live):
+        """What a picture draws: the box round it in pixels, and how much of each pixel there to take from the drawing (the
+        figure and what moves with it, with a soft edge; the rest is the plate)."""
+        CELL = 8; w, h = -(-BW // CELL), -(-BH // CELL); on = np.zeros((h, w), np.uint8)
+        q = np.floor(to_px(V) / CELL).astype(int); ok = ((q >= 0) & (q < (w, h))).all(1); on[q[ok, 1], q[ok, 0]] = 255
+        im = Image.fromarray(on); dr = ImageDraw.Draw(im)
+        for C in corners(live): dr.polygon(outline(to_px(C) / CELL), fill=255, outline=255)
+        im = im.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.BoxBlur(1)); x0, y0, x1, y1 = (int(c) * CELL for c in im.getbbox() or (0, 0, 1, 1))
+        x1, y1 = min(BW, x1), min(BH, y1)
+        return (x0, y0, x1, y1), np.asarray(im.resize((w * CELL, h * CELL), Image.BILINEAR), np.float32)[y0:y1, x0:x1, None] / 255
     def set_border(x0, y0, x1, y1):   # pixel box (y down) → Blender's border (fractions, y up); +.5 so its rounding lands on our pixels
         r.use_border = True; r.use_crop_to_border = True
         r.border_min_x = (x0 + .5) / BW; r.border_max_x = (x1 + .5) / BW
         r.border_min_y = (BH - y1 + .5) / BH; r.border_max_y = (BH - y0 + .5) / BH
-    def feather(w, h, x0, y0, x1, y1):   # 1 inside the box, easing to 0 at its edges (not where it meets the picture's)
-        xx = np.broadcast_to(np.arange(w)[None, :] + .5, (h, w)); yy = np.broadcast_to(np.arange(h)[:, None] + .5, (h, w))
-        d = np.full((h, w), 1e9)
-        if x0 > 0: d = np.minimum(d, xx)
-        if x1 < BW: d = np.minimum(d, w - xx)
-        if y0 > 0: d = np.minimum(d, yy)
-        if y1 < BH: d = np.minimum(d, h - yy)
-        m = np.clip(d / FEATHER, 0, 1); return (m * m * (3 - 2 * m))[..., None]
 
     # the plates: each shot's room without the figure (with the kit standing still in it), from its still camera, once
     SCENE_SUM = hashlib.sha1(b''.join(open(os.path.join(DATA, n), 'rb').read() for n in ('scene.glb', 'scene.json')
                                       + (('env.bin',) if os.path.exists(os.path.join(DATA, 'env.bin')) else ()))).hexdigest()
     def plate_path(s): return os.path.join(OUT, f'plate{s:03d}.png')
     def draw_plate(s):
-        b = FR[SHOT_BASE[s]]; still = STILL_OF[s]; path = plate_path(s); meta = path[:-4] + '.json'
+        b = FR[SHOT_BASE[s]]; still = STILL_OF[s]; path = plate_path(s); meta, exr, npz = (path[:-4] + x for x in ('.json', '.exr', '.npz'))
         want = {'size': [BW, BH], 'samples': A.plate_samples, 'fstop': A.fstop, 'camera': b['camera'],
                 'kit': {k: [round(x, 5) for x in v] for k, v in sorted(still.items())},
                 'tune': {k: v for k, v in TUNE.items() if k not in FIGURE_ONLY}, 'scene': SCENE_SUM}
-        if A.resume and os.path.exists(path) and os.path.exists(meta) and json.load(open(meta)) == want: return
-        place_camera(b, BH); body.hide_render = True; show_props(b, only=still)
+        if A.resume and all(map(os.path.exists, (path, exr, npz, meta))) and json.load(open(meta)) == want: return
+        place_camera(b, BH); body.hide_render = True; show_props(b, only=still); over_plate()
         r.use_border = False; t = time.time()
         render_to(path, A.plate_samples, .01)
+        save_light(exr); t1 = time.time()             # and as light, for the frames to be drawn over, with where its light comes from
+        bpy.context.view_layer.update(); lin = light_in(exr); a = path[:-4]; glow, lamps = straight(a + 'a.exr', []), straight(a + 'b.exr', LAMPS); h, w = lamps.shape[:2]
+        key = lamps - straight(a + 'c.exr', [o for o in LAMPS if o not in [x[0] for x in SHADOW_FROM]]); sky = straight(a + 'd.exr', [], world=True) - glow
+        room = (small := np.maximum(sized(lin, w, h, Image.BOX), 1e-4)) - lamps - sky
+        P, N = room_points(); np.savez(npz, light=lin.astype(np.float16), P=P, N=N, **{k: np.clip(v / small, 0, 1) for k, v in (('key', key), ('sky', sky), ('room', room))})
         json.dump(want, open(meta, 'w'))
         body.hide_render = False
-        say(f'plate for shot {s} ({BW}×{BH}{", with " + ", ".join(sorted(still)) if still else ""}) in {time.time() - t:.1f}s')
+        say(f'plate for shot {s} ({BW}×{BH}{", with " + ", ".join(sorted(still)) if still else ""}) in {t1 - t:.1f}s, its light in {time.time() - t1:.1f}s')
     PLATE, ROOM, Mbi, cur_shot = None, None, None, [None]
-    def use_shot(s):   # the still camera and the plate of shot s, and its room for the shadow's rays
+    def use_shot(s):   # the still camera and the plate of shot s, and its room as each light sees it
         global PLATE, ROOM, Mbi
         if cur_shot[0] == s: return
         cur_shot[0] = s
-        place_camera(FR[SHOT_BASE[s]], BH); show_props(FR[SHOT_BASE[s]]); bpy.context.view_layer.update()
-        Mbi = np.linalg.inv(np.array(cam.matrix_world)); ROOM = room_tree(s)
-        PLATE = np.asarray(Image.open(plate_path(s)).convert('RGB'))
+        place_camera(FR[SHOT_BASE[s]], BH); bpy.context.view_layer.update(); Mbi = np.linalg.inv(np.array(cam.matrix_world)); over_plate(s)
+        z = np.load(plate_path(s)[:-4] + '.npz'); fs = frames_of(s); V = np.concatenate([skinned(f)[::50] for f in (fs[0], fs[len(fs) // 2], fs[-1])])
+        key, sky, room = light_points((V.min(0) + V.max(0)) / 2); P, N = z['P'].reshape(RH, RW, 3), z['N'].reshape(RH, RW, 3)
+        P4, N4 = (a[1::2, 1::2][:RH // 2, :RW // 2].reshape(-1, 3) for a in (P, N))
+        def table(l, P, face): c, d = seen_from(l, P); return l, c, d.astype(np.float16), face
+        ROOM = {'key': [table(l, P.reshape(-1, 3), np.uint8(1)) for l in key], 'light': z['light'].astype(np.float32), **{'share_' + k: sized(z[k], RW, RH) for k in ('key', 'sky', 'room')},
+                **{k: [table(l, P4, (np.maximum(N4 @ -l[1][:, 2], 0) * 255).astype(np.uint8)) for l in ls] for k, ls in (('sky', sky), ('room', room))}}
+        ROOM['shown'] = shown(ROOM['light'])
+        for name, parts in PARTS.items():
+            for o in parts: o['live'] = float(name not in STILL_OF[s]); o.update_tag()
+        PLATE = np.asarray(Image.open(plate_path(s)).convert('RGB'), np.float32)
     BOXDIR = os.path.join(OUT, 'box'); os.makedirs(BOXDIR, exist_ok=True)
 
     TIMES = {}
@@ -592,17 +701,20 @@ if QUICK:
         t0 = time.time()
         use_shot(SHOT[f])
         V = apply(f); t0 = lap('pose', t0)
-        x0, y0, x1, y1 = frame_box(V, f); t0 = lap('box', t0)
+        bpy.context.view_layer.update(); live = [o for name in FR[f]['props'] if name not in STILL_OF[SHOT[f]] for o in PARTS.get(name, []) if o.type == 'MESH']
+        keep = shade(V, live); path = os.path.join(BOXDIR, f'shade{f:05d}.png'); Image.fromarray((keep * 255 + .5).astype(np.uint8)).save(path, compress_level=1)
+        old = s_shade.image; s_shade.image = bpy.data.images.load(path); s_shade.image.colorspace_settings.name = 'Non-Color'   # (a new file each time: Cycles keeps one it has read)
+        if old: os.remove(old.filepath); bpy.data.images.remove(old)
+        full = PLATE + shown(ROOM['light'] * sized(keep, BW, BH)) - ROOM['shown']; (x0, y0, x1, y1), m = what_to_draw(V, live); t0 = lap('shade', t0)
         set_border(x0, y0, x1, y1)
         bp = os.path.join(BOXDIR, f'{f:05d}.png' if A.keep else f'box{A.offset}.png')   # one per worker
         render_to(bp, A.samples, .03); t0 = lap('cycles', t0)
         R_ = np.asarray(Image.open(bp).convert('RGB'), np.float32)
         h, w = R_.shape[:2]
-        if (w, h) != (x1 - x0, y1 - y0): say(f'frame {f}: the box came out {w}×{h}, not {x1 - x0}×{y1 - y0}; laid in from its corner')
-        full = PLATE.copy(); m = feather(w, h, x0, y0, x0 + w, y0 + h)
-        full[y0:y0 + h, x0:x0 + w] = full[y0:y0 + h, x0:x0 + w] * (1 - m) + R_ * m + .5
+        if (w, h) != (x1 - x0, y1 - y0): sys.exit(f'render.py: the box of frame {f} came out {w}×{h}, not {x1 - x0}×{y1 - y0}')
+        full[y0:y1, x0:x1] += (R_ - full[y0:y1, x0:x1]) * m; full = np.clip(full + .5, 0, 255).astype(np.uint8)
         lap('lay in', t0)
-        return Image.fromarray(full), w * h / (BW * BH)
+        return Image.fromarray(full), (m > .5).sum() / (BW * BH)
     def write_frame(im, f, path):
         """Frame f of the film from its still view: the page's push-in and sway."""
         t0 = time.time()
@@ -633,5 +745,7 @@ for n, g in enumerate(left):
     say(f'picture {n + 1} of {len(left)} (frame{"s" if len(g) > 1 else ""} {", ".join(map(str, g))}) in {spent[-1]:.1f}s'
         + (f', {part * 100:.0f}% of it drawn' if QUICK else '')
         + (f'; about {rest / 60:.0f} min to go' if rest >= 60 else f'; about {rest:.0f}s to go' if n + 1 < len(left) else ''))
-if QUICK and TIMES: say('time spent: ' + ', '.join(f'{k} {v:.1f}s' for k, v in TIMES.items()))
+if QUICK and TIMES:
+    if not A.keep and s_shade.image: os.remove(s_shade.image.filepath)
+    say('time spent: ' + ', '.join(f'{k} {v:.1f}s' for k, v in TIMES.items()))
 say('done')
