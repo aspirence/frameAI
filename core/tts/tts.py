@@ -1,6 +1,9 @@
 """Kokoro offline voice: python core/tts/tts.py lines.json out_dir
 lines.json = [{"id":..., "text":..., "voice":"bm_george", "speed":0.92, "lang":"en-us"}, ...]
   Defaults: voice=af_bella, speed=0.92, lang=en-us. For Chinese use "lang":"cmn" with a zf_*/zm_* voice (works offline, plain timbre).
+  For Hindi use "lang":"hi" (voice hf_alpha by default; also hf_beta, hm_omega, hm_psi), with the text in Devanagari. Kokoro's Hindi is
+  understandable but plain, and it blurs aspirated consonants and English loanwords: for a natural Hindi voice use the user's own
+  ElevenLabs account, core/tts/tts_elevenlabs.py (same lines.json; plugin/skills/frameai/voice-services.md says how to connect it).
 Writes out_dir/<id>.wav (24 kHz, leading/trailing silence trimmed) and out_dir/dur.json.
 Model: kokoro-v1.0.onnx / voices-v1.0.bin in this folder; download with sh tools/fetch.sh voice (about 350 MB).
 Path limit: the data folder of espeak-ng (which Kokoro uses to turn text into phonemes) must have a real path, after symlinks, shorter than
@@ -15,7 +18,8 @@ if len(sys.argv) < 3 or sys.argv[1] in ('-h', '--help'):
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 CJK = re.compile('[぀-ヿ㐀-鿿가-힯豈-﫿]')
-DEFAULT_VOICE = {'cmn': 'zf_xiaoxiao'}
+DEVANAGARI = re.compile('[\u0900-\u097f]')
+DEFAULT_VOICE = {'cmn': 'zf_xiaoxiao', 'hi': 'hf_alpha'}
 lines, out = json.load(open(sys.argv[1], encoding='utf-8')), sys.argv[2]
 
 # check the input first, then load the model (the model takes a few seconds)
@@ -23,6 +27,13 @@ wrong = [L['id'] for L in lines if L.get('lang', 'en-us').lower().startswith('en
 if wrong:
     sys.exit(f"tts.py: line(s) {', '.join(map(str, wrong))} contain Chinese/Japanese/Korean text but lang is English, and Kokoro would read them as noise.\n"
              f"  offline: add \"lang\": \"cmn\" and a zf_*/zm_* voice to those lines;  more natural (needs network): python core/tts/tts_zh.py {sys.argv[1]} {out}")
+# Devanagari read with any other language's rules comes out with stray syllables around every sentence (espeak-ng's language
+# switches, spoken aloud): Hindi lines must say they are Hindi
+wrong = [L['id'] for L in lines if L.get('lang', 'en-us').lower() != 'hi' and DEVANAGARI.search(L['text'])]
+if wrong:
+    sys.exit(f"tts.py: line(s) {', '.join(map(str, wrong))} are in Devanagari but lang isn't \"hi\", and Kokoro would add stray syllables around them.\n"
+             f"  offline: add \"lang\": \"hi\" to those lines (an hf_*/hm_* voice; hf_alpha by default);  a natural Hindi voice, from the\n"
+             f"  user's own ElevenLabs account: python core/tts/tts_elevenlabs.py {sys.argv[1]} {out}")
 model, voices = os.path.join(HERE, 'kokoro-v1.0.onnx'), os.path.join(HERE, 'voices-v1.0.bin')
 if not (os.path.exists(model) and os.path.exists(voices)):
     sys.exit(f'tts.py: the Kokoro model is not in {HERE}.\n  install the voice tier: sh plugin/skills/frameai/scripts/setup.sh deps voice   (from the library root; it also fetches the model, about 350 MB)')

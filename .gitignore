@@ -140,3 +140,7 @@ styles/*/demo/stills/*_v1*
 
 # isometric-picture-book: the character list its font subset step writes
 styles/isometric-picture-book/demo/tools/chars.txt
+
+# Settings with secrets (an ElevenLabs API key: core/tts/tts_elevenlabs.py), anywhere in the library: never committed
+.env
+.env.*
