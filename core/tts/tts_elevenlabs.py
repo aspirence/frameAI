@@ -106,18 +106,20 @@ def call(conf, method, path, body=None, query=None, timeout=180):
             raise Unreachable(str(getattr(e, 'reason', e)))
 
 
+def allow():
+    from voice_from_audio import setting                     # next to this file: one place for Claude's own names for the setting
+    return f'  In a Claude chat, the user allows {HOST[0]} (more in {GUIDE}):\n{setting(HOST[0])}'
+
+
 def explain(e, doing):
     """A refusal or an unreachable service, said plainly, with what to do; the exit code to use."""
     if isinstance(e, Unreachable):
         return 2, (f"tts_elevenlabs.py: couldn't reach ElevenLabs ({e}).\n"
-                   f"  On this computer: check the internet connection. In a Claude chat, the sandbox may not be allowed to reach\n"
-                   f"  {HOST[0]}: the user adds it in Claude's settings (see 'In a Claude chat' in {GUIDE}).")
+                   f"  On the user's own computer: check the internet connection.\n{allow()}")
     s, m = e.status, e.message
     if e.deny or (e.code == 403 and not s):
         return 2, (f"tts_elevenlabs.py: this computer's network doesn't let it reach {HOST[0]}"
-                   f"{' (' + e.deny + ')' if e.deny else ''}.\n"
-                   f"  In a Claude chat: Settings → Capabilities → code execution: allow network access and add {HOST[0]} to the\n"
-                   f"  allowed domains; then try again, in a new chat if this one still can't reach it. Details: {GUIDE}.")
+                   f"{' (' + e.deny + ')' if e.deny else ''}.\n{allow()}")
     if s == 'missing_permissions':
         return 1, (f"tts_elevenlabs.py: the API key isn't allowed to {doing}. In ElevenLabs → Developers → API keys, edit the key and\n"
                    f"  give it Text to Speech (and Voices: read, to list voices or use voice names). ElevenLabs said: {m}")
