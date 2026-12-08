@@ -7,8 +7,10 @@
 //          until: n takes a piece away when the nth beat begins
 //   at     when a piece lands: a number = seconds into the beat, 'v2:.5' = halfway through the spoken line v2
 // A cut-out (kind 'cut', or a route's rider) is a picture in pictures/ and its outline in assets/cuts.json: points clicked round the figure,
-// in the picture's own pixels. Old engravings and etchings suit it best; a photo works too. Use only pictures the film may use, and name them in CREDITS.
-// The length is never typed in: a beat lasts as long as its line and the reading time of its words.
+// in the picture's own pixels; "flip": true turns it round, "lo" and "hi" (0 to 1) set which greys go black and white. Old engravings and etchings suit it best; a photo works too. Use only pictures the film may use, and name them in CREDITS.
+// Anything else can be drawn here: kind 'drawn' takes paint(g, w, h, kit), and a route's rider can be { wide, paint } (pieces.js says how).
+// Hindi works everywhere words do.
+// The length is never typed in: a beat lasts as long as its line and the reading time of its words (len: seconds is for short silent loops).
 const BOMBAY = [72.84, 18.95];
 export const FILM = {
   tail: 1.1,

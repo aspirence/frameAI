@@ -1,13 +1,13 @@
 // The player: one map, one camera. It times every beat by its voice and its reading time, and draws any moment of the film.
 // ?film=other.js plays another film file; without vo/dur.json (no voice made yet) the spoken lines are timed by their length.
 import * as K from './ink.js';
-import { MAKE, X, drop, pick, Q } from './pieces.js';
+import { MAKE, X, drop, own, pick, Q } from './pieces.js';
 const { W, H, V, u, C, clamp, lerp, sstep, ease, merc, at: spot, two } = K;
 const { FILM } = await import('./' + (new URLSearchParams(location.search).get('film') || 'film.js'));
 const cv = document.getElementById('c'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
-const json = (f, or) => fetch(f).then(r => r.ok ? r.json() : or).catch(() => or), FPS = 24, snap = t => Math.ceil(t * FPS - 1e-6) / FPS, dir = FILM.vo || 'vo', B = FILM.beats;
-const [lines, durs, map, cuts] = await Promise.all([json(dir + '/lines.json', []), json(dir + '/dur.json', {}), json(FILM.map || 'assets/map.json'), json('assets/cuts.json', {}), ...['Fell', 'italic Fell', 'FellSC', 'Abril', 'Anton', 'Slab', 'Brush', '700 Courier'].map(f => document.fonts.load(f.replace(/(\S+)$/, '40px $1'), 'Aa1£'))]);
-const all = B.flatMap(b => b.put), named = new Set([...all.filter(p => p.kind === 'cut').map(p => p.name), ...all.map(p => p.rider).filter(Boolean)]); X.cuts = cuts;
+const json = (f, or) => fetch(f).then(r => r.ok ? r.json() : or).catch(() => or), FPS = 24, snap = t => Math.ceil(t * FPS - 1e-6) / FPS, dir = FILM.vo || 'vo', B = FILM.beats, HINDI = /[\u0900-\u097f]/.test(JSON.stringify(FILM));
+const [lines, durs, map, cuts] = await Promise.all([json(dir + '/lines.json', []), json(dir + '/dur.json', {}), json(FILM.map || 'assets/map.json'), json('assets/cuts.json', {}), ...['Fell', 'italic Fell', 'FellSC', 'Abril', 'Anton', 'Slab', 'Brush', '700 Courier'].map(f => document.fonts.load(f.replace(/(\S+)$/, '40px $1'), 'Aa1£' + (HINDI ? 'अ' : '')))]);
+const all = B.flatMap(b => b.put), named = new Set([...all.filter(p => p.kind === 'cut').map(p => p.name), ...all.map(p => p.rider).filter(r => typeof r === 'string')]); X.cuts = cuts;
 await Promise.all([...new Set([...named].map(n => cuts[n]?.picture).filter(Boolean))].map(async n => { X.img[n] = await K.load(`pictures/${n}.jpg`); }));
 const draw = K.chart(map, FILM.labels || []), GRAIN = g.createPattern(K.grain(), 'repeat');
 
@@ -21,11 +21,11 @@ B.forEach((b, i) => {
   b.put.forEach((o, n) => {
     if (o.kind === 'paint') { const a = cue(o.at); PAINT.push({ region: o.region, t: t0 + a, d: o.d || .6 }); EV.push({ t: t0 + a, type: 'paint', d: o.d || .6 }); return; }
     if (o.kind === 'arrow') { const a = cue(o.at); P.push({ arrow: o.pts.map(p => merc(...p)), b, t: t0 + a, d: o.d || .5, until: o.until }); EV.push({ t: t0 + a, type: 'pen', d: o.d || .5 }); return; }
-    if (o.kind === 'route') { const a = cue(o.at), c = cuts[o.rider], ship = c && K.snip(K.print(X.img[c.picture], c.outline, u(pick(o.size)) * Q), u(7) * Q); P.push({ route: K.smooth(pick(o.pts).map(p => merc(...p)), 20), ship, b, t: t0 + a, d: o.d, until: o.until }); EV.push({ t: t0 + a, type: 'sail', d: o.d }); words = Math.max(words, a + o.d + .25 + lost); return; }
+    if (o.kind === 'route') { const a = cue(o.at), c = cuts[o.rider], ship = c ? K.snip(K.print(X.img[c.picture], c.outline, u(pick(o.size)) * Q, c), u(7) * Q) : o.rider?.paint && own({ ...o.rider, size: o.size }); P.push({ route: K.smooth(pick(o.pts).map(p => merc(...p)), 20), ship, lift: o.lift ?? 95, pen: o.pen || 7, b, t: t0 + a, d: o.d, until: o.until }); EV.push({ t: t0 + a, type: 'sail', d: o.d }); words = Math.max(words, a + o.d + .25 + lost); return; }
     if (!MAKE[o.kind]) throw new Error('no piece called ' + o.kind); const m = MAKE[o.kind](o, cue), pos = pick(o.pos), w = o.on ? merc(...o.on) : [b.v.x + (pos[0] - .5) * W / b.v.s, b.v.y + (pos[1] - .5) * H / b.v.s];
     P.push({ m, b, i, n, w, until: o.until }); for (const e of m.ev) EV.push({ ...e, t: t0 + e.t }); for (const x of m.texts) if (!x.pass) words = Math.max(words, x.at + 1 / 12 + read(x.text) + lost);
   });
-  const v = VO[say.at(-1)], voice = v ? v.t + v.d + GAP + (b.hold || 0) - t0 : 0; b.len = snap(Math.max(voice + (next ? lost * .6 : FILM.tail ?? .8), words)); b.slow = Math.max(0, words - voice - lost * .6); t0 += b.len; EV.push({ t: b.t0, type: 'beat', d: b.len }); if (i) EV.push({ t: b.t0 - b.pre, type: 'fly', d: b.fly });
+  const v = VO[say.at(-1)], voice = v ? v.t + v.d + GAP + (b.hold || 0) - t0 : 0; b.len = snap(b.len ?? Math.max(voice + (next ? lost * .6 : FILM.tail ?? .8), words)); b.slow = Math.max(0, words - voice - lost * .6); t0 += b.len; EV.push({ t: b.t0, type: 'beat', d: b.len }); if (i) EV.push({ t: b.t0 - b.pre, type: 'fly', d: b.fly });
 });
 for (const p of P) { const n = pick(p.until); p.end = n ? B[n - 1]?.t0 ?? 1e9 : 1e9; }
 window.DUR = snap(t0); window.EV = EV.sort((a, b) => a.t - b.t); window.VO = VO; window.BEATS = B.map(b => ({ say: b.say, t: +b.t0.toFixed(2), len: +b.len.toFixed(2), waits: +b.slow.toFixed(2) }));
@@ -45,8 +45,8 @@ const LIGHT = K.mk(W, H), lq = LIGHT.getContext('2d'), G = lq.createRadialGradie
 
 function route(p, t, v) {   // a dashed pen line that grows, with its ship at the head
   const k = clamp((t - p.t) / p.d), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2, R = p.route, n = e * (R.length - 1), i = Math.floor(n), z = v.s / p.b.v.s, head = R[i + 1] ? [0, 1].map(j => lerp(R[i][j], R[i + 1][j], n - i)) : R.at(-1); if (t < p.t || z > 3.5) return;
-  g.save(); g.strokeStyle = C.ink; g.lineWidth = u(7) * clamp(z, .5, 1.5); g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = 1 - sstep(2, 3.5, z); g.setLineDash([u(20) * z, u(17) * z]); g.beginPath(); R.slice(0, i + 1).concat([head]).forEach((q, j) => { const [x, y] = spot(q, v); j ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.restore();
-  if (p.ship && z < 5) { const [x, y] = spot(head, v), b = two(t); g.save(); g.translate(x, y - u(95) * z); g.scale(z, z); drop(g, p.ship, t - p.t + .1, 0, Math.sin(b * 4.2) * .05); g.restore(); }
+  g.save(); g.strokeStyle = C.ink; g.lineWidth = u(p.pen) * clamp(z, .5, 1.5); g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = 1 - sstep(2, 3.5, z); g.setLineDash([u(13 + p.pen) * z, u(10 + p.pen) * z]); g.beginPath(); R.slice(0, i + 1).concat([head]).forEach((q, j) => { const [x, y] = spot(q, v); j ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.restore();
+  if (p.ship && z < 5) { const [x, y] = spot(head, v), b = two(t); g.save(); g.translate(x, y - u(p.lift) * z); g.scale(z, z); drop(g, p.ship, t - p.t + .1, 0, Math.sin(b * 4.2) * .05); g.restore(); }
 }
 function arrow(p, t, v) {   // a brush arrow from one place to another
   const k = (two(t) - p.t + 1 / 12) / p.d, z = v.s / p.b.v.s; if (k <= 0 || z > 4 || z < .3) return; const q = p.arrow.map(a => spot(a, v)), w = u(15) * z, [x, y] = q.at(-1), [a, b] = K.smooth(q).at(-9), r = Math.atan2(y - b, x - a), L = u(50) * z; K.brush(g, q, w, C.ink, { k, seed: 2, n: 14 });

@@ -4,6 +4,7 @@ export const C = { sea: '#ece5d5', land: '#fcf9f1', ink: '#1a181b', white: '#fff
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 export const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const outCubic = k => 1 - (1 - clamp(k)) ** 3, ease = k => { k = clamp(k); return k < .5 ? 8 * k ** 4 : 1 - 8 * (1 - k) ** 4; };
+const HINDI = /[\u0900-\u097f]/;   // its letters hang from one line: never spaced out
 export const two = t => Math.floor(t * 12 + 1e-4) / 12;   // paper and pen move on twos, like stop motion; the camera moves on every frame
 export const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const hash2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -52,12 +53,12 @@ export function snip(art, edge = u(9), border = C.white) {
   g.drawImage(art, p, p); return { c, s, w: art.width + 2 * edge, h: art.height + 2 * edge };
 }
 // an old print: its paper goes white and its lines black, inside the traced outline (in the picture's own pixels)
-export function print(img, outline, h, { lo = .2, hi = .8 } = {}) {
+export function print(img, outline, h, { lo = .2, hi = .8, flip } = {}) {
   const xs = outline.map(p => p[0]), ys = outline.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), k = h / (Math.max(...ys) - y0), c = mk((Math.max(...xs) - x0) * k, h), g = c.getContext('2d', { willReadFrequently: true });
   g.imageSmoothingQuality = 'high'; g.save(); path(g, outline.map(([x, y]) => [(x - x0) * k, (y - y0) * k])); g.clip(); g.drawImage(img, -x0 * k, -y0 * k, img.width * k, img.height * k); g.restore();
   const d = g.getImageData(0, 0, c.width, c.height), p = d.data, [a, b] = [hex(C.ink), hex(C.white)];
   for (let i = 0; i < p.length; i += 4) { const v = sstep(lo, hi, p[i] / 255); for (let j = 0; j < 3; j++) p[i + j] = lerp(a[j], b[j], v); }
-  g.putImageData(d, 0, 0); return c;
+  g.putImageData(d, 0, 0); if (!flip) return c; const m = mk(c.width, c.height), q = m.getContext('2d'); q.scale(-1, 1); q.drawImage(c, -c.width, 0); return m;
 }
 
 // —— the engraved map ——  view = { x, y: the map point in the middle of the frame (degrees, Mercator), s: pixels per degree }
@@ -87,8 +88,8 @@ export function chart(json, labels) {
     g.restore(); world(g); g.strokeStyle = C.ink; g.lineWidth = u(3.2) / s; g.stroke(lod); g.setTransform(1, 0, 0, 1, 0, 0);
     for (const [w, lon, lat, size, sp, turn, how, last] of labels) {
       if (last && beat > last) continue; const px = size * s, a = sstep(u(17), u(25), px) * (1 - sstep(u(74), u(108), px)); if (a < .02) continue; const [x, y] = at(merc(lon, lat), v); if (x < -W * .5 || x > W * 1.5 || y < -H * .3 || y > H * 1.3) continue;
-      g.save(); g.translate(x, y); g.rotate(turn || 0); const side = sp < 0 ? -.5 : .5; g.globalAlpha = a * (how === 's' ? .72 : .9); g.font = how === 's' ? `italic ${px}px Fell` : how === 'c' ? `${px}px Fell` : `${px}px FellSC`; g.letterSpacing = px * Math.max(0, sp || 0) + 'px'; g.textAlign = how === 'c' ? (sp < 0 ? 'right' : 'left') : 'center'; g.textBaseline = 'middle'; g.lineWidth = px * .3; g.strokeStyle = how === 's' ? C.sea : C.land; g.fillStyle = C.ink;
-      if (how === 'c') { g.beginPath(); g.arc(0, 0, u(6), 0, 7); g.fill(); g.strokeText(w, px * side, 0); g.fillText(w, px * side, 0); } else { g.strokeText(w, px * (sp || 0) / 2, 0); g.fillText(w, px * (sp || 0) / 2, 0); } g.restore();
+      g.save(); g.translate(x, y); g.rotate(turn || 0); const side = sp < 0 ? -.5 : .5; g.globalAlpha = a * (how === 's' ? .72 : .9); g.font = how === 's' ? `italic ${px}px Fell` : how === 'c' ? `${px}px Fell` : `${px}px FellSC`; const gap = HINDI.test(w) ? 0 : px * Math.max(0, sp || 0); g.letterSpacing = gap + 'px'; g.textAlign = how === 'c' ? (sp < 0 ? 'right' : 'left') : 'center'; g.textBaseline = 'middle'; g.lineWidth = px * .3; g.strokeStyle = how === 's' ? C.sea : C.land; g.fillStyle = C.ink;
+      if (how === 'c') { g.beginPath(); g.arc(0, 0, u(6), 0, 7); g.fill(); g.strokeText(w, px * side, 0); g.fillText(w, px * side, 0); } else { g.strokeText(w, gap / 2, 0); g.fillText(w, gap / 2, 0); } g.restore();
     }
     g.restore();
   };

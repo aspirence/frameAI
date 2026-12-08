@@ -4,6 +4,7 @@ import * as K from './ink.js';
 const { u, C, V, mk, clamp, lerp, two, hash, noise1, outCubic, snip } = K, M = mk(8, 8).getContext('2d');
 export const X = { img: {}, cuts: {} };   // main.js fills it before any piece is made
 const Q = 1.35, pick = v => v && typeof v === 'object' && !Array.isArray(v) ? v[V ? 'tall' : 'wide'] : v;   // Q: pieces are drawn larger than shown, so the camera can push in
+const parts = s => [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(s)].map(p => p.segment).filter(c => c.trim());   // a Hindi letter keeps its vowel signs
 const width = (s, font) => { M.font = font; return M.measureText(s).width; };
 
 // a piece dropped on the map: it falls the last bit of the way, overshoots a hair and settles
@@ -17,13 +18,17 @@ const scrap = (g, w, h, seed, fill, amp = u(5)) => { const j = i => (hash(seed *
 const still = (p, o, at, extra = {}) => ({ w: p.w / Q, h: p.h / Q, draw: (g, t) => drop(g, p, t, at, o.turn || 0), ev: [{ t: at, type: 'land', v: extra.v || 1 }], texts: [], ...extra });
 const hatch = (g, x0, y0, x1, y1, gap, slant = .5) => { g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip(); g.beginPath(); for (let x = x0 - (y1 - y0) * slant; x < x1; x += gap) { g.moveTo(x, y1); g.lineTo(x + (y1 - y0) * slant, y0); } g.stroke(); g.restore(); };
 
+export const own = o => { const h = u(pick(o.size)); return snip(art(h * o.wide, h, (g, w, h) => o.paint(g, w, h, { u, C, hatch, path: K.path })), u(8) * Q); };
+
 export const MAKE = {
   // a picture cut out along its traced outline (assets/cuts.json)
-  cut(o, cue) { const c = X.cuts[o.name]; if (!c) throw new Error('no outline called ' + o.name + ' in assets/cuts.json'); const h = u(pick(o.size)) * Q; return still(snip(K.print(X.img[c.picture], c.outline, h), u(9) * Q), o, cue(o.at), { v: 1.5 }); },
+  cut(o, cue) { const c = X.cuts[o.name]; if (!c) throw new Error('no outline called ' + o.name + ' in assets/cuts.json'); const h = u(pick(o.size)) * Q; return still(snip(K.print(X.img[c.picture], c.outline, h, c), u(9) * Q), o, cue(o.at), { v: 1.5 }); },
+  // something the film draws itself: paint(g, w, h, { u, C, hatch, path }) in film.js; size = its height, wide = its width for a height of 1
+  drawn(o, cue) { return still(own(o), o, cue(o.at), { v: o.v || 1.3 }); },
   // a word in letters cut from different papers, one after another
   letters(o, cue) {
-    const z = u(pick(o.size)), at = cue(o.at), gap = o.gap ?? .07, F = [['Abril', .98], ['Anton', 1], ['Slab', .84], ['Anton', 1], ['Abril', 1], ['Slab', .86]], P = [[C.white, C.ink], [C.ink, C.white], [C.yellow, C.ink], [C.white, C.ink], [C.grey, C.ink], [C.ink, C.yellow]]; let x = 0;
-    const L = [...o.text].map((ch, i) => { const k = i + o.text.length + ch.charCodeAt(0), [f, m] = F[k % F.length], [bg, fg] = o.hit ? [[C.white, C.ink], [C.ink, C.white]][i % 2] : P[(i * 5 + o.text.length) % P.length], s = z * m, font = `${s}px ${f}`, w = width(ch, font) + z * .26, h = z * (1.12 + hash(k) * .12); const c = art(w, h, g => { scrap(g, w, h, k, bg, z * .03); g.font = font; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const b = g.measureText(ch); g.fillText(ch, w / 2, h / 2 + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2); }); const l = { p: snip(c, u(1), bg), x: x + w / 2, y: (hash(k * 1.7) - .5) * z * .12, turn: (hash(k * 2.3) - .5) * .13, at: at + i * gap }; x += w - z * .035; return l; });
+    const z = u(pick(o.size)), at = cue(o.at), gap = o.gap ?? .07, F = [['Abril', .98], ['Anton', 1], ['Slab', .84], ['Anton', 1], ['Abril', 1], ['Slab', .86]], P = [[C.white, C.ink], [C.ink, C.white], [C.yellow, C.ink], [C.white, C.ink], [C.grey, C.ink], [C.ink, C.yellow]], spaced = new Set(o.text.split(/\s+/).reduce((a, s) => [...a, a.at(-1) + parts(s).length], [0]).slice(1)); let x = 0;
+    const L = parts(o.text).map((ch, i) => { if (spaced.has(i)) x += z * .14; const k = i + o.text.length + ch.charCodeAt(0), [f, m] = F[k % F.length], [bg, fg] = o.hit ? [[C.white, C.ink], [C.ink, C.white]][i % 2] : P[(i * 5 + o.text.length) % P.length], s = z * m, font = `${s}px ${f}`, w = width(ch, font) + z * .26, ink = M.measureText(ch), h = Math.max(z * (1.12 + hash(k) * .12), ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent + z * .3); const c = art(w, h, g => { scrap(g, w, h, k, bg, z * .03); g.font = font; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const b = g.measureText(ch); g.fillText(ch, w / 2, h / 2 + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2); }); const l = { p: snip(c, u(1), bg), x: x + w / 2, y: (hash(k * 1.7) - .5) * z * .12, turn: (hash(k * 2.3) - .5) * .13, at: at + i * gap }; x += w - z * .035; return l; });
     return { w: x, h: z * 1.25, draw: (g, t) => { for (const l of L) { g.save(); g.translate(l.x - x / 2, l.y); drop(g, l.p, t, l.at, l.turn); g.restore(); } }, ev: L.map((l, i) => ({ t: l.at, type: o.hit && i === L.length - 1 ? 'hit' : 'land', v: .7 })), texts: [{ text: o.text, at: L.at(-1).at }] };
   },
   // a strip of yellow paper with typewriter letters
