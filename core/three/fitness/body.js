@@ -33,49 +33,56 @@ const CLOTHES = {
   male: { top: null, shorts: { to: .45, waist: .07 } },       // shorts to mid-thigh, the quads bare below them
 };
 
+/** The person's skin tones: what the skin picture's colours are multiplied by. */
+export const TONES = { light: [1.75, 2.05, 2.35], medium: [1, 1, 1], dark: [.46, .4, .37] };
+
 function skinMaterial(o) {
   const u = {
     uGlow: { value: .3 }, uFiber: { value: .45 }, uFibStep: { value: .007 }, uCavity: { value: .32 },
     uGlowOver: { value: o.glowOver ?? 0 },   // 1: the muscles show through the clothes (an anatomy chart; loadBody's glowOver)
     uCloth: { value: new THREE.Color(o.cloth || '#f07a1c') }, uClothRough: { value: .78 },
     // the body's landmarks for the clothing (set by loadBody): bust height, collarbones, knees, hips; the waist (root),
-    // the shorts' leg (share of the thigh left bare), their waistband and the shoulder joints' x; then 1 for a bra,
-    // 1 for shorts
+    // the shorts' leg (share of the thigh left bare), their waistband and the shoulder joints' x; then 1 for a bra or 2
+    // for a tank top, 1 for shorts
+    uReal: { value: o.person ? 1 : 0 },      // 1: the person's own colour at each point (_skin), times uTone
+    uTone: { value: new THREE.Vector3(...(TONES[o.skinTone] || TONES.medium)) },
     uLandA: { value: new THREE.Vector4() }, uLandB: { value: new THREE.Vector4() }, uWear: { value: new THREE.Vector2() },
   };
   const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(o.skin || '#a9afb6'), roughness: .5, metalness: 0, clearcoat: .18, clearcoatRoughness: .55 });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 aGlow; attribute float aGlowI; attribute float aOffArm; attribute float aFib; attribute float _cavity; attribute vec3 aRestN;\nout vec4 vGlow; out float vGlowI; out float vOffArm; out float vFib; out float vCav; out vec3 vRest; out vec3 vRestN;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = aGlow; vGlowI = aGlowI; vOffArm = aOffArm; vFib = aFib; vCav = _cavity; vRest = position; vRestN = aRestN;');
+      .replace('#include <common>', '#include <common>\nattribute vec4 aGlow; attribute float aGlowI; attribute float aOffArm; attribute float aFib; attribute float _cavity; attribute vec3 aRestN; attribute vec4 _skin; out vec3 vSkin;\nout vec4 vGlow; out float vGlowI; out float vOffArm; out float vFib; out float vCav; out vec3 vRest; out vec3 vRestN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin = _skin.rgb; vGlow = aGlow; vGlowI = aGlowI; vOffArm = aOffArm; vFib = aFib; vCav = _cavity; vRest = position; vRestN = aRestN;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
         in vec4 vGlow; in float vGlowI; in float vOffArm; in float vFib; in float vCav; in vec3 vRest; in vec3 vRestN;
         uniform float uGlow; uniform float uGlowOver; uniform float uFiber; uniform float uFibStep; uniform vec3 uCloth; uniform float uClothRough; uniform float uCavity;
+        in vec3 vSkin; uniform float uReal; uniform vec3 uTone;
         uniform vec4 uLandA; uniform vec4 uLandB; uniform vec2 uWear;
         // the clothing as a signed distance (metres, > 0 inside) on the rest pose, so hems run smooth however big the
-        // mesh's triangles are. The shorts keep off the hands hanging beside them (vOffArm < 0 on the arms); the top
-        // stops short of the shoulder joints
+        // mesh's triangles are. They keep off the arms and the hands hanging beside them (vOffArm < 0 there)
+        float hole(vec2 q, vec2 r, float e) {   // how far q lies outside a rounded hole (half-sizes r) that runs on past q's axes
+          q = max(q, 0.); float k = pow(pow(q.x / r.x, e) + pow(q.y / r.y, e), 1. / e);
+          return length(q) < 1e-5 ? -min(r.x, r.y) : length(q) * (1. - 1. / k);
+        }
         float clothAt(vec3 p, vec3 n) {
           float nip = uLandA.x, clavY = uLandA.y, kneeY = uLandA.z, hipY = uLandA.w, ax = abs(p.x), d = -.02;
-          float inTorso = uLandB.w - .012 - ax;
           if (uWear.y > .5) {
             // the leg's hem curves: higher on the outside of the thigh, lower behind, under the glutes
             vec3 nn = normalize(n); float out_ = nn.x * sign(p.x);
-            float hem = kneeY + uLandB.y * (hipY - kneeY) + .035 * smoothstep(.1, .9, out_) - .012 * smoothstep(.2, .8, -nn.z);
+            float hem = kneeY + uLandB.y * (hipY - kneeY) + .026 * smoothstep(-.7, 1.1, out_) - .012 * smoothstep(.2, .8, -nn.z);
             float waist = uLandB.x + uLandB.z - .022 * smoothstep(.2, .8, nn.z) * (1. - smoothstep(.03, .14, ax));   // dips in front
             d = max(d, min(min(p.y - hem, waist - p.y), vOffArm));
           }
           if (uWear.x > .5) {
-            // the top edge: straight across the back; in front a scoop, lowest between the breasts, highest where
-            // the straps start, then down again under the arms (fr: 1 in front, 0 behind)
-            float fr = smoothstep(-.45, .05, normalize(n).z);
-            float top = nip + .03 + fr * (.012 + .052 * smoothstep(.0, .085, ax) * (1. - .75 * smoothstep(.095, .15, ax)));
-            d = max(d, min(min(p.y - (nip - .066), top - p.y), inTorso));
-            // the straps: wide, up from the cups and in towards the neck, over the shoulders, down to the band behind
-            float sx = .088 - .018 * smoothstep(nip, clavY + .04, p.y);
-            d = max(d, min(min(.017 - abs(ax - sx), p.y - (top - .01)), min(clavY + .115 - p.y, inTorso)));
+            // a top: what lies between its neckline and its armholes, two rounded holes that leave a strap over the
+            // shoulder between them, down to its hem (the band under the bust, or a tank top's hip)
+            float s = uLandB.w, fr = smoothstep(-.35, .25, normalize(n).z), yS = clavY + .05;
+            float neck = hole(vec2(ax, yS - p.y), vec2(.5 * s, yS - mix(clavY - .05, nip + .052, fr)), 2.6);
+            float arm = hole(vec2(s + .035 - ax, yS - p.y), vec2(.035 + .2 * s, yS - nip - .012), 2.4);
+            float hem = uWear.x > 1.5 ? uLandB.x + .02 : nip - .066;
+            d = max(d, min(min(min(neck, arm), p.y - hem), min(vOffArm, clavY + .115 - p.y)));
           }
           return d;
         }`)
@@ -91,6 +98,7 @@ function skinMaterial(o) {
         float fib = mix(.5, .5 + .5 * sin(ph * 6.2832), 1. - smoothstep(.25, .6, fwidth(ph)));
         // the muscle drawn as on an anatomy chart: its colour, striped darker along the fibres
         vec3 hc = vGlow.rgb * (1. - uFiber * (1. - fib));
+        if (uReal > .5) { diffuseColor.rgb = pow(max(vSkin, 0.), vec3(2.2)) * uTone; hc = mix(diffuseColor.rgb, hc * clamp(dot(diffuseColor.rgb / uTone, vec3(.2126, .7152, .0722)) * 4.5, .35, 1.3), .85); }
         diffuseColor.rgb = mix(mix(diffuseColor.rgb, uCloth, cloth), hc, hw);
         // the grooves between muscles a shade darker, the bulges lighter (fabric smooths over them)
         diffuseColor.rgb *= 1. - uCavity * clamp(vCav, -.6, 1.) * (1. - .75 * cloth);`)
@@ -104,18 +112,21 @@ function skinMaterial(o) {
 
 /**
  * Loads a body. Options: sex 'female' | 'male'; skin, cloth, highlight (colours); definition (how deeply the lines
- * between muscles are carved: 0 smooth, 1 as built, 2 a fitness model's, 3 shredded); top 'bra' | null and shorts
+ * between muscles are carved: 0 smooth, 1 as built, 2 a fitness model's, 3 shredded); top 'bra' | 'tank' | null and shorts
  * { to: share of the thigh left bare above the knee, waist: how far above the hips the waistband sits }, both
- * defaulting to CLOTHES; url (another GLB built by make_bodies.py, e.g. a build with more muscle).
+ * defaulting to CLOTHES; person (the folder of a real-looking person made by make_people.py --skin, such as './assets/man/':
+ * their own skin, face and shoes; skinTone 'light' | 'medium' | 'dark'); url (another GLB built by make_bodies.py, e.g. a build with more muscle).
  */
 export async function loadBody(o = {}) {
   const sex = o.sex === 'male' ? 'male' : 'female';
-  const gltf = await new GLTFLoader().loadAsync(o.url || `/core/assets/fitness/${sex}.glb`);
+  if (o.person) o = { cloth: '#1b1c20', ...o, skinTone: TONES[o.skinTone] ? o.skinTone : 'medium' };
+  const gltf = await new GLTFLoader().loadAsync(o.url || (o.person ? o.person + 'body.glb' : `/core/assets/fitness/${sex}.glb`));
   const mesh = gltf.scene.getObjectByProperty('type', 'SkinnedMesh');
   const geo = mesh.geometry; geo.computeVertexNormals();
   // (the smooth surface's normals are kept as aRestN: the clothing's hems and the muscles' regions are measured on
   // them, so a groove never puts a kink in a hem)
   geo.setAttribute('aRestN', geo.attributes.normal.clone());
+  if (!geo.attributes._skin) geo.setAttribute('_skin', new THREE.BufferAttribute(new Uint8Array(geo.attributes.position.count * 4), 4, true));
   if (!geo.attributes._cavity) geo.setAttribute('_cavity', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count), 1));   // an older GLB
   const bones = Object.fromEntries(mesh.skeleton.bones.map(b => [b.name, b]));
   const root = new THREE.Group(); root.add(gltf.scene);
@@ -154,20 +165,24 @@ export async function loadBody(o = {}) {
   // the clothing's signed distance (> 0 inside), as the shader's clothAt works it out: keep the two in step. With `out`,
   // also how far in from a band's edge the point is (out.band: the shorts' waistband, the bra's underband; 1 elsewhere),
   // which Blender draws the bands from
+  const hole = (x, y, rx, ry, e) => {
+    x = Math.max(x, 0); y = Math.max(y, 0); const l = Math.hypot(x, y);
+    return l < 1e-5 ? -Math.min(rx, ry) : l * (1 - 1 / ((x / rx) ** e + (y / ry) ** e) ** (1 / e));
+  };
   const clothAt = (q, m, offArm, out) => {
-    const ax = Math.abs(q.x), inTorso = shoulderX - .012 - ax; let d = -.02, band = 1;
+    const ax = Math.abs(q.x); let d = -.02, band = 1;
     if (cl.shorts) {
-      const hem = kneeY + cl.shorts.to * (hipY - kneeY) + .035 * smooth(.1, .9, m.x * (Math.sign(q.x) || 1)) - .012 * smooth(.2, .8, -m.z);
+      const hem = kneeY + cl.shorts.to * (hipY - kneeY) + .026 * smooth(-.7, 1.1, m.x * (Math.sign(q.x) || 1)) - .012 * smooth(.2, .8, -m.z);
       const waist = rootY + cl.shorts.waist - .022 * smooth(.2, .8, m.z) * (1 - smooth(.03, .14, ax));   // dips in front
       const ds = Math.min(q.y - hem, waist - q.y, offArm);
       d = Math.max(d, ds); if (ds > 0) band = Math.min(band, waist - q.y);
     }
-    if (cl.top === 'bra') {
-      const fr = smooth(-.45, .05, m.z), top = nip + .03 + fr * (.012 + .052 * smooth(0, .085, ax) * (1 - .75 * smooth(.095, .15, ax)));
-      const db = Math.min(q.y - (nip - .066), top - q.y, inTorso);
-      d = Math.max(d, db); if (db > 0) band = Math.min(band, q.y - (nip - .066));
-      const sx = .088 - .018 * smooth(nip, clavY + .04, q.y);
-      d = Math.max(d, Math.min(.017 - Math.abs(ax - sx), q.y - (top - .01), clavY + .115 - q.y, inTorso));
+    if (cl.top) {
+      const fr = smooth(-.35, .25, m.z), yS = clavY + .05, s = shoulderX, hem = cl.top === 'tank' ? rootY + .02 : nip - .066;
+      const neck = hole(ax, yS - q.y, .5 * s, yS - (clavY - .05 + fr * (nip + .052 - clavY + .05)), 2.6);
+      const arm = hole(s + .035 - ax, yS - q.y, .035 + .2 * s, yS - nip - .012, 2.4);
+      const db = Math.min(neck, arm, q.y - hem, offArm, clavY + .115 - q.y);
+      d = Math.max(d, db); if (db > 0) band = Math.min(band, q.y - hem);
     }
     if (out) out.band = band;
     return d;
@@ -315,7 +330,7 @@ export async function loadBody(o = {}) {
   for (let i = 0; i < N; i++) { p.fromBufferAttribute(pos, i); n.fromBufferAttribute(nor, i); clothD[i] = clothAt(p, n, aOffArm[i], cb); clothBand[i] = cb.band; }
   skin.userData.uLandA.value.set(nip, clavY, kneeY, hipY);
   skin.userData.uLandB.value.set(rootY, cl.shorts ? cl.shorts.to : 0, cl.shorts ? cl.shorts.waist : 0, shoulderX);
-  skin.userData.uWear.value.set(cl.top === 'bra' ? 1 : 0, cl.shorts ? 1 : 0);
+  skin.userData.uWear.value.set(cl.top === 'tank' ? 2 : cl.top ? 1 : 0, cl.shorts ? 1 : 0);
   geo.setAttribute('aFib', new THREE.BufferAttribute(aFib, 1));
   const glow = new Float32Array(N * 4), aGlow = new THREE.BufferAttribute(glow, 4), glowI = new Float32Array(N), aGlowI = new THREE.BufferAttribute(glowI, 1);
   geo.setAttribute('aGlow', aGlow); geo.setAttribute('aGlowI', aGlowI);
@@ -381,6 +396,14 @@ export async function loadBody(o = {}) {
     bone.parent.getWorldQuaternion(pw); root.getWorldQuaternion(tmpQ);
     bone.quaternion.copy(pw.invert().multiply(tmpQ).multiply(W));
   }
+  // a body with helper bones (make_people.py helpers) bends and turns without pinching: the half-way bones turn half as
+  // far as their limb, and the upper arm only swings, its turn taken up along its length
+  const halves = []; for (const L of ['L', 'R']) for (const k of ['upperarm', 'lowerarm', 'upperleg', 'lowerleg']) if (bones[`${k}H_${L}`]) halves.push([bones[`${k}H_${L}`], bones[`${k}01_${L}`], k === 'lowerarm' && bones['upperarmT_' + L]]);
+  function untwist(L) {
+    const up = bones['upperarm01_' + L], q = up.quaternion, d = dir('upperarm01_' + L, 'lowerarm01_' + L), k = q.x * d.x + q.y * d.y + q.z * d.z;
+    const tw = new THREE.Quaternion(d.x * k, d.y * k, d.z * k, q.w); if (tw.lengthSq() < 1e-9) return; tw.normalize(); if (tw.w < 0) tw.set(-tw.x, -tw.y, -tw.z, -tw.w);
+    q.multiply(tw.clone().invert()); bones['upperarmT_' + L].quaternion.copy(tw); bones['upperarmM_' + L].quaternion.copy(I).slerp(tw, .5);
+  }
   // palms flat and facing down, fingers ahead (pose.hands = 'floor'): the hand's frame as mannequin.js's angles see it
   const FLAT = {};
   for (const [s, L] of [[1, 'L'], [-1, 'R']])
@@ -434,7 +457,7 @@ export async function loadBody(o = {}) {
     // shoulder height, 28° overhead): without it the skin between the back and a raised arm stretches flat
     for (const [s, L] of [[1, 'L'], [-1, 'R']]) if (bones['clavicle_' + L]) {
       const [f = 0, ab = 0] = p['shoulder' + L] || [], elev = Math.acos(Math.cos(ab * D) * Math.cos(Math.min(f, 176) * D)) / D;
-      const lift = Math.min(28, Math.max(0, (elev - 60) * .3));
+      const lift = Math.min(28, Math.max(0, (elev - 60) * .3)) - (bones['upperarmT_' + L] ? Math.max(0, 45 - elev) * .2 : 0);
       bones['clavicle_' + L].quaternion.setFromAxisAngle(Z1, s * ((p.shrug ?? 0) + lift) * D);
     }
     const freeFeet = p.feet ? p.feet === 'free' : !!p.support;
@@ -444,6 +467,7 @@ export async function loadBody(o = {}) {
       const [wf = 0, wt = 0, wd = 0] = p['wrist' + L] || [];
       const Ww = p.hands === 'floor' ? FLAT[L].clone() : We.clone().multiply(qE(-wf, s * wt, s * wd));
       setWorld(bones['upperarm01_' + L], Ws.clone().multiply(Cinv['upperarm01_' + L]));
+      if (bones['upperarmT_' + L]) untwist(L);
       setWorld(bones['lowerarm01_' + L], We.clone().multiply(Cinv['lowerarm01_' + L]));
       // the forearm turns along its length, most of it near the wrist, so the wrist itself never twists hard
       const foreAxis = new THREE.Vector3(0, -1, 0).applyQuaternion(C['lowerarm01_' + L]);
@@ -458,6 +482,7 @@ export async function loadBody(o = {}) {
       const toes = p['ankle' + L] || 0, up = new THREE.Quaternion().setFromAxisAngle(X1, -toes * D);
       setWorld(bones['foot_' + L], freeFeet ? Wsh.multiply(up) : up);
     }
+    for (const [h, kid, t] of halves) h.quaternion.copy(I).slerp(t ? t.quaternion.clone().invert().multiply(kid.quaternion) : kid.quaternion, .5);
     setGrip(p.grip ?? 1);
     root.updateMatrixWorld(true);
   }
@@ -473,8 +498,8 @@ export async function loadBody(o = {}) {
   //   pin: where a place's middle stays, in the figure's own frame ([x, z]; null leaves one free): planted hands and feet
   //     don't slide through a rep. 'start' keeps it where the move's first pose (support.start) has it.
   //   free: the angles setPose may change to make all that true, as little as it can: pitch (the hips' lean), roll, turn,
-  //     chest, hip, knee, shoulder, elbow, abduct (both sides), or one side (hipL, kneeR, shoulderL, …).
-  const DOF = { pitch: [['hips', 0]], turn: [['hips', 1]], roll: [['hips', 2]], chest: [['chest', 0]],
+  //     chest, neck, hip, knee, shoulder, elbow, abduct (both sides), or one side (hipL, kneeR, shoulderL, …).
+  const DOF = { pitch: [['hips', 0]], turn: [['hips', 1]], roll: [['hips', 2]], chest: [['chest', 0]], neck: [['neck', 0]],
     hip: [['hipL', 0], ['hipR', 0]], knee: [['kneeL'], ['kneeR']], shoulder: [['shoulderL', 0], ['shoulderR', 0]],
     elbow: [['elbowL'], ['elbowR']], abduct: [['hipL', 1], ['hipR', 1]] };
   for (const L of ['L', 'R']) Object.assign(DOF, { ['hip' + L]: [['hip' + L, 0]], ['knee' + L]: [['knee' + L]], ['shoulder' + L]: [['shoulder' + L, 0]], ['elbow' + L]: [['elbow' + L]] });

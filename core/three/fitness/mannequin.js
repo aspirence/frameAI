@@ -1,7 +1,7 @@
 // A training mannequin built entirely in code: a smooth, faceless figure (female or male) made of sculpted
 // tubes with muscle contours, jointed like a skeleton so it can be posed, and a shader that lights up any
 // muscle group in any colour (a working muscle in orange-red, a fault in red, the fix in green).
-// Used by the Workout Style and Form Check styles; see their STYLE.md.
+// Used by the Workout Video Style and Form Check styles; see their STYLE.md.
 //
 //   const m = makeMannequin({ sex: 'female', skin: '#a9afb6', cloth: '#f07a1c' });
 //   scene.add(m.root);

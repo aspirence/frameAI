@@ -7,9 +7,12 @@
 #    it in .frameai-tools/blender; BLENDER_PY overrides): every frame, the quick way unless --full (render.py says what that is)
 # 3. ffmpeg: the overlay laid over the frames → <video.mp4>, with no sound (core/render/mux.sh adds it)
 # Quality: draft (fast, a little soft), good (the default), best (slow; for a graphics card, with --full).
-# Workers: Blender processes drawing frames side by side, sharing the CPU's cores (default 2 with 4 cores or more, else 1;
-# 1 with --full): parts of each frame use one core only, so two at once get more done.
-# Without a graphics card it takes a while: render.py prints each frame's time and how long the rest will take. Run it
+# Workers: Blender processes drawing frames side by side, sharing the CPU's cores: parts of each frame use one core only, so
+# several at once get more done. By default one to two cores: on Linux up to 4, with 2.5 GB of memory for each; elsewhere up
+# to 2 (there they also share the graphics card); 1 with --full.
+# A pose that comes round again in a shot (the way down, the next rep) uses the same picture, so about half of the film's
+# frames are drawn, or a quarter when each exercise is one shot (FILM.cuts 1).
+# Without a graphics card it takes a while: render.py prints each picture's time and how long the rest will take. Run it
 # again after a stop and it carries on where it was (frames already drawn for the same export are kept). In a Claude chat,
 # start it in the background and read its log:  nohup sh core/three/fitness/blender/render.sh … > blender.log 2>&1 &
 set -e
@@ -33,9 +36,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 case "$QUALITY" in
-  draft) Q="--samples 6 --plate-samples 64 --bounces 2" ;;
-  good) Q="--samples 10 --plate-samples 128 --bounces 2" ;;
-  best) Q="--samples 32 --plate-samples 256 --bounces 4" ;;
+  draft) Q="--samples 5 --plate-samples 12 --bounces 2" ;;
+  good) Q="--samples 8 --plate-samples 24 --bounces 2" ;;
+  best) Q="--samples 32 --plate-samples 128 --bounces 4" ;;
   *) die "--quality is draft, good or best, not '$QUALITY'" ;;
 esac
 WORK=${WORK:-"$DEMO/out/blender"}
@@ -52,12 +55,16 @@ echo "== 1/3 the film, from its page → $WORK"
 node core/three/fitness/blender/export.mjs "$DEMO" --size "$SIZE" --fps "$FPS" --out "$WORK"
 
 # frames drawn for an earlier export (the film changed since) are thrown away; the same export keeps them
-SUM=$(cat "$WORK/scene.json" "$WORK/body.json" "$WORK/frames.json" "$WORK/bones.bin" | cksum | cut -d' ' -f1)-$QUALITY$FULL
+SUM=$(cat "$WORK"/scene.* "$WORK/body.json" "$WORK"/body/*.bin "$WORK/frames.json" "$WORK/bones.bin" $([ ! -d "$WORK/person" ] || echo "$WORK/person/person.npz" "$WORK/person/skin.jpg") | cksum | cut -d' ' -f1)-$QUALITY$FULL
 mkdir -p "$WORK/frames"
 if [ "$(cat "$WORK/frames/.export" 2>/dev/null)" != "$SUM" ]; then rm -f "$WORK"/frames/[0-9]*.png; echo "$SUM" > "$WORK/frames/.export"; fi
 
 CORES=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)
-if [ -z "$WORKERS" ]; then if [ -z "$FULL" ] && [ "$CORES" -ge 4 ]; then WORKERS=2; else WORKERS=1; fi; fi
+if [ -z "$WORKERS" ]; then
+  MOST=$(awk '/^MemAvailable/ { n = int($2 / 2.5e6); print (n > 4 ? 4 : n) }' /proc/meminfo 2>/dev/null || true); MOST=${MOST:-2}
+  WORKERS=$((CORES / 2)); [ "$WORKERS" -le "$MOST" ] || WORKERS=$MOST
+  [ "$WORKERS" -ge 1 ] && [ -z "$FULL" ] || WORKERS=1
+fi
 case "$WORKERS" in ''|*[!0-9]*|0) die "--workers is a number from 1, not '$WORKERS'" ;; esac
 THREADS=$((CORES / WORKERS)); [ "$THREADS" -ge 1 ] || THREADS=1
 echo "== 2/3 the frames, with Blender's Cycles ($QUALITY${FULL:+, whole frames}; $WORKERS worker(s) × $THREADS threads)"

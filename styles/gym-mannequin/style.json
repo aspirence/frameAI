@@ -1,9 +1,10 @@
 {
  "slug": "gym-mannequin",
  "num": "100",
- "en": "Workout Style",
- "cn": "健身训练风格",
+ "en": "Workout Video Style",
+ "cn": "健身训练视频风格",
  "aka": [
+  "Workout Style",
   "Gym Mannequin",
   "3D Anatomy Workout",
   "Muscle Map Mannequin",
@@ -13,8 +14,8 @@
  "category_cn": "立体微缩",
  "film": "Chest day",
  "film_cn": "胸部训练日",
- "line": "A grey anatomical mannequin works through a workout picked from an exercise library for the body part you name, each exercise at its own bench or machine, then in close-up as the muscles it trains light up; a man or a woman, in a light studio or a dark gym.",
- "line_cn": "一个灰色人体模型完成一组训练：按你说的身体部位从动作库里挑选动作，每个动作在各自的器械上做，再切到特写，练到的肌肉随之亮起；可选男或女，明亮影棚或昏暗健身房。",
+ "line": "A real-looking, muscular man (or a grey anatomical mannequin) works through a workout picked from an exercise library for the body part you name, each exercise at its own bench or machine, then in close-up as the muscles it trains light up; in a light studio or a dark gym, with the mannequin as a man or a woman.",
+ "line_cn": "一位逼真的肌肉男（或灰色人体模型）完成一组训练：按你说的身体部位从动作库里挑选动作，每个动作在各自的器械上做，再切到特写，练到的肌肉随之亮起；明亮影棚或昏暗健身房可选，人体模型可选男或女。",
  "uses": [
   "Fitness-app and workout-plan ads",
   "Exercise how-tos for Reels, Shorts and TikTok",

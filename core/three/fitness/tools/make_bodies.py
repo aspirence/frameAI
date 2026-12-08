@@ -419,7 +419,7 @@ def cavity(P, Q, sigma=.012, depth=.0025):
 # ———————————————————————— GLB ————————————————————————
 def write_glb(path, P, tris, joints, weights, names, parents, heads, attrs={}):
     """attrs: extra per-vertex values by attribute name (GLTFLoader gives them lowercased): name → array, stored as
-    floats, or (array, 'i8') as bytes for values -1..1."""
+    floats, or (array, 'i8') as bytes for values -1..1, or (n×3 array, 'rgb') for colours 0..1."""
     blob = bytearray(); views, accs = [], []
 
     def add(arr, ctype, typ, target=None, normalized=False, minmax=False):
@@ -435,7 +435,8 @@ def write_glb(path, P, tris, joints, weights, names, parents, heads, attrs={}):
     wgt = add(weights.astype(np.uint16), 5123, 'VEC4', 34962, normalized=True)
     extra = {}
     for name, a in attrs.items():
-        if isinstance(a, tuple): extra[name] = add(np.round(np.clip(a[0], -1, 1) * 127).astype(np.int8), 5120, 'SCALAR', 34962, normalized=True)
+        if isinstance(a, tuple) and a[1] == 'rgb': extra[name] = add(np.c_[np.round(np.clip(a[0], 0, 1) * 255), np.zeros(len(a[0]))].astype(np.uint8), 5121, 'VEC4', 34962, normalized=True)
+        elif isinstance(a, tuple): extra[name] = add(np.round(np.clip(a[0], -1, 1) * 127).astype(np.int8), 5120, 'SCALAR', 34962, normalized=True)
         else: extra[name] = add(np.asarray(a, np.float32), 5126, 'SCALAR', 34962)
     idx = add(tris.astype(np.uint16 if len(P) < 65536 else np.uint32).reshape(-1), 5123 if len(P) < 65536 else 5125, 'SCALAR', 34963)
     ibm = np.stack([np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [-h[0], -h[1], -h[2], 1]], np.float32) for h in heads])

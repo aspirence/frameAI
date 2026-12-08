@@ -1,4 +1,4 @@
-"""Workout Style demo · music + effects -> mix.wav (48 kHz stereo, exactly the film's length).
+"""Workout Video Style demo · music + effects -> mix.wav (48 kHz stereo, exactly the film's length).
 Run from the library root, after exporting the picture's cues (the length and the cues come from events.json):
     node core/render/events.mjs styles/gym-mannequin/demo && .venv/bin/python styles/gym-mannequin/demo/audio.py
 A driving electronic track in F minor with a heavy, side-chained bass. Its tempo is picked so that each exercise lasts

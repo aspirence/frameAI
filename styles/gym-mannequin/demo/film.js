@@ -33,10 +33,13 @@ export const FILM = {
 
   figure: {
     sex: 'male',                 // 'male' | 'female'
-    build: 1,                    // muscle size, 0.6 (slim) .. 1.6 (very muscular)
+    look: 'real',                // 'real': a real-looking, very muscular man with skin, face, hair and trainers; 'mannequin': the grey
+                                 // anatomy figure. A woman is the grey figure for now, whatever this says
+    skinTone: 'medium',          // the real man's: 'light' | 'medium' | 'dark'
+    hairColor: '#1c1410',        // his hair's (short); shoes: '#24272c' and socks: '#e8e8e6' can be given too
     definition: 2,               // how sharply the muscles stand out: 0 smooth, 1 toned, 2 a fitness model's (the look), 3 shredded
     skin: '#8c9298',             // the mannequin's grey: cool and mid, like a vinyl anatomy model
-    cloth: '#dd7430',            // shorts (and the woman's sports top)
+    cloth: null,                 // the shorts' colour (and the woman's sports top's); null: black on the real man, orange on the mannequin
     highlight: '#1ee81a',        // working muscles light up in this colour
     glowOver: 'auto',            // the working muscles over the clothes: 'auto' when the clothes hide most of them (the glutes
                                  // under the shorts, a woman's chest and back under her top), 0 never, 1 always
@@ -48,7 +51,7 @@ export const FILM = {
   set: {
     look: 'studio',              // 'studio': a light seamless photo studio; 'gym': the dark gym with wood slats and racks
     // the studio (gym.js makeStudio): the wall and floor's colour, and the lights' strengths
-    studioWall: '#d9d7d1', key: 46, front: 16, rim: 26, wash: 30, fill: .5, ambient: .55,
+    studioWall: '#d9d7d1', studioLight: '#fffdfa', key: 46, front: 16, rim: 26, wash: 30, fill: .5, ambient: .55,
     // the gym (gym.js makeGym)
     bg: '#0b0b0c', wall: '#151517', wood: '#9a7346', floor: '#282624', ceilingColor: '#1e1c1a',
     light: '#ffe9d4',            // the colour of the gym's downlights: warm, not orange, so the black wall stays black
@@ -59,6 +62,7 @@ export const FILM = {
   // the muscles are; fibers: the muscles' fibres pressed into the skin, 0 none); blenderStudio / blenderGym: that
   // room's lights by name (key, front, rim, wash; pool in the gym) or env (the soft light from all round), times their strength
   blender: { coat: .18, rough: .46, cloth: .8, cavity: .8, fibers: 0 },
+  blenderReal: { cavity: .25, cloth: 1 },      // instead, for the real man (also stain and tint: how deep and how full the working muscles' colour is)
   blenderStudio: { key: 1.5, front: .35, rim: .8, wash: .5, env: .6 },
   blenderGym: { key: 1.6, front: .35, env: .55, pool: 2 },
 

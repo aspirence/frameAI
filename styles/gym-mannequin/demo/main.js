@@ -1,4 +1,4 @@
-// Workout Style · style demo. A grey anatomical mannequin works through a run of exercises, the muscles each
+// Workout Video Style · style demo. A real-looking muscular man (or a grey anatomical mannequin) works through a run of exercises, the muscles each
 // one trains glowing, each named on screen with its sets and reps. Every exercise is its own shot (or two), at its own
 // station: a bench, a cable tower, the power tower, a leg machine, a mat; the barbell, the cable and the machine's lever
 // move with the body. What to show comes from film.js: a workout the exercise library picks for a part of the body
@@ -8,7 +8,7 @@ import { makePost } from '/core/three/post.js';
 import { clamp, seg, ss } from '/core/lib.js';
 import { loadBody } from '/core/three/fitness/body.js';
 import { MUSCLES } from '/core/three/fitness/mannequin.js';
-import { MOVES, movePose, movePoseAt, liftAt, STAND, from } from '/core/three/fitness/motions.js';
+import { MOVES, movePose, movePoseAt, liftAt, repOf, onFrame, STAND, from } from '/core/three/fitness/motions.js';
 import { loadCatalog } from '/core/three/fitness/catalog.js';
 import * as KIT from '/core/three/fitness/kit.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -17,8 +17,8 @@ import { makeGym, makeStudio } from './gym.js';
 import { FILM } from './film.js';
 
 const QS = new URLSearchParams(location.search);
-// the on-screen text is drawn with these fonts: wait for them first
-await Promise.all(['650 64px "Inter Tight"', '400 64px "Instrument Serif"'].map(f => document.fonts.load(f)));
+// the on-screen text is drawn with this font: wait for it first (without it, the film still gets made, in another face)
+await document.fonts.load('650 64px "Inter Tight"').catch(e => console.warn('fonts/InterTight-var.woff2:', e.message));
 const W = innerWidth, H = innerHeight, SS = +(QS.get('ss') || 2);
 const D2R = Math.PI / 180, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
@@ -42,8 +42,11 @@ if (LOOK === 'studio') { post.vig.uniforms.amt.value = .16; post.bloom.strength 
 renderer.toneMappingExposure = +(QS.get('exp') || FILM.exposure || (LOOK === 'studio' ? .7 : .9));   // the light studio's lights are many and bright
 
 // —— the figure, on a stage that turns so the camera (always in front of the room) sees each move from its angle ——
-const figure = { ...FILM.figure, ...(QS.has('def') ? { definition: +QS.get('def') } : {}), ...(QS.has('sex') ? { sex: QS.get('sex') } : {}), ...(QS.has('over') ? { glowOver: +QS.get('over') } : {}) };   // ?sex=male, ?def=0..3, ?over=1 (checking)
-const fig = await loadBody({ ...figure, glowOver: typeof figure.glowOver === 'number' ? figure.glowOver : 0 });   // 'auto': per exercise, below
+const figure = { ...FILM.figure, ...(QS.has('def') ? { definition: +QS.get('def') } : {}), ...(QS.has('sex') ? { sex: QS.get('sex') } : {}), ...(QS.has('figure') ? { look: QS.get('figure') } : {}), ...(QS.has('over') ? { glowOver: +QS.get('over') } : {}) };   // ?sex=male, ?figure=mannequin, ?def=0..3, ?over=1 (checking)
+// the real-looking person (figure.look 'real'), where there is one: the man so far. The woman, and look 'mannequin', are the grey figure
+const PERSON = { male: './assets/man/' }, REAL = figure.look !== 'mannequin' && PERSON[figure.sex === 'male' ? 'male' : 'female'];
+const { look: _look, skinTone, hairColor, shoes, socks, ...grey } = figure, person = REAL ? { person: REAL, skinTone, hairColor, shoes, socks, shorts: { to: .6, ...figure.shorts }, cloth: figure.cloth || '#1b1c20' } : { cloth: figure.cloth || '#dd7430' };
+const fig = await loadBody({ ...grey, ...person, glowOver: typeof figure.glowOver === 'number' ? figure.glowOver : 0 });   // 'auto': per exercise, below
 const stage = new THREE.Group(); scene.add(stage); stage.add(fig.root);
 
 // —— the workout: from the library (catalog.js), by focus or as a list ——
@@ -63,21 +66,22 @@ function resolve(x) {
 
 // —— timing: each exercise a shot or two; a hard cut between them, as in a training reel ——
 const CUTS = +(QS.get('cuts') || FILM.cuts || 1);
-// every exercise lasts whole beats of the music (audio.py takes its tempo from them), so each cut lands on a beat
+// every exercise lasts whole beats of the music (audio.py takes its tempo from them), so each cut lands on a beat: on the
+// frame nearest it, so that every rep meets the same frames and Blender can use a pose's picture again
 const BEAT = 60 / (FILM.sound?.bpm || 123), onBeat = x => Math.max(4, Math.round(x / BEAT)) * BEAT;
-let t0 = 0;
+let clock = 0;   // the music's
 const SEGS = picked.map((e, i) => {
   const m = MOVES[e.move];
-  const sec = onBeat(e.sec ?? FILM.sec ?? clamp(m.rep * (m.alt ? 2 : 1.6) + .5, 3, 5.6));
+  const beats = onBeat(e.sec ?? FILM.sec ?? clamp(m.rep * (m.alt ? 2 : 1.6) + .5, 3, 5.6)), t0 = onFrame(clock), t1 = onFrame(clock += beats);
   const s = { i, e, m, name: e.title, sets: e.sets || '3 × 12', label: e.label, muscles: e.muscles && !Array.isArray(e.muscles) ? e.muscles : m.muscles,
-    kit: e.kit, attach: e.attach ?? m.attach, t0, t1: t0 + sec, sec };
+    kit: e.kit, attach: e.attach ?? m.attach, t0, t1, sec: t1 - t0, beats };
   // the muscles lit: the main movers (at 0.7 or more) in full, as a trainer would point to them; FILM.helpers: true lights
   // the helpers too, as strong as they help
   const main = Math.min(.7, Math.max(...Object.values(s.muscles)));
   s.lit = FILM.helpers ? s.muscles : Object.fromEntries(Object.entries(s.muscles).filter(([, v]) => v >= main).map(([m]) => [m, 1]));
-  t0 = s.t1; return s;
+  return s;
 });
-const WORK_END = t0;
+const WORK_END = SEGS.at(-1).t1;
 const DUR = +(QS.get('dur') || WORK_END);
 
 // —— the kit: a station for each exercise (built once, shown during its shot), the things that move with the body ——
@@ -302,7 +306,7 @@ for (const s of SEGS) {
   const cam = { ...(s.m.cam || {}), ...(FILM.camera?.moves?.[s.e.move] || {}), ...(s.e.cam || {}) };
   if ((s.e.cuts ?? CUTS) >= 2) {
     const strong = Object.keys(s.muscles).filter(m => s.muscles[m] >= .7), back = strong.filter(m => BACK_MUSCLES.has(m)).length > strong.length / 2;
-    const yaw = cam.yaw ?? -(s.m.view ?? 0), cut = s.t0 + Math.round(s.sec * .55 / BEAT) * BEAT;
+    const yaw = cam.yaw ?? -(s.m.view ?? 0), cut = onFrame(s.t0 + Math.round(s.sec * .55 / BEAT) * BEAT);
     // the close shot: round toward the side the working muscles face (behind for the back's, in front for the front's), at
     // least a little off the first angle; a hold (a plank) stays at its angle. A move's own close (motions.js) or the film's
     // camera.moves.<move>.close ({ yaw, pitch, fill }) wins.
@@ -319,10 +323,10 @@ const shotAt = t => { const i = SHOTS.findIndex(x => t < x.t1); return i < 0 ? S
 // start (a whoosh), its tick landing (a click), the top and bottom of every rep (a soft clink) ——
 const EV = [{ type: 'sound', t: 0, music: FILM.sound?.music !== false, sfx: FILM.sound?.sfx !== false, clinks: FILM.sound?.clinks !== false, bpm: 60 / BEAT }];
 for (const [i, s] of SEGS.entries()) {
-  EV.push({ type: 'move', t: s.t0, i, sec: s.sec });
+  EV.push({ type: 'move', t: s.t0, i, sec: s.beats });   // (its length in whole beats: the music's tempo comes from it)
   if (FILM.thumbs !== false) EV.push({ type: 'tick', t: s.t0 + .45, i });
-  for (let n = 0; ; n++) {
-    const top = s.t0 + (n + s.m.up) * s.m.rep, bottom = s.t0 + (n + 1) * s.m.rep;
+  for (let n = 0, r = repOf(s.m); ; n++) {
+    const top = s.t0 + n * r.rep + r.top, bottom = s.t0 + (n + 1) * r.rep;
     if (top < s.t1 - .15) EV.push({ type: 'top', t: top, i });
     if (bottom < s.t1 - .15) EV.push({ type: 'bottom', t: bottom, i }); else break;
   }
@@ -342,7 +346,7 @@ async function makeThumbs() {
   ts.add(new THREE.HemisphereLight('#ffffff', '#6d737c', 1.15));
   const key = new THREE.DirectionalLight('#ffffff', 2.6); ts.add(key);
   // an anatomy chart's figure, the lines between the muscles drawn deeper than on the film's own figure
-  const tf = await loadBody({ ...figure, skin: FILM.thumbSkin || (LOOK === 'studio' ? '#aab0b8' : '#d9dde2'), cloth: '#eef0f3', highlight: FILM.accent, definition: 1.5, glowOver: 1 });   // a chart: the muscles over the clothes
+  const tf = await loadBody({ ...grey, skin: FILM.thumbSkin || (LOOK === 'studio' ? '#aab0b8' : '#d9dde2'), cloth: '#eef0f3', highlight: FILM.accent, definition: 1.5, glowOver: 1 });   // a chart: the muscles over the clothes
   const tu = tf.skin.userData;
   tu.uFiber.value = .1; tu.uGlow.value = .45; tu.uGlowOver.value = 1; tu.uCavity.value = .6;
   tf.skin.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), tf.rest.neck01.y + .02)];   // no head
@@ -378,14 +382,20 @@ const INK = TEXT.color || (LIGHT ? '#1c1f23' : '#ffffff'), INK2 = TEXT.sub || (L
 const INK3 = TEXT.muscles || (LIGHT ? deep(FILM.figure?.highlight || FILM.accent) : FILM.accent);
 // round the words: a light halo in the studio, a dark shadow in the gym; text.shadow false for none, or a colour
 const SHADOW = TEXT.shadow === false ? null : typeof TEXT.shadow === 'string' ? TEXT.shadow : LIGHT ? 'rgba(255,255,255,.9)' : 'rgba(0,0,0,.45)';
+// an exercise's title fading in and out, its tick doing the same, and the tick's pop as it lands
+const titleIn = (s, t) => ss(seg(t, s.t0 + .02, s.t0 + .3)) * (1 - ss(seg(t, s.t1 - .3, s.t1 - .02)));
+const tickIn = (s, t) => ss(seg(t, s.t0 + .35, s.t0 + .55)) * (1 - ss(seg(t, s.t1 - .25, s.t1 - .05)));
+const tickPop = (s, t) => Math.sin(Math.PI * Math.min(1, seg(t, s.t0 + .35, s.t0 + .75)));
+// the overlay at t, as a line of numbers: the same line, the same overlay (the Blender export draws each one once)
+window.HUDKEY = t => SEGS.map(s => [titleIn(s, t), tickIn(s, t), tickIn(s, t) && tickPop(s, t)].map(x => x.toFixed(3))).join();
 function hud(t) {
   g.clearRect(0, 0, W, H);
   thumbs.forEach((img, i) => {
     const x = W / 2 + (i - (thumbs.length - 1) / 2) * TW * 1.12, y = H * .055;
     g.drawImage(img, x - TW / 2, y, TW, TH);
-    const s = SEGS[i], a = ss(seg(t, s.t0 + .35, s.t0 + .55)) * (1 - ss(seg(t, s.t1 - .25, s.t1 - .05)));
+    const s = SEGS[i], a = tickIn(s, t);
     if (a <= 0) return;
-    const r = W * .016 * (1 + .25 * Math.sin(Math.PI * Math.min(1, seg(t, s.t0 + .35, s.t0 + .75)))), cy = y + TH + W * .028;
+    const r = W * .016 * (1 + .25 * tickPop(s, t)), cy = y + TH + W * .028;
     g.save(); g.globalAlpha = a;
     g.fillStyle = TICK; g.beginPath(); g.arc(x, cy, r, 0, Math.PI * 2); g.fill();
     g.strokeStyle = '#fff'; g.lineWidth = r * .26; g.lineCap = g.lineJoin = 'round';
@@ -394,7 +404,7 @@ function hud(t) {
   });
   const top = thumbs.length ? H * .055 + TH + W * .1 : H * .1;
   for (const s of SEGS) {
-    const a = ss(seg(t, s.t0 + .02, s.t0 + .3)) * (1 - ss(seg(t, s.t1 - .3, s.t1 - .02)));
+    const a = titleIn(s, t);
     if (a <= 0) continue;
     const rise = (1 - a) * H * .006;
     g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -448,7 +458,7 @@ const partsOf = (root, pre) => root.traverse(o => { if (o !== root && o.userData
 for (const [k, o] of Object.entries(PROPS)) partsOf(o, k);
 for (const s of SEGS) partsOf(s.station.group, 's' + s.i);
 window.BLENDER = blenderHooks({ set: room.group, scene, fig, camera, renderer, props: MOVING, kit: KITS, update,
-  extra: () => ({ focus: post.dof.focus, shot: shotNow, depth: SHOTS[shotNow].depth, over: SHOTS[shotNow].s.over }), tune: { ...FILM.blender, ...(LOOK === 'studio' ? FILM.blenderStudio : FILM.blenderGym) } });
+  extra: () => ({ focus: post.dof.focus, shot: shotNow, depth: SHOTS[shotNow].depth, over: SHOTS[shotNow].s.over }), tune: { ...FILM.blender, ...(REAL ? FILM.blenderReal : {}), ...(LOOK === 'studio' ? FILM.blenderStudio : FILM.blenderGym) } });
 window.FILMINFO = { exercises: SEGS.map(s => ({ id: s.e.id, move: s.e.move, name: s.name, sets: s.sets, t0: s.t0, t1: s.t1 })), shots: SHOTS.map(x => ({ t0: x.t0, t1: x.t1, kind: x.kind, yaw: x.yaw, framed: x.framed, why: x.why })),
   over: SEGS.map(s => s.over), ...(QS.has('cover') ? { cover: Object.fromEntries(MUSCLES.map(m => [m, +hidden({ [m]: 1 }).toFixed(2)])) } : {}) };
 window.DUR = DUR;
