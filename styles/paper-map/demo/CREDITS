@@ -1,0 +1,40 @@
+Paper Map Story demo · The Rent · third-party assets and sources
+
+An independent film about real events. No one named below made or endorsed it.
+
+## Pictures (Rijksmuseum, via Wikimedia Commons; all CC0, https://creativecommons.org/publicdomain/zero/1.0/)
+- Catherine: portrait of Catherine of Braganza, queen of England, RP-P-1910-542
+- Charles: portrait of King Charles II of England, RP-P-AO-11-79
+- The ship: from an etching of two Dutch merchant ships by Reinier Nooms, RP-P-OB-20.534. It stands for the English ships; it is not a
+  picture of them.
+- Changes: made smaller, cut out along their outlines, printed in black on white paper. File names are in SOURCES.jsonl.
+
+## The map
+- Coasts and the two painted countries: Natural Earth (public domain), https://www.naturalearthdata.com. Only coasts are drawn, no borders.
+  England (painted with Wales) and Portugal have today's shapes. The ship's line is a route round Africa, not a ship's log.
+
+## Drawn for the film
+- The seven islands are a sketch from memory of old charts, not a survey. The lease is a prop: only its date, the place and the rent are
+  real. The cost and earned bars show which was more, not amounts. The skyline is drawn from several parts of Mumbai.
+
+## The facts
+- The marriage treaty of 23 June 1661: Bombay, Tangier and two million crowns. The charter of 27 March 1668: Bombay to the East India
+  Company for £10 a year. Checked in secondary sources, not in the treaty's or the charter's own text.
+  https://en.wikipedia.org/wiki/History_of_Bombay_under_British_rule_(1661–1947)
+  https://magazines.hachettelearning.com/magazine/hindsight/28/3/charles-ii-and-bombay/
+  https://www.gktoday.in/east-india-company-foundation-of-bombay/
+- 12 million+: Greater Mumbai, 12,442,373 people in the 2011 census. https://en.wikipedia.org/wiki/Mumbai
+
+## Fonts (SIL Open Font License 1.1; fetched by tools/fonts.sh from the @fontsource packages)
+- IM Fell DW Pica and IM Fell DW Pica SC: Igino Marini
+- Abril Fatface: TypeTogether
+- Anton: Vernon Adams
+- Alfa Slab One: JM Solé
+- Caveat Brush: Impallari Type
+- Courier Prime: Alan Dague-Greene for Quote-Unquote Apps
+- For Hindi: Tiro Devanagari Hindi (Tiro Typeworks), Rozha One, Khand and Kalam (Indian Type Foundry), Yatra One (Catherine Leigh Schmidt),
+  Mukta (Ek Type). The demo has no Hindi in it.
+
+## Sound
+- Voice: Kokoro-82M (Apache 2.0), voice bm_george, run offline with kokoro-onnx (MIT).
+- The music and the effects are synthesised in mix.py (numpy / scipy) with the library's core/audio/sfx.py helpers: no samples, no recordings.

@@ -84,6 +84,8 @@ styles/*/demo/stills/*
 # The Workout Video Style's font and its real-looking man are committed: its films are made in Claude chats
 !styles/gym-mannequin/demo/assets/man/*
 !styles/gym-mannequin/demo/fonts/InterTight-var.woff2
+# Paper Map Story's three CC0 engravings are committed: a Claude chat can't reach Wikimedia Commons
+!styles/paper-map/demo/pictures/*.jpg
 # Illustrative plates a demo's build needs (AI-generated, credited in CREDITS) are committed, not re-fetched
 !styles/news-package/demo/assets/plates/*.jpg
 
