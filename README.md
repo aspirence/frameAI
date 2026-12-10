@@ -62,11 +62,30 @@ Add a length, a narrator, your own photos or music if you like. Before it makes 
 (the story, length and format, language, style, voice, music, the ending), then shows you the plan and script, and renders only
 once you say go.
 
+## Caption your own video
+
+The second skill, `captions`, works on a video you shot yourself: a talking-head reel, a vlog or a Short. Give it the file and ask
+for captions. Claude writes what you say on screen as you say it, word by word, in a pixel, bold or clean look. Hindi and Hinglish
+work too. It gives the first seconds a hook and adds a few moments:
+- callout words;
+- one big word behind you (you're cut out and put back in front of it);
+- a number written on by hand;
+- push-in zooms, the picture stepping back into a coloured frame, and whips on your cuts;
+- a sound effect under your voice for each moment.
+
+You get the MP4 and a `.srt` subtitle file. It asks about the look and the hook first, and shows you the plan before it renders.
+The tools are in `core/captions/`; the skill is `plugin/skills/captions/SKILL.md`.
+In the list of styles below it is Creator Captions (`creator-captions`); its demo rebuilds a sample from a public-domain video.
+
+```text
+Caption this reel in the pixel look, with a hook and sound effects. [attach the video]
+```
+
 ## The styles
 
-100 styles in 15 categories. Name a style by its name or its folder (in backticks) when you ask for a film.
+103 styles in 15 categories. Name a style by its name or its folder (in backticks) when you ask for a film.
 
-### Edit & Documentary (10)
+### Edit & Documentary (11)
 
 | Style | Folder | Good for |
 |---|---|---|
@@ -80,6 +99,7 @@ once you say go.
 | Broadcast News Package | `news-package` | News round-ups, Bulletins, Market updates |
 | Indian News Documentary | `indian-news` | Hindi news explainers, Case files and history, Stories built on documents and numbers |
 | Paper Map Story | `paper-map` | History explainers, Trade and travel stories, How a place came to be |
+| Creator Captions (on your own video) | `creator-captions` | Talking-head Reels and Shorts, Podcast and interview clips, Vlogs and tutorials |
 
 ### Painting & Illustration (5)
 
@@ -249,11 +269,12 @@ once you say go.
 sh plugin/skills/frameai/scripts/setup.sh            # checks Node 20+, ffmpeg 7+, Python 3.11+ and what's installed
 sh plugin/skills/frameai/scripts/setup.sh deps       # install core packages, and the browser and ffmpeg if they're missing (a few minutes the first time)
 sh plugin/skills/frameai/scripts/setup.sh deps voice music   # only when a film needs narration or music
+sh plugin/skills/frameai/scripts/setup.sh deps captions      # for the captions skill (speech to text, the cut-out model, its fonts)
 ```
 
 ## Layout
 
-- `core/`: render, TTS, speech check, SFX, mix and mux tools
+- `core/`: render, TTS, speech check, SFX, mix and mux tools; `core/captions/` captions a video of your own
 - `styles/<slug>/`: `style.json` and `demo/` reference code per style
 - `tools/`: helper scripts
-- `plugin/`: the Claude Code plugin (skill `frameai`)
+- `plugin/`: the Claude Code plugin (skills `frameai` and `captions`)

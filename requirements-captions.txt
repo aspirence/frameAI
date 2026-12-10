@@ -1,0 +1,5 @@
+# Captions tier: core/captions/transcribe.py (Whisper, word by word) and masks.py (the speaker cut out, for words behind them).
+# Install: sh plugin/skills/frameai/scripts/setup.sh deps captions
+faster-whisper
+av<19   # av 19 dropped an option faster-whisper 1.2 passes when it opens a file (TypeError: metadata_errors)
+onnxruntime

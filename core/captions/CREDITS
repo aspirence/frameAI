@@ -1,0 +1,21 @@
+frameAI Captions · third-party parts
+
+None of these is kept in git: fonts.sh and tools/fetch.sh download them (tools/assets.json lists the models, with their checksums).
+
+## Fonts (SIL Open Font License 1.1, LICENSES/OFL-1.1.txt; from npm's @fontsource packages)
+- Silkscreen, by Jason Kottke: captions in the pixel look
+- Tiny5, by Stefie Justprince: callouts in the pixel look
+- Anton, by Vernon Adams: the word behind the speaker
+- Caveat, by Impallari Type: the handwritten word
+- Montserrat, by Julieta Ulanovsky and others: the bold look
+- Inter, by Rasmus Andersson: the clean look
+- Mukta, by Ek Type: Devanagari in every look
+
+## Models
+- Whisper small and large-v3-turbo (MIT), by OpenAI. Converted for faster-whisper (CTranslate2) by Systran (small) and by
+  dropbox-dash, formerly mobiuslabsgmbh (large-v3-turbo), both MIT. They turn speech into words with times (transcribe.py).
+- MODNet (Apache License 2.0), portrait matting by Zhanghan Ke and others (https://github.com/ZHKKKe/MODNet). The ONNX export is by
+  Xenova on Hugging Face. It cuts the speaker out for the word behind them (masks.py).
+
+## Sounds
+Every sound effect is synthesised in mix.py from noise and tones: no recordings.

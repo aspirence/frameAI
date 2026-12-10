@@ -1,0 +1,28 @@
+{
+ "slug": "creator-captions",
+ "num": "103",
+ "en": "Creator Captions",
+ "cn": "博主字幕",
+ "aka": [
+  "Reel Captions",
+  "Word-by-word Subtitles",
+  "Pixel Captions"
+ ],
+ "category_en": "Edit & Documentary",
+ "category_cn": "剪辑纪实",
+ "film": "Guarding the Super Bowl",
+ "film_cn": "守护超级碗",
+ "line": "A U.S. Customs and Border Protection video blog, captioned from the speaker's own words: pixel captions that build word by word, a hook title, a yellow callout, a word behind the speaker, a hand-drawn note, a whip and a flash, with sound effects under the voice.",
+ "line_cn": "一段美国海关与边境保护局的视频博客，按说话人自己的话配上字幕：逐字出现的像素字幕、开头标题、黄色强调词、人物身后的大字、手写批注、甩镜和闪白，人声下垫着音效。",
+ "uses": [
+  "Talking-head Reels and Shorts",
+  "Podcast and interview clips",
+  "Vlogs and tutorials"
+ ],
+ "frame_sec": 10.9,
+ "dur": 30.1,
+ "needs": [
+  "own-video"
+ ],
+ "skill": "captions"
+}
