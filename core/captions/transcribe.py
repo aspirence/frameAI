@@ -52,8 +52,8 @@ except ImportError:
     sys.exit('✗ faster-whisper is not installed: from the library root run  sh plugin/skills/frameai/scripts/setup.sh deps captions')
 LIB = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def load(name):
-    """small and large-v3-turbo: the library's own copy (tools/fetch.sh puts it there, from Hugging Face), or one already in the
-    Hugging Face cache. Any other name or a folder: as faster-whisper finds it."""
+    """small and large-v3-turbo: the library's own copy (tools/fetch.sh puts it there, from frameAI's GitHub release or else
+    Hugging Face), or one already in the Hugging Face cache. Any other name or a folder: as faster-whisper finds it."""
     own = os.path.join(LIB, 'core', 'captions', 'models', f'whisper-{name}')
     if name in ('small', 'large-v3-turbo'):
         if os.path.isfile(os.path.join(own, 'model.bin')): return WhisperModel(own, device='cpu', compute_type='int8')

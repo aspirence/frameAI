@@ -16,6 +16,8 @@ None of these is kept in git: fonts.sh and tools/fetch.sh download them (tools/a
   dropbox-dash, formerly mobiuslabsgmbh (large-v3-turbo), both MIT. They turn speech into words with times (transcribe.py).
 - MODNet (Apache License 2.0), portrait matting by Zhanghan Ke and others (https://github.com/ZHKKKe/MODNet). The ONNX export is by
   Xenova on Hugging Face. It cuts the speaker out for the word behind them (masks.py).
+- tools/fetch.sh downloads unchanged copies of these models from frameAI's "assets" release on GitHub (with their licences in
+  full: MODELS-LICENSES.txt there), and from Hugging Face where that fails.
 
 ## Sounds
 Every sound effect is synthesised in mix.py from noise and tones: no recordings.

@@ -115,14 +115,20 @@ def extract(tmp):
 
 def place(files):
     """Loose files from where their makers publish them: each one downloaded, checked, then moved to its place."""
-    part = lambda f: os.path.join('.release', os.path.basename(f['to']) + '.download')
+    # named after the whole path: two packs can both have a model.bin, and a partial one resumes only as itself
+    part = lambda f: os.path.join('.release', f['to'].replace('/', '_') + '.download')
     todo = [f for f in files if not (os.path.isfile(f['to']) and os.path.getsize(f['to']) == f['size'] and sha256(f['to']) == f['sha256'])]
     need, free = sum(f['size'] - (os.path.getsize(part(f)) if os.path.exists(part(f)) else 0) for f in todo) * 1.05, shutil.disk_usage('.').free
     if free < need:
         sys.exit(f'✗ not enough disk space: the download needs about {need / 1e9:.1f} GB free here; {free / 1e9:.1f} GB is available')
     for f in todo:
         tmp = part(f)
-        download(f['url'], tmp, f['size'])
+        # "mirror": the same file where its makers publish it, tried when the first address fails
+        try: download(f['url'], tmp, f['size'])
+        except SystemExit as e:
+            if not f.get('mirror'): raise
+            print(f'{str(e).splitlines()[0]}\n  trying {f["mirror"].split("/")[2]} instead', flush=True)
+            download(f['mirror'], tmp, f['size'])
         if sha256(tmp) != f['sha256']:
             os.remove(tmp)
             sys.exit(f"✗ checksum mismatch: {f['url']} isn't the file this library was checked with (it may have changed there), "

@@ -126,10 +126,11 @@ For another video in the same chat, offer the same look and settings.
 
 ## In a cloud workspace
 
-In a Claude chat's sandbox in the cloud, or in Cowork, do all of it there. The packages and fonts come from package registries, but
-the speech and cut-out models come from Hugging Face, which a Claude chat's sandbox can't reach. If a model download stops there,
-say so in one line and suggest Claude Code on their computer, where the same steps work. There is no GPU, so keep videos short (a
-minute or two). For a long one, make the frames at 720 pixels (`prep.py --short 720`).
+In a Claude chat's sandbox in the cloud, or in Cowork, do all of it there. The packages and fonts come from package registries, and
+the speech and cut-out models from frameAI's own release on GitHub (Hugging Face, where they're first published, is the fallback). If
+a download is refused anyway, follow what `tools/fetch.sh` prints, or suggest Claude Code on their computer, where the same steps work.
+There is no GPU, so keep videos short (a minute or two). For a long one, make the frames at 720 pixels (`prep.py --short 720`). Use
+`large-v3-turbo` only where it's needed (Hindi, Hinglish, names): it's a 1.6 GB download and slower than `small` without a GPU.
 A file handed to the user should stay under 30 MB. `captioned.mp4` usually is; if it isn't, say so and offer a shorter cut.
 
 ## When something doesn't work
