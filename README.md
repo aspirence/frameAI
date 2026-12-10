@@ -83,7 +83,7 @@ Caption this reel in the pixel look, with a hook and sound effects. [attach the 
 
 ## The styles
 
-103 styles in 15 categories. Name a style by its name or its folder (in backticks) when you ask for a film.
+102 styles in 15 categories. Name a style by its name or its folder (in backticks) when you ask for a film.
 
 ### Edit & Documentary (11)
 
@@ -224,7 +224,7 @@ Caption this reel in the pixel look, with a hook and sound effects. [attach the 
 | Oscilloscope Math | `oscilloscope-math` | Maths and physics lessons, Signals and electronics, Science explainers |
 | Neon Tubes | `neon-tubes` | Shop openings and mascot stories, Nightlife and city-pop music videos, City and festival night idents |
 
-### 3D & Miniature (8)
+### 3D & Miniature (9)
 
 | Style | Folder | Good for |
 |---|---|---|
@@ -236,6 +236,7 @@ Caption this reel in the pixel look, with a hook and sound effects. [attach the 
 | Memphis Diorama | `memphis-diorama` | Web heroes, Ambient loops, Seasons |
 | Isometric People Scene | `isometric-picture-book` | Everyday rules, Queues, Comparisons |
 | Crayon World 3D | `crayon-world` | Short stories, Tributes, Journeys |
+| Workout Video Style | `gym-mannequin` | Fitness-app and workout-plan ads, Exercise how-tos for Reels, Shorts and TikTok, Gym, studio and personal-trainer promos |
 
 ### Instruments & Evidence (8)
 
