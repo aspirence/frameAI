@@ -1,11 +1,12 @@
 #!/bin/sh
 # frameAI skill: find or install the style library, then print its path.
 #   sh setup.sh                    library ready? (clone on first run, update later) → which package tiers are installed, LIB=<path>
-#   sh setup.sh deps [voice] [music] [blender]
+#   sh setup.sh deps [voice] [music] [blender] [captions]
 #                                  install packages: core = Node packages, Python core tier, headless browser (and ffmpeg 7+ and
 #                                  ffprobe where they're missing: see need_ffmpeg); voice = TTS and speech check (+ the English
 #                                  voice model); music = pluck.py (numba); blender = Blender's Python module (bpy) for the
-#                                  fitness styles' Cycles renders (see need_blender)
+#                                  fitness styles' Cycles renders (see need_blender); captions = the captions skill's speech-to-text,
+#                                  the speaker cut-out model and its fonts (the speech model downloads when first used)
 #   sh setup.sh demo <slug>        add one style's demo source and poster to the library (reference only)
 #   sh setup.sh doctor             when something doesn't work: checks git, GitHub, updates, Node, ffmpeg, ffprobe, Python, packages and
 #                                  the renderer's browser (it starts and draws), in that order, with a FIX line for each problem
@@ -209,7 +210,7 @@ need_blender() {
 case "$1" in
   deps)
     shift; tiers=core
-    for t in "$@"; do case $t in voice|music|blender) tiers="$tiers $t" ;; *) echo "usage: sh setup.sh deps [voice] [music] [blender]"; exit 1 ;; esac; done
+    for t in "$@"; do case $t in voice|music|blender|captions) tiers="$tiers $t" ;; *) echo "usage: sh setup.sh deps [voice] [music] [blender] [captions]"; exit 1 ;; esac; done
     cd "$LIB"; lock_deps "sh setup.sh"
     command -v npm >/dev/null || { echo "✗ npm not found: install Node 20+ first"; exit 1; }
     if ! node_ok; then
@@ -238,6 +239,7 @@ case "$1" in
     # Last, the downloads and tools that can't always be had the usual way: a failure stops deps only once everything else is in place
     ready=true
     case " $tiers " in *" voice "*) [ -f core/tts/kokoro-v1.0.onnx ] && [ -f core/tts/voices-v1.0.bin ] || sh tools/fetch.sh voice || ready=false ;; esac
+    case " $tiers " in *" captions "*) { sh core/captions/fonts.sh && { [ -f core/captions/models/modnet.onnx ] || sh tools/fetch.sh captions; }; } || ready=false ;; esac
     need_browser || ready=false
     need_ffmpeg || ready=false
     case " $tiers " in *" blender "*) need_blender || ready=false ;; esac
@@ -329,14 +331,15 @@ if ! { node_ok && py_ok core; }; then
     echo "! packages changed: run 'sh setup.sh deps' to update them before the next render"
   else echo "! packages not installed yet: run 'sh setup.sh deps' (a few minutes) before the first render"; fi
 fi
-# Package tiers: core renders; voice (TTS + speech check), music (pluck.py) and blender (the fitness styles' Cycles renders) are
-# added when a film needs them
+# Package tiers: core renders; voice (TTS + speech check), music (pluck.py), blender (the fitness styles' Cycles renders) and
+# captions (the captions skill) are added when a film needs them
 mark() { if "$@"; then printf '✓'; else printf '✗'; fi; }
 core_ok() { node_ok && py_ok core; }
 voice_ok() { py_ok voice && [ -f "$LIB/core/tts/kokoro-v1.0.onnx" ] && [ -f "$LIB/core/tts/voices-v1.0.bin" ]; }
-add=""; voice_ok || add="$add voice"; py_ok music || add="$add music"
+captions_ok() { py_ok captions && [ -s "$LIB/core/captions/fonts/silkscreen-latin-400-normal.woff2" ] && [ -f "$LIB/core/captions/models/modnet.onnx" ]; }
+add=""; voice_ok || add="$add voice"; py_ok music || add="$add music"; captions_ok || add="$add captions"
 blender_ok || add="$add blender"
-tline="packages: core $(mark core_ok) · voice $(mark voice_ok) · music $(mark py_ok music) · blender $(mark blender_ok)"
+tline="packages: core $(mark core_ok) · voice $(mark voice_ok) · music $(mark py_ok music) · blender $(mark blender_ok) · captions $(mark captions_ok)"
 core_ok && [ -n "$add" ] && tline="$tline  (when a film needs them: sh setup.sh deps$add)"
 echo "$tline"
 echo "LIB=$LIB"
