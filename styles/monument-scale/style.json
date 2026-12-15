@@ -1,0 +1,45 @@
+{
+ "slug": "monument-scale",
+ "num": "179",
+ "en": "Monument Scale",
+ "cn": "三维地标高度排队对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "World’s Tallest Statues",
+ "film_cn": "世界巨像高度大比拼",
+ "line": "Travel along a waterfront line of statues, then read their heights on flag-topped towers above the clouds.",
+ "line_cn": "沿水岸掠过一排巨像，再升至云端，在飘扬的国旗旁读出每座雕像的高度。",
+ "uses": [
+  "Monument heights",
+  "International rankings",
+  "Comparisons of scale"
+ ],
+ "frame_sec": 11,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "history"
+  ],
+  "kind": "ranking",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "realdata-3d-columns",
+  "title": "3D Monument Scale Comparison",
+  "reference": "Real Data Comparison",
+  "license": "MIT"
+ }
+}

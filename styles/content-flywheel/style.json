@@ -1,0 +1,43 @@
+{
+ "slug": "content-flywheel",
+ "num": "136",
+ "en": "Content Flywheel",
+ "cn": "多平台内容分发飞轮",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Five Editions · The life of one idea",
+ "film_cn": "五种版本 · 一个选题的生命周期",
+ "line": "Watch one research idea take five shapes and feed the next edition.",
+ "line_cn": "一条深度选题变成五种内容，读者反馈回流到下一期。",
+ "uses": [
+  "Content repurposing",
+  "Newsletter launches",
+  "Creator distribution strategy"
+ ],
+ "frame_sec": 15.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators"
+  ],
+  "kind": "how",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "prompt-to-profit-loop",
+  "title": "Multi-Channel Content Flywheel",
+  "license": "MIT"
+ }
+}

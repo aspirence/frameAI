@@ -1,0 +1,46 @@
+{
+ "slug": "border-oddities",
+ "num": "171",
+ "en": "Border Oddities",
+ "cn": "边界微地理图解",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "3 Countries Hidden Inside Other Countries",
+ "film_cn": "藏在别国境内的三个国家",
+ "line": "Follow a pin from a shaded world map into the twists of a single border.",
+ "line_cn": "从世界地形图上的一个点，放大看清一条国界的曲折走向。",
+ "uses": [
+  "Enclaves and exclaves",
+  "Political geography",
+  "Country size comparisons"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "travel"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "clean",
+   "playful"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "border-microcartography",
+  "title": "Border Microcartography",
+  "reference": "WonderWhy",
+  "license": "MIT"
+ }
+}

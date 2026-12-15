@@ -1,0 +1,44 @@
+{
+ "slug": "cashflow-paths",
+ "num": "158",
+ "en": "Cashflow Paths",
+ "cn": "双路径现金流图解",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "Two routes for one paycheck",
+ "film_cn": "同一份工资的两条路径",
+ "line": "One paycheck splits between car payments and shares that can pay dividends.",
+ "line_cn": "一份工资，两条路径。跟着金币看车贷还款和股票分红怎样改变现金流。",
+ "uses": [
+  "Household cashflow",
+  "Creator income models",
+  "Reinvestment explainers"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money"
+  ],
+  "kind": "versus",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "rich-vs-broke-cashflow",
+  "title": "Dual-Path Cashflow Diagram",
+  "reference": "Escaping Ordinary (B.C Marx)",
+  "license": "MIT"
+ }
+}

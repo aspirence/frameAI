@@ -1,0 +1,45 @@
+{
+ "slug": "flat-history-map",
+ "num": "174",
+ "en": "Flat History Map",
+ "cn": "粗线扁平历史人物与版图叙事",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "The Alaska Purchase",
+ "film_cn": "阿拉斯加购地案",
+ "line": "Two envoys agree on a price. A flag comes down and Alaska changes color.",
+ "line_cn": "两位使者谈妥价格，旗帜一升一降，地图上的阿拉斯加换了颜色。",
+ "uses": [
+  "Diplomatic history",
+  "Territorial change",
+  "Trade and political geography"
+ ],
+ "frame_sec": 6,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "story",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "rise-fall-map-essay",
+  "title": "Bold Flat History Character & Map",
+  "reference": "History Scope",
+  "license": "MIT"
+ }
+}

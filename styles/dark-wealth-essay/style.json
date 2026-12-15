@@ -1,0 +1,46 @@
+{
+ "slug": "dark-wealth-essay",
+ "num": "163",
+ "en": "Dark Wealth Essay",
+ "cn": "暗黑极简财富视觉随笔",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Quiet Discipline: The Silent Wealth Curve",
+ "film_cn": "静默的自律：悄然上扬的财富曲线",
+ "line": "A gold pawn advances, sand falls and a staircase climbs out of black marble.",
+ "line_cn": "金色棋子向前一步，细沙落下，复利的阶梯从黑色大理石中升起。",
+ "uses": [
+  "Short essays on saving and patience",
+  "Visual explanations of compound growth",
+  "Motivational stories about everyday habits"
+ ],
+ "frame_sec": 4.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money",
+   "mind"
+  ],
+  "kind": "essay",
+  "look": "objects",
+  "moods": [
+   "cinematic",
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "billion-dark-cinema",
+  "title": "Dark Minimalist Wealth Essay",
+  "reference": "Billion Inspire",
+  "license": "MIT"
+ }
+}

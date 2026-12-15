@@ -1,0 +1,44 @@
+{
+ "slug": "siege-fortress",
+ "num": "167",
+ "en": "Siege Fortress",
+ "cn": "要塞攻城剖面图解",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Candia · 21 Years Under Siege",
+ "film_cn": "坎迪亚围城二十一年",
+ "line": "An engraved map of Candia tilts into relief as twenty-one years pass along the coast of Crete.",
+ "line_cn": "坎迪亚的俯视版画地图缓缓倾转，城墙剖面浮现，克里特岛上的二十一年围城随之展开。",
+ "uses": [
+  "Siege chronologies",
+  "Fortified port cities",
+  "Architectural cutaways"
+ ],
+ "frame_sec": 12,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "retro"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "siege-fortress-diagram",
+  "title": "Siege Fortress Diagram",
+  "reference": "SandRhoman History",
+  "license": "MIT"
+ }
+}

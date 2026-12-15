@@ -1,0 +1,45 @@
+{
+ "slug": "thread-breakdown",
+ "num": "115",
+ "en": "Thread Breakdown",
+ "cn": "社媒长帖与对话拆解",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How 200 Lines of JS Sparked a 4.8M-View X Thread",
+ "film_cn": "200 行代码引爆 480 万浏览：X 神帖与零外包账单实锤",
+ "line": "3D-angled social post thread paired with team chat excerpts and optical highlight zoom.",
+ "line_cn": "微倾三维视角呈现热门推文串、团队对话记录与关键细节放大批注。",
+ "uses": [
+  "Founder build-in-public stories & viral X thread breakdowns",
+  "SaaS ROI teardowns & leaked chat receipt reels",
+  "High-retention Shorts, Reels & TikTok social proof hooks"
+ ],
+ "frame_sec": 9,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators",
+   "tech"
+  ],
+  "kind": "story",
+  "look": "objects",
+  "moods": [
+   "playful",
+   "clean"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "social-thread-viral",
+  "title": "Thread & Chat Breakdown",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "pricing-spotlight",
+ "num": "112",
+ "en": "Pricing Spotlight",
+ "cn": "高转化定价页聚光灯演示",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The annual switch",
+ "film_cn": "切换到年付",
+ "line": "Three glass plans orbit a billing switch before the Pro cohort resolves into monthly revenue.",
+ "line_cn": "三张玻璃套餐卡围绕账期开关展开，最后以专业版订阅数推算月经常性收入。",
+ "uses": [
+  "SaaS pricing launches",
+  "Billing cycle walkthroughs",
+  "Subscription revenue stories"
+ ],
+ "frame_sec": 11,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "money"
+  ],
+  "kind": "launch",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "pricing-tier-magnet",
+  "title": "SaaS Pricing & Pro-Tier Spotlight",
+  "license": "MIT"
+ }
+}

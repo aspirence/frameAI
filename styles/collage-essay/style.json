@@ -1,0 +1,46 @@
+{
+ "slug": "collage-essay",
+ "num": "225",
+ "en": "Collage Essay",
+ "cn": "复古纸面拼贴哲理动画",
+ "category_en": "Print & Printmaking",
+ "category_cn": "印刷版画",
+ "film": "Why them?",
+ "film_cn": "为什么偏偏是这个人？",
+ "line": "Six paper portraits, two quiet people and a record that keeps skipping.",
+ "line_cn": "六张剪纸肖像，两个沉默的人，一张反复跳针的唱片。",
+ "uses": [
+  "Dating and attachment",
+  "Philosophical questions",
+  "Illustrated book essays"
+ ],
+ "frame_sec": 11.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind"
+  ],
+  "kind": "essay",
+  "look": "paper",
+  "moods": [
+   "calm",
+   "retro"
+  ],
+  "studio": "faceless"
+ },
+ "like": "vintage-collage",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "schooloflife-vintage-collage",
+  "title": "Vintage Paper-Collage Essay",
+  "reference": "The School of Life",
+  "license": "MIT"
+ }
+}

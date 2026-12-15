@@ -1,0 +1,45 @@
+{
+ "slug": "aircraft-chronicle",
+ "num": "151",
+ "en": "Aircraft Chronicle",
+ "cn": "电影级三维航空器纪实",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Aurora • Over the North Pole",
+ "film_cn": "极光号飞越北极",
+ "line": "Orbit a polar airliner, peel back its silver skin and trace the route that shaped its wings.",
+ "line_cn": "环绕极地客机，剖开银色机身，再从航线图看懂机翼为何加长。",
+ "uses": [
+  "Airliner design histories",
+  "Engineering cutaways",
+  "Polar route documentaries"
+ ],
+ "frame_sec": 3,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering",
+   "history"
+  ],
+  "kind": "story",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "aviation-design-chronicle",
+  "title": "Cinematic 3D Aviation Cutaway",
+  "reference": "Mustard",
+  "license": "MIT"
+ }
+}

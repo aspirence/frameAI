@@ -1,0 +1,45 @@
+{
+ "slug": "border-timelapse",
+ "num": "182",
+ "en": "Border Timelapse",
+ "cn": "平面历史版图演变图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "German Reunification, 1989–1990",
+ "film_cn": "德国统一，1989–1990",
+ "line": "Follow the line between two German states until it disappears from the map.",
+ "line_cn": "跟随两德之间的边界线，直到它从地图上消失。",
+ "uses": [
+  "Border changes",
+  "Diplomatic history",
+  "Political geography"
+ ],
+ "frame_sec": 21,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "geohistory-map-chronicle",
+  "title": "Flat Atlas & Border Timelapse",
+  "reference": "Geo History",
+  "license": "MIT"
+ }
+}

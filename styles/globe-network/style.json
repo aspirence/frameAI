@@ -1,0 +1,45 @@
+{
+ "slug": "globe-network",
+ "num": "155",
+ "en": "Globe Network",
+ "cn": "三维全球网络与光缆",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "How a Message Crosses the Atlantic",
+ "film_cn": "一条消息如何跨越大西洋",
+ "line": "Trace a signal across the Atlantic, inside an armored fiber cable and through low Earth orbit.",
+ "line_cn": "跟随信号跨越大西洋，剖开铠装海缆，再升至近地轨道。",
+ "uses": [
+  "Global cloud & CDN infrastructure films",
+  "Telecom, subsea cable & satellite explainers",
+  "Geopolitical & cross-border payment stories"
+ ],
+ "frame_sec": 5.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "world"
+  ],
+  "kind": "how",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "3d-globe-network",
+  "title": "3D Subsea & Orbital Network",
+  "reference": "neo",
+  "license": "MIT"
+ }
+}

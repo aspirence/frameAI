@@ -1,0 +1,44 @@
+{
+ "slug": "agent-swarm",
+ "num": "124",
+ "en": "Agent Swarm",
+ "cn": "多智能体协同拓扑",
+ "category_en": "Light & Lines",
+ "category_cn": "发光线条",
+ "film": "Build Full SaaS Launch Video — 6-Agent Swarm Live",
+ "film_cn": "一条指令唤醒六路智能体：并发编排与毫秒级自愈全流程",
+ "line": "Central orchestrator fanning tasks across six live sandbox panes with self-healing QA feedback.",
+ "line_cn": "中枢节点向六个实时沙盒窗口并发分发任务，呈现自动质检与闭环合流。",
+ "uses": [
+  "Multi-agent framework, SDK & orchestrator launches",
+  "Autonomous coding, shader & QA pipeline demos",
+  "AI architecture & parallel workflow explainers"
+ ],
+ "frame_sec": 13,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech"
+  ],
+  "kind": "how",
+  "look": "glow",
+  "moods": [
+   "energetic",
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "agent-swarm-orch",
+  "title": "Multi-Agent Topology",
+  "license": "MIT"
+ }
+}

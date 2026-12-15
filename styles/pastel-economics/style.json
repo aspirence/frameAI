@@ -1,0 +1,45 @@
+{
+ "slug": "pastel-economics",
+ "num": "178",
+ "en": "Pastel Economics",
+ "cn": "低饱和矢量经济图解",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "One bag, two prices",
+ "film_cn": "同一袋玉米片，两种价格",
+ "line": "Follow one bag of tortilla chips from a store roof to a doorstep and isolate the online markup.",
+ "line_cn": "从超市屋顶追到收货门口，拆解一袋玉米片的线上差价。",
+ "uses": [
+  "Retail pricing",
+  "Last-mile logistics",
+  "Geographic comparisons"
+ ],
+ "frame_sec": 18.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money",
+   "world"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "polymatter-vector-econ",
+  "title": "Pastel Vector Economics",
+  "reference": "PolyMatter",
+  "license": "MIT"
+ }
+}

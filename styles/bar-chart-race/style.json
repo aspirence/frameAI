@@ -1,0 +1,45 @@
+{
+ "slug": "bar-chart-race",
+ "num": "132",
+ "en": "Bar Chart Race",
+ "cn": "动态排行榜赛跑图",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "How Do People Die? A Simulated Race, 1000–2026",
+ "film_cn": "人们因何离世？1000–2026 年模拟死因排行",
+ "line": "Follow ten colorful bars through a thousand years of changing ranks.",
+ "line_cn": "十条彩色横柱随年份交替领先，展现千年间的排名变化。",
+ "uses": [
+  "Long-run rankings",
+  "Technology adoption by category",
+  "Market share shifts"
+ ],
+ "frame_sec": 3.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "health"
+  ],
+  "kind": "ranking",
+  "look": "diagram",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "stat-chart-race",
+  "title": "Animated Bar Chart Race",
+  "reference": "Data Is Beautiful",
+  "license": "MIT"
+ }
+}

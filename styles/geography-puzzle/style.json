@@ -1,0 +1,45 @@
+{
+ "slug": "geography-puzzle",
+ "num": "172",
+ "en": "Geography Puzzle",
+ "cn": "地理冷知识图解",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "How Did an Ancient Port End Up Inland?",
+ "film_cn": "古代港口乌尔，怎么到了内陆？",
+ "line": "Spot the difference between two maps, then follow a boat and a grain of silt to the answer.",
+ "line_cn": "先对照两张地图找变化，再跟着一艘船、一粒泥沙解开谜底。",
+ "uses": [
+  "Ancient coastlines and lost ports",
+  "Landlocked countries and trade routes",
+  "Geography quizzes with before-and-after maps"
+ ],
+ "frame_sec": 6,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "science"
+  ],
+  "kind": "quiz",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "geo-puzzle-diagram",
+  "title": "Geography Puzzles",
+  "reference": "KhAnubis",
+  "license": "MIT"
+ }
+}

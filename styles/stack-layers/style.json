@@ -1,0 +1,44 @@
+{
+ "slug": "stack-layers",
+ "num": "140",
+ "en": "Stack Layers",
+ "cn": "一人团队黄金工具栈蓝图",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "Anatomy of a one-person studio",
+ "film_cn": "拆开一人工作室",
+ "line": "Explode a one-person production line into four glass plates and follow one idea through it.",
+ "line_cn": "四层等距玻璃板逐层展开，让一个想法穿过一人工作室的整条生产线。",
+ "uses": [
+  "Creator workflow tours",
+  "Production pipeline explainers",
+  "Solo studio tool reviews"
+ ],
+ "frame_sec": 14,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators",
+   "tech"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "tool-stack-blueprint",
+  "title": "Solo Creator Tech Stack Layers",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "cost-showdown",
+ "num": "138",
+ "en": "Cost Showdown",
+ "cn": "付费订阅与开源成本对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Tear Here · The $5,040 receipt",
+ "film_cn": "沿线撕开 · 5,040 美元的年账单",
+ "line": "Break a monthly software bill into four replaceable line items.",
+ "line_cn": "将月度软件账单拆为四笔可替换的订阅费。",
+ "uses": [
+  "Software budget audits",
+  "Self-hosted stack reviews",
+  "Creator tooling comparisons"
+ ],
+ "frame_sec": 5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "money"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "api-cost-showdown",
+  "title": "SaaS vs. Open-Source Cost Breakdown",
+  "license": "MIT"
+ }
+}

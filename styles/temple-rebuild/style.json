@@ -1,0 +1,46 @@
+{
+ "slug": "temple-rebuild",
+ "num": "194",
+ "en": "Temple Rebuild",
+ "cn": "古典神庙纯三维重建漫游",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "From the Parthenon to the Gates of Athens",
+ "film_cn": "从帕特农神庙到雅典城门",
+ "line": "Fly over a marble roof, look up into a painted pediment and cross the shaded hall toward daylight.",
+ "line_cn": "掠过大理石瓦顶，仰望彩绘山墙，再穿过幽暗柱厅，望向门外的日光。",
+ "uses": [
+  "Classical architecture",
+  "Archaeological site tours",
+  "Ancient city reconstructions"
+ ],
+ "frame_sec": 21,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "calm",
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "ancient-athens-3d",
+  "title": "3D Classical Temple Reconstruction",
+  "reference": "Ancient Athens 3D",
+  "license": "MIT"
+ }
+}

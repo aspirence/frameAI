@@ -1,0 +1,45 @@
+{
+ "slug": "30-day-board",
+ "num": "120",
+ "en": "30-Day Board",
+ "cn": "30 天副业挑战实测榜",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Thirty days of selling print sets",
+ "film_cn": "卖版画套装的三十天",
+ "line": "A printmaker's order log stamps every sale and every quiet day.",
+ "line_cn": "看版画工作室逐日盖章，把每次开单和零单都记进挑战日历。",
+ "uses": [
+  "Side-hustle experiments",
+  "Monthly habit recaps",
+  "Maker revenue diaries"
+ ],
+ "frame_sec": 5.8,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators",
+   "money"
+  ],
+  "kind": "numbers",
+  "look": "objects",
+  "moods": [
+   "playful",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "day30-challenge-tracker",
+  "title": "30-Day Experiment Scoreboard",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "swiss-type-grid",
+ "num": "227",
+ "en": "Swiss Type Grid",
+ "cn": "瑞士国际主义网格排印",
+ "category_en": "Graphic & Type",
+ "category_cn": "平面排版",
+ "film": "The Grid Is Not a Cage. It Is Clarity.",
+ "film_cn": "瑞士国际主义设计法则：网格不是牢笼，而是绝对秩序",
+ "line": "Exposed modular grid rules, International Orange slabs, and counter-sliding grotesk bands.",
+ "line_cn": "外露模块化网格线、国际橙色块与反向滑动的无衬线大字海报。",
+ "uses": [
+  "Design system & typography manifestos",
+  "Architecture, brand identity & product principles",
+  "Cultural commentary & creative studio reels"
+ ],
+ "frame_sec": 11.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "art",
+   "business"
+  ],
+  "kind": "essay",
+  "look": "type",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "like": "swiss-motion",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "swiss-kinetic",
+  "title": "Swiss Grid Typography",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "crash-physics",
+ "num": "197",
+ "en": "Crash Physics",
+ "cn": "三维车辆动力学与碰撞仿真演练",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Glancing Blow",
+ "film_cn": "擦撞瞬间",
+ "line": "Follow a yellow coupe into a tunnel and replay the instant a glancing blow turns its nose.",
+ "line_cn": "跟随亮黄色跑车冲入隧道，慢放车头擦撞护栏后偏转的瞬间。",
+ "uses": [
+  "Vehicle dynamics",
+  "Collision replays",
+  "Chase choreography"
+ ],
+ "frame_sec": 14.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering",
+   "science"
+  ],
+  "kind": "how",
+  "look": "scene",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "crash-physics-3d",
+  "title": "3D Vehicle Trajectory & Impact Physics",
+  "reference": "Need1228",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "glowing-cell",
+ "num": "196",
+ "en": "Glowing Cell",
+ "cn": "微距三维细胞与分子生命世界",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Inside a Cell • The ATP Motor",
+ "film_cn": "细胞深处的 ATP 马达",
+ "line": "Travel from a capillary bed through a translucent cell to the rotating machinery of a mitochondrial membrane.",
+ "line_cn": "从毛细血管穿入半透明细胞，沿线粒体内膜追踪旋转的分子马达。",
+ "uses": [
+  "Cell biology",
+  "Molecular mechanisms of action",
+  "Biomedical animation"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health",
+   "science"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "cellular-bio-3d",
+  "title": "Bioluminescent Microscopic 3D Biology",
+  "reference": "Cortical Studios",
+  "license": "MIT"
+ }
+}

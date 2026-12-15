@@ -1,0 +1,46 @@
+{
+ "slug": "metro-growth",
+ "num": "164",
+ "en": "Metro Growth",
+ "cn": "地铁线路年代生长图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "1900 to 2026: How One Rail Grid Rewired a Megacity",
+ "film_cn": "1900 至 2026 年：一张轨道交通网如何重塑一座特大城市",
+ "line": "Follow a waterfront railway across the river and out to the suburbs, one station at a time.",
+ "line_cn": "从滨水区的一段铁路出发，看地铁如何逐站过江、成环，延伸到远郊。",
+ "uses": [
+  "Metro histories",
+  "Rail expansion plans",
+  "Urban growth timelines"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "travel"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "documentary"
+ },
+ "like": "transit-map",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "metro-line-growth",
+  "title": "Metro Line Growth",
+  "reference": "Metro Liner",
+  "license": "MIT"
+ }
+}

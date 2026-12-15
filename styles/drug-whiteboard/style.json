@@ -1,0 +1,45 @@
+{
+ "slug": "drug-whiteboard",
+ "num": "202",
+ "en": "Drug Whiteboard",
+ "cn": "药理作用机制白板",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "How does famotidine work?",
+ "film_cn": "法莫替丁如何抑制胃酸分泌？",
+ "line": "Follow the marker from a stomach cutaway to the receptor where famotidine acts.",
+ "line_cn": "跟着白板笔，从胃部剖面追到法莫替丁作用的受体。",
+ "uses": [
+  "Drug mechanisms",
+  "Receptor pharmacology",
+  "Physiology revision"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "like": "whiteboard",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "pharma-moa-whiteboard",
+  "title": "Pharmacology MOA Whiteboard",
+  "reference": "Speed Pharmacology",
+  "license": "MIT"
+ }
+}

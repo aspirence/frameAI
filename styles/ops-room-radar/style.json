@@ -1,0 +1,44 @@
+{
+ "slug": "ops-room-radar",
+ "num": "165",
+ "en": "Ops Room Radar",
+ "cn": "战术海空单位航迹推演",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Operation Watchtower: Real-Time Task Force Plot",
+ "film_cn": "瞭望塔行动：特遣舰队实时航迹图",
+ "line": "Follow a fleet and an air wing past a moonlit coastline, one GMT fix at a time.",
+ "line_cn": "月色下的海岸浮雕上，舰队与机群沿曲线交错，每个航迹点都与格林尼治时钟同步。",
+ "uses": [
+  "Animated maritime history",
+  "Fleet and air movement timelines",
+  "Island geography and expedition routes"
+ ],
+ "frame_sec": 16,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "ops-room-track",
+  "title": "Tactical Radar & Naval Unit Tracks",
+  "reference": "The Operations Room",
+  "license": "MIT"
+ }
+}

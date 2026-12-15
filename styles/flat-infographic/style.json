@@ -1,0 +1,46 @@
+{
+ "slug": "flat-infographic",
+ "num": "123",
+ "en": "Flat Infographic",
+ "cn": "高饱和扁平矢量科普剧场",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "The four-dollar coupon",
+ "film_cn": "四美元的息票",
+ "line": "A broker takes a four-dollar coupon from the bank steps to a crowded market and a classroom.",
+ "line_cn": "跟着经纪人手中的四美元息票，从银行门前走进交易市场和教室。",
+ "uses": [
+  "Economic explainers",
+  "Public policy stories",
+  "Classroom animations"
+ ],
+ "frame_sec": 20.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money",
+   "world"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful",
+   "energetic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "infographics-flat-motion",
+  "title": "Bold Flat Motion Infographic",
+  "reference": "The Infographics Show",
+  "license": "MIT"
+ }
+}

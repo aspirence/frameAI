@@ -1,0 +1,46 @@
+{
+ "slug": "clean-vector",
+ "num": "190",
+ "en": "Clean Vector",
+ "cn": "极简矢量视觉科普",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "How Compound Decisions Wire a Habit Loop",
+ "film_cn": "每天的小决定，如何连成习惯回路",
+ "line": "A tiny runner pushes a giant switch. Each morning, a colored signal traces the habit taking shape.",
+ "line_cn": "小人奋力推动巨型开关，彩色信号沿着每天晨跑的路线，逐渐连成习惯回路。",
+ "uses": [
+  "Habit formation and behavioral science",
+  "Feedback loops and control systems",
+  "Visual lessons about daily routines"
+ ],
+ "frame_sec": 12,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind",
+   "science"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "clean",
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "clean-vector-explainer",
+  "title": "Clean Vector Explainer",
+  "reference": "Simply Animated Visuals",
+  "license": "MIT"
+ }
+}

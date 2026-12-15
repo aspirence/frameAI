@@ -1,0 +1,44 @@
+{
+ "slug": "receipt-unroll",
+ "num": "119",
+ "en": "Receipt Unroll",
+ "cn": "长账单逐项暴击揭秘",
+ "category_en": "Print & Printmaking",
+ "category_cn": "印刷版画",
+ "film": "The $400 cabin receipt",
+ "film_cn": "一张 400 美元的小木屋账单",
+ "line": "An adding machine follows a cabin quote all the way to checkout.",
+ "line_cn": "从小木屋报价一路追到账单底部，逐笔圈出加收费用。",
+ "uses": [
+  "Checkout breakdowns",
+  "Travel budgets",
+  "Fee investigations"
+ ],
+ "frame_sec": 6.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money",
+   "daily"
+  ],
+  "kind": "numbers",
+  "look": "paper",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "receipt-expose-scroll",
+  "title": "Itemized Cost Receipt Unroll",
+  "license": "MIT"
+ }
+}

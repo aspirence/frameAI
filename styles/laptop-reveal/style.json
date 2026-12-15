@@ -1,0 +1,44 @@
+{
+ "slug": "laptop-reveal",
+ "num": "104",
+ "en": "Laptop Reveal",
+ "cn": "3D 笔记本实机揭幕",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Titanium Laptop · Daylight Studio",
+ "film_cn": "日光摄影棚 · 钛色笔记本",
+ "line": "A hinged notebook opens on a porcelain turntable. Its live blue display carries the camera into a personalized repository launch.",
+ "line_cn": "瓷面展台上的笔记本缓缓开盖，镜头掠过实时蓝色屏幕，带出仓库名称与安装命令。",
+ "uses": [
+  "SaaS & developer tool launches",
+  "Product Hunt & X announcement videos",
+  "AI desktop app walkthroughs"
+ ],
+ "frame_sec": 7.7,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "macbook-3d-showcase",
+  "title": "Titanium Laptop Reveal",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "cosmic-scale",
+ "num": "201",
+ "en": "Cosmic Scale",
+ "cn": "航天与星际尺度三维演进",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Beyond the Cloud Tops",
+ "film_cn": "云海之上",
+ "line": "Follow a silver research aircraft above the clouds, then pull back from a solar loop to the observable universe.",
+ "line_cn": "贴近云海中的银色科考飞机，再从太阳边缘的日珥拉远，直至可观测宇宙。",
+ "uses": [
+  "Aviation documentaries",
+  "Solar physics",
+  "Astronomical scale comparisons"
+ ],
+ "frame_sec": 6.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "numbers",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "science-scale-journeys",
+  "title": "3D Aerospace & Cosmic Scale",
+  "reference": "Science Time",
+  "license": "MIT"
+ }
+}

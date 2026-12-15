@@ -1,0 +1,45 @@
+{
+ "slug": "senate-tokens",
+ "num": "176",
+ "en": "Senate Tokens",
+ "cn": "棋子议政平面图",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "The Grain Vote",
+ "film_cn": "一票定粮船去留",
+ "line": "Follow a single square across the senate floor and watch a tied vote release three ships.",
+ "line_cn": "一枚方棋穿过议事厅，打破平票，三艘粮船就此出港。",
+ "uses": [
+  "Parliamentary votes",
+  "Faction realignments",
+  "Trade and political history"
+ ],
+ "frame_sec": 18,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "why",
+  "look": "diagram",
+  "moods": [
+   "retro"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "token-senate-diagram",
+  "title": "Senate Token Diagram",
+  "reference": "Historia Civilis",
+  "license": "MIT"
+ }
+}

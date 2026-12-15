@@ -1,0 +1,44 @@
+{
+ "slug": "fleet-tracks",
+ "num": "177",
+ "en": "Fleet Tracks",
+ "cn": "舰队航迹作战图解",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Two Carriers Sunk in a Day",
+ "film_cn": "同一天沉没的两艘航母",
+ "line": "Follow two white tracks across a midnight sea and watch the order of events reverse.",
+ "line_cn": "沿着深蓝海面上的两组白色虚线，回看先中弹的航母如何撑到了最后。",
+ "uses": [
+  "Naval history",
+  "Parallel event timelines",
+  "Fleet movements"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "flotilla-track-diagram",
+  "title": "Flotilla Track Diagram",
+  "reference": "Historigraph",
+  "license": "MIT"
+ }
+}

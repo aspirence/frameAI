@@ -1,0 +1,43 @@
+{
+ "slug": "terminal-launch",
+ "num": "126",
+ "en": "Terminal Launch",
+ "cn": "毛玻璃终端工具演示",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Zero to 1080p Launch Video in One npx Command",
+ "film_cn": "一行 npx 命令：285 毫秒并发直出 1080p 发布大片",
+ "line": "Translucent terminal over an aurora desktop running a one-line build alongside a live preview window.",
+ "line_cn": "极光桌面上的半透明现代终端，演示一行命令并行构建与实时预览联动。",
+ "uses": [
+  "Open-source CLI & developer SDK launches",
+  "GitHub README & Product Hunt release trailers",
+  "AI coding agent & build-tool announcements"
+ ],
+ "frame_sec": 8.2,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "cli-terminal-launch",
+  "title": "Frosted CLI Walkthrough",
+  "license": "MIT"
+ }
+}

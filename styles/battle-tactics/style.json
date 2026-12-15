@@ -1,0 +1,45 @@
+{
+ "slug": "battle-tactics",
+ "num": "162",
+ "en": "Battle Tactics",
+ "cn": "立体战役推演地图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Cannae 216 BC: Anatomy of a Perfect Double Envelopment",
+ "film_cn": "公元前216年坎尼会战：剖析一场完美的双翼包围战",
+ "line": "Rank by rank, an army disappears inside a closing crescent on a sculpted parchment map.",
+ "line_cn": "羊皮纸浮雕地图上，弧形战线逐渐收拢，将整支军队围在中央。",
+ "uses": [
+  "Ancient history documentaries",
+  "Battlefield reconstructions",
+  "Animated campaign maps"
+ ],
+ "frame_sec": 18.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "retro",
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "battle-map-tactics",
+  "title": "Tactical Battle Maps",
+  "reference": "Kings and Generals",
+  "license": "MIT"
+ }
+}

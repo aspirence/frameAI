@@ -1,0 +1,44 @@
+{
+ "slug": "command-bar",
+ "num": "107",
+ "en": "Command Bar",
+ "cn": "快捷命令流光面板",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Ship Global Infrastructure From One ⌘K Bar",
+ "film_cn": "一键 ⌘K 极速部署：空间极光毛玻璃官宣片",
+ "line": "Aurora mesh-gradient shader behind a frosted spotlight bar, keystroke search, and edge deployment pulse.",
+ "line_cn": "极光流体制图着色器衬底，聚焦毛玻璃搜索栏实时输入与全球节点响应。",
+ "uses": [
+  "Developer productivity & AI CLI/IDE tools",
+  "Cloud edge, serverless & API platform launches",
+  "Linear / Raycast style SaaS feature drops"
+ ],
+ "frame_sec": 4.8,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "business"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "spatial-command-k",
+  "title": "Command-K Spotlight",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "liquid-glass",
+ "num": "229",
+ "en": "Liquid Glass",
+ "cn": "液态毛玻璃与衬线宣言",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Clarity · An Optical Mobile",
+ "film_cn": "清晰 · 光学动态雕塑",
+ "line": "Three turning optics bring a suspended pair of crimson and cobalt spheres into and out of focus.",
+ "line_cn": "三枚旋转的光学镜片映照悬挂的绯红与钴蓝双球，时而相合，时而分离。",
+ "uses": [
+  "Design manifestos",
+  "Luxury object reveals",
+  "Material studies"
+ ],
+ "frame_sec": 11.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "art",
+   "business"
+  ],
+  "kind": "essay",
+  "look": "product",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "liquid-glass-manifesto",
+  "title": "Liquid Glass & Serif Manifesto",
+  "license": "MIT"
+ }
+}

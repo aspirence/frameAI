@@ -1,0 +1,46 @@
+{
+ "slug": "satire-punch",
+ "num": "117",
+ "en": "Satire Punch",
+ "cn": "高能吐槽硬核科普",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "Why Every 'Simple' Fix Breaks Three Things",
+ "film_cn": "为什么每次「简单修一下」都会弄坏三样东西？",
+ "line": "A smug stick figure makes one tiny change. Hand-lettered punchlines and a row of toppling dominoes do the rest.",
+ "line_cn": "火柴人自作聪明动了一个开关，手写大字和倒下的骨牌接连揭晓后果。",
+ "uses": [
+  "Satirical science and technology explainers",
+  "Study habits and dubious productivity hacks",
+  "Short cause-and-effect countdowns"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science",
+   "tech"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful",
+   "energetic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "satire-punch-explainer",
+  "title": "Satire Punch Explainer",
+  "reference": "The Angry Explainer",
+  "license": "MIT"
+ }
+}

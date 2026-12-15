@@ -1,0 +1,46 @@
+{
+ "slug": "subject-map",
+ "num": "223",
+ "en": "Subject Map",
+ "cn": "学科全景知识导图",
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "The Map of Physics",
+ "film_cn": "物理学地图",
+ "line": "Follow a falling apple, a curved grid and a photon across one hand-lettered map of physics.",
+ "line_cn": "从一颗下落的苹果，到弯曲的时空和一束光，沿手绘地图看懂物理学的三个分支。",
+ "uses": [
+  "Subject overviews",
+  "Illustrated book summaries",
+  "Scientific family trees"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science",
+   "mind"
+  ],
+  "kind": "why",
+  "look": "ink",
+  "moods": [
+   "playful",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "domain-knowledge-poster",
+  "title": "Subject Map & Knowledge Poster",
+  "reference": "Domain of Science",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "structure-sketch",
+ "num": "206",
+ "en": "Structure Sketch",
+ "cn": "建筑结构受力简图课堂",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "What Keeps a Retaining Wall Upright?",
+ "film_cn": "挡土墙为什么不会翻倒？",
+ "line": "Trace a load through a concrete section with force arrows, bending diagrams and a rotating cutaway.",
+ "line_cn": "从混凝土剖面的受力箭头读到弯矩图，再转动三维切片看清荷载如何传递。",
+ "uses": [
+  "Civil engineering lectures",
+  "Structural mechanics exam review",
+  "Foundation and retaining wall cutaways"
+ ],
+ "frame_sec": 14,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "structural-load-sketch",
+  "title": "Structural Load Sketches",
+  "reference": "Structures Explained",
+  "license": "MIT"
+ }
+}

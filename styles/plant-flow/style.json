@@ -1,0 +1,44 @@
+{
+ "slug": "plant-flow",
+ "num": "207",
+ "en": "Plant Flow",
+ "cn": "工业流程剖视动画",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How a Refinery Tower Separates Crude Oil",
+ "film_cn": "炼油厂的分馏塔如何分离原油？",
+ "line": "Follow a stream through a cutaway plant, from the feed pipe to a glass of separated product.",
+ "line_cn": "剖开银色塔身，沿管线和塔盘追踪原料如何变成一杯琥珀色馏分。",
+ "uses": [
+  "Refinery and chemical plant walkthroughs",
+  "Industrial process training",
+  "Fluid systems and separation equipment"
+ ],
+ "frame_sec": 19,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "industrial-flow-cutaway",
+  "title": "Industrial Flow Cutaway",
+  "reference": "JAES Company",
+  "license": "MIT"
+ }
+}

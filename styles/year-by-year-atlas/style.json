@@ -1,0 +1,45 @@
+{
+ "slug": "year-by-year-atlas",
+ "num": "169",
+ "en": "Year-by-Year Atlas",
+ "cn": "版图逐年变形地图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "The Early Caliphates, 632–721 CE",
+ "film_cn": "早期哈里发国家的版图变迁，公元 632 至 721 年",
+ "line": "Follow a moving frontier one year at a time, from the whole continent down to a single strait.",
+ "line_cn": "年份逐格跳动，疆界沿海岸推进，圆形放大图追踪关键海峡与城市。",
+ "uses": [
+  "Political geography",
+  "Historical border changes",
+  "Regional diffusion maps"
+ ],
+ "frame_sec": 7.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "polity-year-morph",
+  "title": "Year-by-Year Political Atlas",
+  "reference": "Ollie Bye",
+  "license": "MIT"
+ }
+}

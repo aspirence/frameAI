@@ -1,0 +1,44 @@
+{
+ "slug": "5-second-quiz",
+ "num": "118",
+ "en": "5-Second Quiz",
+ "cn": "5 秒倒计时互动竞猜短片",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "One punch through three folds",
+ "film_cn": "三次对折后的一孔之谜",
+ "line": "Three folds, one hole, and five seconds to call the result.",
+ "line_cn": "三次对折，打一个孔。给你五秒猜展开后的图案。",
+ "uses": [
+  "Spatial puzzles",
+  "Classroom warm-ups",
+  "Pause-and-guess reels"
+ ],
+ "frame_sec": 15,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "quiz",
+  "look": "objects",
+  "moods": [
+   "playful"
+  ],
+  "studio": "shorts"
+ },
+ "like": "countdown",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "quiz-countdown-hook",
+  "title": "5-Second Brain-Teaser Quiz Reel",
+  "license": "MIT"
+ }
+}

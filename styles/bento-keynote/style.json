@@ -1,0 +1,44 @@
+{
+ "slug": "bento-keynote",
+ "num": "109",
+ "en": "Bento Keynote",
+ "cn": "发布会级 Bento 矩阵",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Present Six Flagship Specs in One Keynote Grid",
+ "film_cn": "昼光钛银 Bento 矩阵：六大核心卖点一镜到底",
+ "line": "Daylight architectural Bento layout with macro camera dives into custom silicon and performance tiles.",
+ "line_cn": "昼光银建筑感多宫格排版，支持向芯片核心与性能指标平滑推镜特写。",
+ "uses": [
+  "Apple-style hardware & flagship v2.0 keynotes",
+  "AI model benchmark & capability summary walls",
+  "SaaS changelog & multi-feature launch reels"
+ ],
+ "frame_sec": 16.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "bento-keynote",
+  "title": "Keynote Bento Grid",
+  "license": "MIT"
+ }
+}

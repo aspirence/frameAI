@@ -1,0 +1,45 @@
+{
+ "slug": "empire-ranking",
+ "num": "170",
+ "en": "Empire Ranking",
+ "cn": "帝国排行时间轴",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Largest Empires • Five Peaks from 720 to 1920",
+ "film_cn": "大帝国的鼎盛版图 · 公元720年至1920年",
+ "line": "Follow five empires across the map and watch each take its place by peak land area.",
+ "line_cn": "沿时间轴看五个帝国的鼎盛版图，比较它们的最大疆域面积。",
+ "uses": [
+  "Historical geography",
+  "Territorial comparisons",
+  "Rankings over time"
+ ],
+ "frame_sec": 20.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "ranking",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "empire-rank-timeline",
+  "title": "Empire Rank Timeline",
+  "reference": "Cottereau",
+  "license": "MIT"
+ }
+}

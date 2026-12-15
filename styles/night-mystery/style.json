@@ -1,0 +1,44 @@
+{
+ "slug": "night-mystery",
+ "num": "154",
+ "en": "Night Mystery",
+ "cn": "电影级暗夜三维悬疑场景",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The Second Light",
+ "film_cn": "第二道光",
+ "line": "A search helicopter banks over a mountain lake. A second light holds still above the water.",
+ "line_cn": "搜救直升机侧倾飞过山湖，另一道光却悬停在水面上方。",
+ "uses": [
+  "Night searches",
+  "Eyewitness reconstructions",
+  "Unexplained encounters"
+ ],
+ "frame_sec": 11,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "crime"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "macmave-3d-mystery",
+  "title": "Noir 3D Night Mystery Scene",
+  "reference": "Mac Mave Studios",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,12 @@
+CREDITS · Halftone Map (halftone-map) · explainer-video's vox-halftone, https://github.com/doorlessai/explainer-video at 94d8889 (MIT: core/explainer/LICENSE)
+
+The four pictures embedded in index.html, as the original guide (../STYLE.md) credits them:
+- Coast: EOxCloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0
+  (LICENSES/CC-BY-4.0.txt). https://cloudless.eox.at. Colour graded, shaded and vertically exaggerated.
+- Elevation: Mapzen Terrain Tiles on AWS (Terrarium tiles), resampled. https://registry.opendata.aws/terrain-tiles/;
+  data credits: https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+- Photograph: "Vancouver Skyline" by Rob Holland, CC BY 2.0 (LICENSES/CC-BY-2.0.txt).
+  https://commons.wikimedia.org/wiki/File:Vancouver_Skyline.jpg. Resized, cropped and annotated.
+- Night lights: NASA Earth Observatory, Black Marble 2016 (LICENSES/LicenseRef-PublicDomain.txt).
+  https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/. Resampled, reprojected and tinted.
+Keep these credits with any film that uses these pictures. Everything else is drawn in code.

@@ -1,0 +1,44 @@
+{
+ "slug": "ancient-mapboard",
+ "num": "175",
+ "en": "Ancient Mapboard",
+ "cn": "上古文明地图板",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Who Were the Philistines?",
+ "film_cn": "非利士人是谁？",
+ "line": "Ink portraits give way to a parchment atlas of sea crossings, coastal cities and painted pottery.",
+ "line_cn": "从羽冠人物群像推入羊皮纸地图，沿海路、古城与彩陶纹样追寻文明的足迹。",
+ "uses": [
+  "Ancient history explainers",
+  "Migration and settlement maps",
+  "Archaeological finds in context"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "retro"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "ancient-civ-mapboard",
+  "title": "Ancient Civilization Mapboard",
+  "reference": "Epimetheus",
+  "license": "MIT"
+ }
+}

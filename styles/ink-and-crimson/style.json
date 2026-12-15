@@ -1,0 +1,46 @@
+{
+ "slug": "ink-and-crimson",
+ "num": "150",
+ "en": "Ink & Crimson",
+ "cn": "冷灰线条与单点猩红视觉随笔",
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "The Night Is Yours",
+ "film_cn": "夜晚属于你",
+ "line": "A shadow offers one more minute. A bedside clock keeps the receipt.",
+ "line_cn": "影子说，再看一分钟。床头的闹钟记下了代价。",
+ "uses": [
+  "Personal essays about attention and sleep",
+  "Visual investigations of hidden costs",
+  "Short psychological parables"
+ ],
+ "frame_sec": 10,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind",
+   "daily"
+  ],
+  "kind": "essay",
+  "look": "ink",
+  "moods": [
+   "cinematic",
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "dayone-docu-essay",
+  "title": "Monochrome Ink & Crimson Essay",
+  "reference": "Day One Films",
+  "license": "MIT"
+ }
+}

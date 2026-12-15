@@ -1,0 +1,45 @@
+{
+ "slug": "moving-structures",
+ "num": "199",
+ "en": "Moving Structures",
+ "cn": "电影感三维建筑与工程科普",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The Road That Rises",
+ "film_cn": "会升起的路",
+ "line": "A cargo ship approaches a low bridge. Four counterweights sink as the road rises above the mast.",
+ "line_cn": "货船驶近低桥，四组配重同步下沉，桥面升至桅杆上方。",
+ "uses": [
+  "Civil engineering",
+  "Moving architecture",
+  "Port infrastructure"
+ ],
+ "frame_sec": 6,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "scene",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "hoog-3d-monolith",
+  "title": "Stylized 3D Civil Engineering",
+  "reference": "Hoog",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "clinical-procedure",
+ "num": "211",
+ "en": "Clinical Procedure",
+ "cn": "临床手术／分娩流程 3D",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How a Cesarean Birth Works",
+ "film_cn": "剖宫产是怎样进行的？",
+ "line": "Follow a birth from the first incision to the last stitch with close surgical views and a four-stage timeline.",
+ "line_cn": "从切口到缝合，用手术特写和四段时间轴讲清剖宫产的过程。",
+ "uses": [
+  "Childbirth education",
+  "Patient guides to surgery",
+  "Anatomy and clinical procedures"
+ ],
+ "frame_sec": 6.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health",
+   "family"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "clinical-procedure-3d",
+  "title": "Clinical Procedures & Childbirth in 3D",
+  "reference": "RMH Animations",
+  "license": "MIT"
+ }
+}

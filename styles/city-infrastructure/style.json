@@ -1,0 +1,45 @@
+{
+ "slug": "city-infrastructure",
+ "num": "205",
+ "en": "City Infrastructure",
+ "cn": "市政基础设施爆炸分解动画",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How the Internet Crosses an Ocean",
+ "film_cn": "互联网如何跨越大洋",
+ "line": "Lift a city street, peel back a submarine cable and follow a flash of light across the Atlantic.",
+ "line_cn": "抬起街区、逐层拆开海缆，跟随一道光穿越大西洋。",
+ "uses": [
+  "Submarine fiber and urban broadband",
+  "District heating and water mains",
+  "Power distribution and underground utilities"
+ ],
+ "frame_sec": 20,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering",
+   "tech"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "civic-infra-exploded",
+  "title": "Civic Infrastructure Exploded",
+  "reference": "Exploded Works",
+  "license": "MIT"
+ }
+}

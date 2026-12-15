@@ -1,0 +1,45 @@
+{
+ "slug": "flight-radar",
+ "num": "147",
+ "en": "Flight Radar",
+ "cn": "航班雷达与黑匣子复盘",
+ "category_en": "Light & Lines",
+ "category_cn": "发光线条",
+ "film": "After the last return",
+ "film_cn": "最后一次回波之后",
+ "line": "Radar loses Flight 721. The recorders capture another 36 seconds.",
+ "line_cn": "721 航班从雷达上消失后，黑匣子又记录了 36 秒。",
+ "uses": [
+  "Flight data reconstruction",
+  "ATC track visualizations",
+  "Recorder chronology"
+ ],
+ "frame_sec": 12,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "crime",
+   "engineering"
+  ],
+  "kind": "timeline",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "aviation-blackbox-radar",
+  "title": "Flight Radar & Black-Box Timeline",
+  "reference": "Mini Air Crash Investigation",
+  "license": "MIT"
+ }
+}

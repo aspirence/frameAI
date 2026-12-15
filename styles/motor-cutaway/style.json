@@ -1,0 +1,45 @@
+{
+ "slug": "motor-cutaway",
+ "num": "200",
+ "en": "Motor Cutaway",
+ "cn": "高精密三维电机与物理拆解",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How does a brushless motor turn a fan?",
+ "film_cn": "无刷电机如何带动风扇？",
+ "line": "Slide a motor apart and follow the current from copper windings to a spinning fan.",
+ "line_cn": "沿轴拆开电机，观察线圈电流如何带动风扇旋转。",
+ "uses": [
+  "Electric machines and drives",
+  "Electromagnetism",
+  "Mechanical cutaways"
+ ],
+ "frame_sec": 6,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering",
+   "science"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "lesics-engineering-3d",
+  "title": "3D Electromechanical Cutaway",
+  "reference": "Lesics",
+  "license": "MIT"
+ }
+}

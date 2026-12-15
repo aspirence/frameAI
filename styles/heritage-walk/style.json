@@ -1,0 +1,45 @@
+{
+ "slug": "heritage-walk",
+ "num": "192",
+ "en": "Heritage Walk",
+ "cn": "古迹建筑三维漫游",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Forum & Colonnade: Rebuilding Stone by Stone",
+ "film_cn": "广场与柱廊：一石一柱重建古罗马",
+ "line": "Descend from tiled rooftops to a Roman forum, walk beneath its marble arches and watch the roof rise one truss at a time.",
+ "line_cn": "从陶瓦屋顶俯瞰古罗马广场，沿石柱走进大理石拱廊，看木屋架逐榀升起。",
+ "uses": [
+  "Virtual heritage tours",
+  "Architectural reconstruction",
+  "Structural history explainers"
+ ],
+ "frame_sec": 15.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "calm"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "heritage-architecture-walk",
+  "title": "Heritage Architecture Walk",
+  "reference": "History in 3D",
+  "license": "MIT"
+ }
+}

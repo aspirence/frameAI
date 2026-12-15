@@ -1,0 +1,43 @@
+{
+ "slug": "code-diff-bench",
+ "num": "125",
+ "en": "Code Diff Bench",
+ "cn": "代码重构与性能火焰图",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "From O(n²) Bottleneck to 220x Speedup in 4 Lines",
+ "film_cn": "四行代码干掉 O(n²) 瓶颈：延迟从 840ms 暴降至 3.8ms",
+ "line": "Clean dark-mode editor showing a live algorithmic refactor alongside a collapsing latency flamegraph.",
+ "line_cn": "深色编辑器逐行呈现算法精简过程，右侧同步联动延迟骤降曲线。",
+ "uses": [
+  "Developer tool & compiler release notes",
+  "Performance optimization case studies",
+  "AI coding assistant PR & refactor demos"
+ ],
+ "frame_sec": 5.8,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "cinema-code-diff",
+  "title": "Code Diff & Flamegraph",
+  "license": "MIT"
+ }
+}

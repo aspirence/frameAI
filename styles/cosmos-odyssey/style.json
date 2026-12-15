@@ -1,0 +1,45 @@
+{
+ "slug": "cosmos-odyssey",
+ "num": "212",
+ "en": "Cosmos Odyssey",
+ "cn": "氛围宇宙漫游片",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Beyond the Observable Universe",
+ "film_cn": "可观测宇宙之外",
+ "line": "Drift through a spiral galaxy, follow filaments around a void and pull back to the horizon of visible space.",
+ "line_cn": "穿过旋涡星系，沿着纤维状结构掠过宇宙空洞，再拉远至可观测宇宙的边界。",
+ "uses": [
+  "Narrated astronomy documentaries",
+  "Cosmic distance comparisons",
+  "Large-scale structure flythroughs"
+ ],
+ "frame_sec": 3.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "story",
+  "look": "space",
+  "moods": [
+   "calm",
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "cosmos-ambient-odyssey",
+  "title": "Ambient Cosmos Odyssey",
+  "reference": "SEA",
+  "license": "MIT"
+ }
+}

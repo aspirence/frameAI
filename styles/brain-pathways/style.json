@@ -1,0 +1,45 @@
+{
+ "slug": "brain-pathways",
+ "num": "189",
+ "en": "Brain Pathways",
+ "cn": "神经通路医学图解",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Dopamine Reward Pathway",
+ "film_cn": "多巴胺奖赏通路",
+ "line": "Follow dopamine across a synapse, then compare a sharp spike with a gradual rise.",
+ "line_cn": "跟随多巴胺穿过突触间隙，再对照尖峰与缓升两条示意曲线。",
+ "uses": [
+  "Reward-system explainers",
+  "Habit psychology essays",
+  "Qualitative signal comparisons"
+ ],
+ "frame_sec": 8,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health",
+   "mind"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "dopamine-brain-spike",
+  "title": "Neural Pathway Medical Diagram",
+  "reference": "Alila Medical Media",
+  "license": "MIT"
+ }
+}

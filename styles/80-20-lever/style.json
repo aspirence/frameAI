@@ -1,0 +1,46 @@
+{
+ "slug": "80-20-lever",
+ "num": "218",
+ "en": "80/20 Lever",
+ "cn": "极简效率与杠杆图解",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The 80/20 Rule · Do More by Doing Less",
+ "film_cn": "二八定律 · 少做一点，收获更多",
+ "line": "Four iron weights, one gold ball. See how a small share of the work can drive most of the results.",
+ "line_cn": "四枚铁砝码，一颗金球。用长臂杠杆演示为什么少数任务能带来大部分成果。",
+ "uses": [
+  "Sales concentration analysis",
+  "Solopreneur time audits",
+  "Business book summaries"
+ ],
+ "frame_sec": 13,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind",
+   "money"
+  ],
+  "kind": "essay",
+  "look": "objects",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "pareto-80-20-lever",
+  "title": "Minimalist Productivity & Lever Diagram",
+  "reference": "Better Than Yesterday",
+  "license": "MIT"
+ }
+}

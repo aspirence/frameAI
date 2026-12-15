@@ -1,0 +1,44 @@
+{
+ "slug": "economy-gears",
+ "num": "157",
+ "en": "Economy Gears",
+ "cn": "宏观经济齿轮传动图",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "How the Credit Cycle Works",
+ "film_cn": "信贷周期如何运转",
+ "line": "A brass gear train shows how a rate change travels through credit, spending, inflation and asset prices.",
+ "line_cn": "五枚黄铜齿轮演示利率变化如何传导至信贷、消费、通胀和资产价格。",
+ "uses": [
+  "Macroeconomic cycle & central bank explainers",
+  "Interest rate, inflation & liquidity breakdowns",
+  "Asset allocation & market regime deep dives"
+ ],
+ "frame_sec": 18,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money"
+  ],
+  "kind": "why",
+  "look": "diagram",
+  "moods": [
+   "retro"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "macro-cycle-clock",
+  "title": "Macroeconomic Gear Train",
+  "reference": "Principles by Ray Dalio",
+  "license": "MIT"
+ }
+}

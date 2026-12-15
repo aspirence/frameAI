@@ -1,0 +1,44 @@
+{
+ "slug": "phone-studio",
+ "num": "106",
+ "en": "Phone Studio",
+ "cn": "3D 移动应用摄影棚",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Launch Mobile Apps in Warm 3D Studio Space",
+ "film_cn": "告别平庸录屏：暖棚 3D 灵动岛实机大片",
+ "line": "Warm cyclorama 3D smartphone showcase with live Dynamic Island waveforms and swipeable cards.",
+ "line_cn": "暖调摄影棚灯光下的 3D 手机旋转特写，呈现灵动岛声波与卡片交互。",
+ "uses": [
+  "iOS & Android flagship app launches",
+  "AI voice assistant & fintech promos",
+  "App Store preview & Reels ads"
+ ],
+ "frame_sec": 6.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "iphone-spatial-reel",
+  "title": "Mobile Studio Reel",
+  "license": "MIT"
+ }
+}

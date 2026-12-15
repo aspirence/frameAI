@@ -1,0 +1,46 @@
+{
+ "slug": "desktop-stickman",
+ "num": "219",
+ "en": "Desktop Stickman",
+ "cn": "桌面交互火柴人动画",
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "Cursor Rebellion: Animation vs Code",
+ "film_cn": "光标起义：动画大战代码",
+ "line": "A stick figure steals the marquee tool and turns the tables on a very pushy cursor.",
+ "line_cn": "火柴人从工具栏拽下选框，反手框住了追着它跑的光标。",
+ "uses": [
+  "Wordless physical comedy",
+  "Creative software demos",
+  "Coding stories"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "art"
+  ],
+  "kind": "story",
+  "look": "ink",
+  "moods": [
+   "playful",
+   "energetic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "desktop-stickman-studio",
+  "title": "Desktop Stickman Animation",
+  "reference": "Alan Becker",
+  "license": "MIT"
+ }
+}
