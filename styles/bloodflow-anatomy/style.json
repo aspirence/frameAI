@@ -1,0 +1,44 @@
+{
+ "slug": "bloodflow-anatomy",
+ "num": "210",
+ "en": "Bloodflow Anatomy",
+ "cn": "清晰解剖结构与生理过程演示",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Blood and the Return to the Heart",
+ "film_cn": "血液的组成与静脉回流",
+ "line": "Follow a red cell through a vessel, examine separated blood and watch a valve close in a leg vein.",
+ "line_cn": "从血管横切面里的红细胞到分层的血液样本，再沿小腿静脉观察瓣膜如何闭合。",
+ "uses": [
+  "Blood composition",
+  "Anatomical landmarks",
+  "Venous flow"
+ ],
+ "frame_sec": 18.3,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "organ-physiology-anim",
+  "title": "Clean Clinical Anatomy & Bloodflow",
+  "reference": "AniMedical Animations",
+  "license": "MIT"
+ }
+}

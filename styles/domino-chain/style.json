@@ -1,0 +1,45 @@
+{
+ "slug": "domino-chain",
+ "num": "217",
+ "en": "Domino Chain",
+ "cn": "三维多米诺复利连锁",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The Thirtieth Domino",
+ "film_cn": "第三十块骨牌有多高？",
+ "line": "A steel ball tips a five-centimetre domino. The thirtieth towers over the park at 101 metres.",
+ "line_cn": "钢珠撞倒五厘米高的第一块骨牌，连锁反应一路传到公园里高达一百零一米的第三十块。",
+ "uses": [
+  "Compounding habits, strategy & leverage essays",
+  "Startup flywheel, growth & viral loop explainers",
+  "Financial compounding & systemic risk stories"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind",
+   "money"
+  ],
+  "kind": "essay",
+  "look": "objects",
+  "moods": [
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "domino-chain-3d",
+  "title": "Exponential Domino Chain",
+  "reference": "Domino effect simulation Dude",
+  "license": "MIT"
+ }
+}

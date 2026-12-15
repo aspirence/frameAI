@@ -1,0 +1,44 @@
+{
+ "slug": "isometric-system",
+ "num": "128",
+ "en": "Isometric System",
+ "cn": "等距云原生架构图解",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "System Design Interview - How a Cache Speeds Up Reads",
+ "film_cn": "系统设计面试：缓存如何加快用户资料读取",
+ "line": "Follow a profile request through an isometric server pool, Redis and PostgreSQL on a white diagram board.",
+ "line_cn": "在白底等距架构图上，跟随一次用户资料请求穿过服务器池、Redis 和 PostgreSQL。",
+ "uses": [
+  "System design explainers",
+  "Cloud infrastructure & SRE postmortems",
+  "Enterprise SaaS scalability & SLA decks"
+ ],
+ "frame_sec": 13.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "system-arch-iso",
+  "title": "Isometric Cloud Diagram",
+  "reference": "ByteByteGo",
+  "license": "MIT"
+ }
+}

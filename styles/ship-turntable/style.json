@@ -1,0 +1,45 @@
+{
+ "slug": "ship-turntable",
+ "num": "214",
+ "en": "Ship Turntable",
+ "cn": "影视舰船美学转台拆解",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Why Does the Magpie Have Such Long Legs?",
+ "film_cn": "喜鹊号的腿为什么这么长？",
+ "line": "Orbit a weathered cargo tug, duck beneath its hull and measure the gap that makes the whole design work.",
+ "line_cn": "环绕一艘漆面斑驳的货运飞船，钻到船腹下，量一量高脚起落架给货舱留了多少空间。",
+ "uses": [
+  "Fictional spacecraft design critiques",
+  "Vehicle scale comparisons",
+  "Science fiction production design"
+ ],
+ "frame_sec": 4,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering",
+   "art"
+  ],
+  "kind": "why",
+  "look": "objects",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "canon-ship-turntable",
+  "title": "Cinematic Ship Turntable",
+  "reference": "EC Henry",
+  "license": "MIT"
+ }
+}

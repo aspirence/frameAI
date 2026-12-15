@@ -1,0 +1,44 @@
+{
+ "slug": "sea-campaign",
+ "num": "153",
+ "en": "Sea Campaign",
+ "cn": "戏剧化三维历史战役",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "The Narrow Sea",
+ "film_cn": "穿越狭海",
+ "line": "A commander signals through a break in the storm. A painted chart follows his fleet through the narrows.",
+ "line_cn": "风暴暂歇，统帅挥手发令。镜头切入手绘海图，追随舰队穿越海峡。",
+ "uses": [
+  "Ancient campaigns",
+  "Naval history",
+  "Command portraits"
+ ],
+ "frame_sec": 6,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "epichistory-3d-campaign",
+  "title": "Atmospheric 3D Historical Campaign",
+  "reference": "Epic History",
+  "license": "MIT"
+ }
+}

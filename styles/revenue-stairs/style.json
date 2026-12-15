@@ -1,0 +1,45 @@
+{
+ "slug": "revenue-stairs",
+ "num": "113",
+ "en": "Revenue Stairs",
+ "cn": "独立开发营收里程碑",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Fieldnote • The first $50,000",
+ "film_cn": "Fieldnote 的第一个五万美元月",
+ "line": "Follow the first subscription through a sapphire ledger to a five-figure monthly run rate.",
+ "line_cn": "从第一笔订阅开始，沿着蓝宝石色增长曲线，见证月经常性收入突破五万美金。",
+ "uses": [
+  "Founder updates",
+  "Subscription product launches",
+  "Revenue retrospectives"
+ ],
+ "frame_sec": 5.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators",
+   "money"
+  ],
+  "kind": "numbers",
+  "look": "objects",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "founder-mrr-milestone",
+  "title": "Founder Revenue Milestone",
+  "license": "MIT"
+ }
+}

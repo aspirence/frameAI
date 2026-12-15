@@ -1,0 +1,45 @@
+{
+ "slug": "launch-day",
+ "num": "110",
+ "en": "Launch Day",
+ "cn": "产品首发路演短片",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Stop Paying the Tool Tax — #1 Product of the Day",
+ "film_cn": "终结高昂工具税：冲击 Product Hunt 日榜第一",
+ "line": "Before-and-after workflow contrast, 3D product card flip, maker quotes, and launch-day milestone lockup.",
+ "line_cn": "从繁琐旧流程对比切入三维产品翻转亮相、真实口碑墙与首发勋章定格。",
+ "uses": [
+  "Product Hunt launch day #1 gallery trailers",
+  "Open-source & indie SaaS problem-to-solution reels",
+  "High-converting landing page hero videos"
+ ],
+ "frame_sec": 10.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "creators"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "energetic",
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "product-hunt-teaser",
+  "title": "Launch Day Reel",
+  "license": "MIT"
+ }
+}

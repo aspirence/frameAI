@@ -1,0 +1,44 @@
+{
+ "slug": "unit-cards",
+ "num": "166",
+ "en": "Unit Cards",
+ "cn": "编制装备卡组图解",
+ "category_en": "Print & Printmaking",
+ "category_cn": "印刷版画",
+ "film": "Why add a third truck?",
+ "film_cn": "为什么要增配第三辆救护车？",
+ "line": "Follow one field ambulance from an empty slot on a team card to the platoon inventory.",
+ "line_cn": "从一张小队卡上的空位，追踪一辆野战救护车如何改变全排的车辆分配。",
+ "uses": [
+  "Unit organization charts",
+  "Illustrated equipment inventories",
+  "Before and after comparisons"
+ ],
+ "frame_sec": 16.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "why",
+  "look": "paper",
+  "moods": [
+   "retro"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "military-toe-cards",
+  "title": "Military TO&E Cards",
+  "reference": "Battle Order",
+  "license": "MIT"
+ }
+}

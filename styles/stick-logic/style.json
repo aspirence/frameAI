@@ -1,0 +1,46 @@
+{
+ "slug": "stick-logic",
+ "num": "224",
+ "en": "Stick Logic",
+ "cn": "极简黑白火柴人逻辑图解",
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "Who Gets the Hat?",
+ "film_cn": "船长帽归谁？",
+ "line": "Nine pirates, three candidates and a single very important hat.",
+ "line_cn": "九名海盗，三位候选人，只有一顶船长帽。",
+ "uses": [
+  "Voting systems",
+  "Game theory",
+  "Rules and incentives"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "mind"
+  ],
+  "kind": "why",
+  "look": "ink",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "like": "stick-explainer",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "cgpgrey-stick-logic",
+  "title": "Monochrome Stick-Figure Logic",
+  "reference": "CGP Grey",
+  "license": "MIT"
+ }
+}

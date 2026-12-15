@@ -1,0 +1,44 @@
+{
+ "slug": "space-simulation",
+ "num": "216",
+ "en": "Space Simulation",
+ "cn": "科学级天体与轨道三维仿真",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Light Around a Black Hole",
+ "film_cn": "黑洞周围的光",
+ "line": "Follow light from an orbiting observatory to the warped image of a black hole’s disk.",
+ "line_cn": "从轨道望远镜出发，追踪黑洞引力如何弯折吸积盘的光。",
+ "uses": [
+  "Space observatories",
+  "Stellar outflows",
+  "Gravitational lensing"
+ ],
+ "frame_sec": 17,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "how",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "nasa-cosmos-sim",
+  "title": "Scientific Orbital & Space Simulation",
+  "reference": "NASA Goddard",
+  "license": "MIT"
+ }
+}

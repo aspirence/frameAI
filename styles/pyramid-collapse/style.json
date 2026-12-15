@@ -1,0 +1,45 @@
+{
+ "slug": "pyramid-collapse",
+ "num": "149",
+ "en": "Pyramid Collapse",
+ "cn": "三维庞氏金字塔崩塌",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "Who Paid the First Investor?",
+ "film_cn": "谁给第一位投资人付了钱？",
+ "line": "Trace a $100 deposit up a glass pyramid and watch the base split when the money stops.",
+ "line_cn": "跟随一笔 100 美元的存款，看资金如何流向塔顶，又如何在断流时引发崩塌。",
+ "uses": [
+  "Ponzi cash-flow explainers",
+  "Liquidity stress illustrations",
+  "Fraud investigations"
+ ],
+ "frame_sec": 20,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money",
+   "crime"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "ponzi-pyramid-collapse",
+  "title": "3D Ponzi Liquidity Collapse",
+  "reference": "Explains 101",
+  "license": "MIT"
+ }
+}

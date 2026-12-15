@@ -1,0 +1,45 @@
+{
+ "slug": "algorithm-visualizer",
+ "num": "129",
+ "en": "Algorithm Visualizer",
+ "cn": "算法路径可视化画布",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "Dijkstra vs A*: Watching Search Waves Collide",
+ "film_cn": "Dijkstra 与 A*：看两道搜索波相遇",
+ "line": "Watch two search fronts cross a river of violet ink and trace the same shortest path.",
+ "line_cn": "两道搜索波穿过紫色河谷，沿不同的探索轨迹找到同一条最短路径。",
+ "uses": [
+  "Shortest paths and route planning",
+  "Visual comparisons of search algorithms",
+  "Graph theory and optimization lessons"
+ ],
+ "frame_sec": 18.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "science"
+  ],
+  "kind": "versus",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "algorithm-manim-canvas",
+  "title": "Animated Algorithm Visualizer",
+  "reference": "Reducible",
+  "license": "MIT"
+ }
+}

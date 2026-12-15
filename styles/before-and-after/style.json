@@ -1,0 +1,44 @@
+{
+ "slug": "before-and-after",
+ "num": "111",
+ "en": "Before & After",
+ "cn": "改版前后滑动对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The last click",
+ "film_cn": "最后一次点击",
+ "line": "One checkout stays in register as a laser handle strips away competing controls.",
+ "line_cn": "让同一笔订单始终对齐，用激光滑杆擦除争抢注意力的控件。",
+ "uses": [
+  "Checkout redesign launches",
+  "UX case studies",
+  "Conversion experiment recaps"
+ ],
+ "frame_sec": 6.3,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "tech"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "before-after-ux-slider",
+  "title": "Before & After Split Wipe",
+  "license": "MIT"
+ }
+}

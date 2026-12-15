@@ -1,0 +1,44 @@
+{
+ "slug": "split-timeline",
+ "num": "145",
+ "en": "Split Timeline",
+ "cn": "双线同步逃脱复盘",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The Ten Seconds Before the Landing",
+ "film_cn": "落地前的十秒钟",
+ "line": "One clock follows a figure at a window and a car on the street until their paths meet.",
+ "line_cn": "窗边的人与街上的车共用一个倒计时，两条时间线在车顶交汇。",
+ "uses": [
+  "Escape and heist reconstructions",
+  "Parallel eyewitness accounts",
+  "Timed chains of events"
+ ],
+ "frame_sec": 21,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "crime"
+  ],
+  "kind": "timeline",
+  "look": "scene",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "split-timeline-heist",
+  "title": "Split Timeline Heist",
+  "reference": "Primal Space",
+  "license": "MIT"
+ }
+}

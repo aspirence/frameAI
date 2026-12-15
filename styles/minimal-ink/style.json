@@ -1,0 +1,44 @@
+{
+ "slug": "minimal-ink",
+ "num": "220",
+ "en": "Minimal Ink",
+ "cn": "极简思维哲理动画",
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "The Noise Subtraction Principle",
+ "film_cn": "噪音减法原理",
+ "line": "A reader loses their place. A little red bell shows how to get it back.",
+ "line_cn": "一声提示音，忘了读到哪一行。跟着一只红铃铛，找回专注。",
+ "uses": [
+  "Attention and habit explainers",
+  "Everyday psychology stories",
+  "Illustrated book lessons"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind"
+  ],
+  "kind": "essay",
+  "look": "ink",
+  "moods": [
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "mindset-minimal-ink",
+  "title": "Minimal Ink Mindset Essays",
+  "reference": "A Better Mind",
+  "license": "MIT"
+ }
+}

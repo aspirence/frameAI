@@ -1,0 +1,45 @@
+{
+ "slug": "history-spoof",
+ "num": "183",
+ "en": "History Spoof",
+ "cn": "Q版卡通趣味历史地图",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "The War of the Last Carrot",
+ "film_cn": "最后一根胡萝卜之战",
+ "line": "Two armies cross Europe for one carrot. A horse settles the dispute.",
+ "line_cn": "两军为最后一根胡萝卜远征，战马一口定胜负。",
+ "uses": [
+  "History spoofs",
+  "Animated campaign maps",
+  "Rivalry explainers"
+ ],
+ "frame_sec": 15.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "documentary"
+ },
+ "like": "comic-history",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "oversimplified-history-stage",
+  "title": "Comic Character & Map History",
+  "reference": "OverSimplified",
+  "license": "MIT"
+ }
+}

@@ -199,3 +199,12 @@ and wait for them before going on. In a Claude chat with the frameAI connector, 
 
 Style prompt files (`STYLE.md`) and the full guides are still being written; see `REWRITE.md`. Where a style has none, use its `style.json`
 and demo code as the reference.
+
+## Explainer styles
+
+128 styles have `"engine": "explainer"` in their `style.json`: explainer films drawn with the runtime in `core/explainer/` (from
+explainer-video, MIT). They come in 16:9 and 9:16 only (`formats`), so offer them for a 1:1 film only in another shape. Their `tags`
+say what each suits (`topics`, `kind` of video such as how it works or a story, `look`, `moods`), which helps pick three or four for a
+topic; `like` names a frameAI style with much the same look. Before building one, read `core/explainer/README.md` and the style's
+`STYLE.md` (and its demo: `sh plugin/skills/frameai/scripts/setup.sh demo <slug>` fetches it into a library installed without
+demos), then make the film as its own page that imports from `/core/explainer/runtime/`, and render it with the usual tools.

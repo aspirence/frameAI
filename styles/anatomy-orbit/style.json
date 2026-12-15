@@ -1,0 +1,44 @@
+{
+ "slug": "anatomy-orbit",
+ "num": "209",
+ "en": "Anatomy Orbit",
+ "cn": "三维解剖环绕教程",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Rotator Cuff | Four Muscles of the Shoulder",
+ "film_cn": "肩袖解剖：环绕观察四块肌肉",
+ "line": "Orbit a dissected shoulder and follow each golden muscle from the shoulder blade to the upper arm.",
+ "line_cn": "环绕观察肩部解剖模型，沿金色高亮肌束追踪每块肌肉从肩胛骨到肱骨的走向。",
+ "uses": [
+  "Musculoskeletal anatomy",
+  "Muscle attachment tutorials",
+  "Layer-by-layer anatomical dissections"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "anatomy-orbit-tutorial",
+  "title": "3D Anatomy Orbit Tutorial",
+  "reference": "AnatomyZone",
+  "license": "MIT"
+ }
+}

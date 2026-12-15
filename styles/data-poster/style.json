@@ -1,0 +1,46 @@
+{
+ "slug": "data-poster",
+ "num": "131",
+ "en": "Data Poster",
+ "cn": "动能数据海报",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "The Rise of Tesla in 2023",
+ "film_cn": "特斯拉的 2023 年交付成绩单",
+ "line": "A red electric sedan races from a factory floor to a global delivery tally, one illustrated chart at a time.",
+ "line_cn": "一辆红色电动轿车驶出工厂，带出季度排名、车型占比和全球交付节奏。",
+ "uses": [
+  "EV and hardware launches",
+  "Quarterly company results",
+  "Product mix and growth comparisons"
+ ],
+ "frame_sec": 15.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "money"
+  ],
+  "kind": "numbers",
+  "look": "diagram",
+  "moods": [
+   "retro",
+   "energetic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "kinetic-data-poster",
+  "title": "Kinetic Data Poster",
+  "reference": "Visual Capitalist",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "old-vs-new",
+ "num": "135",
+ "en": "Old vs New",
+ "cn": "传统与 AI 效率分屏对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The Same Cut · Two edit clocks",
+ "film_cn": "同一条片 · 两只剪辑时钟",
+ "line": "Run one edit through a tangled timeline and a single command.",
+ "line_cn": "让同一条剪辑任务跑过手工时间线与单指令产线。",
+ "uses": [
+  "Editing workflow comparisons",
+  "Creator time studies",
+  "Command-line demos"
+ ],
+ "frame_sec": 11.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators",
+   "tech"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "energetic",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "old-vs-new-workflow",
+  "title": "Manual vs. AI Split Comparison",
+  "license": "MIT"
+ }
+}

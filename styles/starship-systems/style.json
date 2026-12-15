@@ -1,0 +1,44 @@
+{
+ "slug": "starship-systems",
+ "num": "213",
+ "en": "Starship Systems",
+ "cn": "科幻舰体系统剖视",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Can the Kestrel’s Q-Drive Double Its Thrust?",
+ "film_cn": "红隼号的 Q 驱动器如何让推力翻倍？",
+ "line": "Orbit a starship, peel back its armor and follow a pulse from the core to the exhaust.",
+ "line_cn": "环绕星舰，揭开装甲，追踪一道能量脉冲从核心穿过线圈、点亮尾焰的全过程。",
+ "uses": [
+  "Fictional spacecraft tours",
+  "Propulsion system cutaways",
+  "Vehicle performance comparisons"
+ ],
+ "frame_sec": 14.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "speculative-ship-systems",
+  "title": "Speculative Ship Systems",
+  "reference": "Spacedock",
+  "license": "MIT"
+ }
+}

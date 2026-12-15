@@ -1,0 +1,45 @@
+{
+ "slug": "clinical-cells",
+ "num": "187",
+ "en": "Clinical Cells",
+ "cn": "三维医学解剖与细胞剖面",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Inside the Pancreas",
+ "film_cn": "胰腺里的消化之旅",
+ "line": "Travel from a glistening organ surface to the cells and ducts beneath it.",
+ "line_cn": "从湿润的器官表面深入腺泡细胞，沿导管追踪分泌物流向。",
+ "uses": [
+  "Clinical anatomy",
+  "Cell physiology",
+  "Patient education"
+ ],
+ "frame_sec": 5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health",
+   "science"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "bio-cellular-micro",
+  "title": "Clinical Anatomy & Cellular Cutaways",
+  "reference": "Nucleus Medical Media",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "evolution-blobs",
+ "num": "198",
+ "en": "Evolution Blobs",
+ "cn": "进化智能体斑点模拟",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "Day 1 to Generation 50: How Cooperation Emerges",
+ "film_cn": "从第一天到第五十代：合作是如何出现的？",
+ "line": "Watch two blobs fight over lunch, then follow the cost of that fight across fifty generations.",
+ "line_cn": "从两只小斑点争抢午餐开始，看一次争斗的代价如何改变五十代种群。",
+ "uses": [
+  "Evolutionary game theory",
+  "Agent-based simulations",
+  "Emergent cooperation"
+ ],
+ "frame_sec": 14.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "timeline",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "documentary"
+ },
+ "like": "pip-simulation",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "evolution-agent-blobs",
+  "title": "Evolutionary Blob Agents",
+  "reference": "Primer",
+  "license": "MIT"
+ }
+}

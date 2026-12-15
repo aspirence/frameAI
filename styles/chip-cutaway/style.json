@@ -1,0 +1,45 @@
+{
+ "slug": "chip-cutaway",
+ "num": "141",
+ "en": "Chip Cutaway",
+ "cn": "三维芯片与硬件剖视",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Inside a Processor · From Power Delivery to a Single Switch",
+ "film_cn": "拆开处理器 · 从主板供电到一枚晶体管",
+ "line": "Follow a processor from its voltage regulators down to a single conducting channel.",
+ "line_cn": "从主板供电区推向芯片内部，看晶体管的导电沟道如何形成。",
+ "uses": [
+  "CPU architecture and electronics",
+  "Product teardowns",
+  "Semiconductor explainers"
+ ],
+ "frame_sec": 4,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "branch-hardware-3d",
+  "title": "3D Microchip & Silicon Cutaway",
+  "reference": "Branch Education",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "slug": "chokepoint-globe",
+ "num": "156",
+ "en": "Chokepoint Globe",
+ "cn": "三维地缘地图与航道",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "21 Miles Wide: The Chokepoint That Moves 20% of World Oil",
+ "film_cn": "仅宽 21 英里，全球两成石油途经霍尔木兹海峡",
+ "line": "Dive from a paper globe to tanker level, measure a strait and follow the oil east.",
+ "line_cn": "从纸质地球仪俯冲至油轮航道，量出海峡最窄处，追踪石油东运路线。",
+ "uses": [
+  "Geopolitical documentaries about maritime trade",
+  "Oil and LNG supply chains",
+  "Geography explainers about straits, canals and ports"
+ ],
+ "frame_sec": 4.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "money"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "like": "map-explainer",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "geopolitics-chokepoint",
+  "title": "3D Geopolitical Map & Globe",
+  "reference": "Johnny Harris",
+  "license": "MIT"
+ }
+}

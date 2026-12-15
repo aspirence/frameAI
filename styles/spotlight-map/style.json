@@ -1,0 +1,45 @@
+{
+ "slug": "spotlight-map",
+ "num": "160",
+ "en": "Spotlight Map",
+ "cn": "聚光灯暗黑地缘故事地图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Hawaii’s Logistics Problem",
+ "film_cn": "夏威夷的物流难题",
+ "line": "A spotlight follows one gold container from a ship in Honolulu to a barge bound for Hilo.",
+ "line_cn": "从远洋货轮到岛际驳船，一束光追踪集装箱在夏威夷的旅程。",
+ "uses": [
+  "Island logistics",
+  "Port transfers",
+  "Maritime trade routes"
+ ],
+ "frame_sec": 10.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "money"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "spotlight-map-flyover",
+  "title": "Dark Topographic Spotlight Map",
+  "reference": "Wendover Productions",
+  "license": "MIT"
+ }
+}

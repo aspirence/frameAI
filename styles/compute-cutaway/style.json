@@ -1,0 +1,46 @@
+{
+ "slug": "compute-cutaway",
+ "num": "185",
+ "en": "Compute Cutaway",
+ "cn": "液冷计算节点三维剖视",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Inside an AI Superchip & Liquid-Cooled Compute Node",
+ "film_cn": "拆解 AI 超级芯片与液冷计算节点",
+ "line": "Follow coolant through copper fins, then lift the cooler to trace data from stacked memory to silicon.",
+ "line_cn": "沿铜微鳍片追踪冷却液，抬升散热模组，观察数据如何从堆叠显存传至 GPU 裸片。",
+ "uses": [
+  "AI accelerators and advanced packaging",
+  "Liquid cooling and thermal design",
+  "Mechanical assemblies and industrial cutaways"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "like": "teardown",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "exploded-3d",
+  "title": "3D Compute Node Cutaway",
+  "reference": "Animagraffs",
+  "license": "MIT"
+ }
+}

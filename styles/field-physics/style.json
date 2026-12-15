@@ -1,0 +1,45 @@
+{
+ "slug": "field-physics",
+ "num": "130",
+ "en": "Field Physics",
+ "cn": "直观三维物理演示",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "How Gate Voltage Controls Current in an N-Channel MOSFET",
+ "film_cn": "栅极电压如何控制 N 沟道 MOSFET 的电流",
+ "line": "Follow the red arrows around a gold circuit, then look inside the transistor to see what sets the electrons in motion.",
+ "line_cn": "沿着红色箭头追踪金色回路中的电流，再进入晶体管内部，观察电子怎样形成导电沟道。",
+ "uses": [
+  "Transistors and circuits",
+  "Electric fields and charge transport",
+  "Vector diagrams in three dimensions"
+ ],
+ "frame_sec": 7,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science",
+   "tech"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "intuitive-3d-physics",
+  "title": "Intuitive 3D Physics",
+  "reference": "Physics Videos by Eugene Khutoryansky",
+  "license": "MIT"
+ }
+}

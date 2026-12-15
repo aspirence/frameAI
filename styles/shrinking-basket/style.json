@@ -1,0 +1,45 @@
+{
+ "slug": "shrinking-basket",
+ "num": "159",
+ "en": "Shrinking Basket",
+ "cn": "通胀缩水与百元购买力变迁",
+ "category_en": "Print & Printmaking",
+ "category_cn": "印刷版画",
+ "film": "The hundred-dollar grocery test",
+ "film_cn": "一百美元还能买多少？",
+ "line": "Follow $100 through a grocery aisle, weigh a lighter pack and compare cash with a hypothetical CPI hedge.",
+ "line_cn": "跟着一百美元逛超市，给缩水包装称重，再比较现金与假设完全跟踪物价的资产。",
+ "uses": [
+  "CPI comparisons",
+  "Package downsizing",
+  "Real-return explainers"
+ ],
+ "frame_sec": 20.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money",
+   "food"
+  ],
+  "kind": "numbers",
+  "look": "paper",
+  "moods": [
+   "retro"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "inflation-basket-shrink",
+  "title": "Purchasing Power & Shrinkflation",
+  "reference": "Economics Explained",
+  "license": "MIT"
+ }
+}

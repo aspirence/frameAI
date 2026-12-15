@@ -1,0 +1,44 @@
+{
+ "slug": "glass-app-tour",
+ "num": "105",
+ "en": "Glass App Tour",
+ "cn": "空间毛玻璃界面导览",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Linear-Grade 3D Spatial SaaS Launch Film",
+ "film_cn": "纯代码打造 Linear 级 3D 空间毛玻璃产品导览",
+ "line": "Perspective-tilted frosted workspace with animated cursor choreography, Command-K modal, and live metrics.",
+ "line_cn": "三维透视悬浮工作台，融合光标交互动效、快捷命令面板与实时增长图表。",
+ "uses": [
+  "B2B SaaS & AI workspace product tours",
+  "Linear, Raycast & developer cloud feature launches",
+  "Interactive ⌘K workflow & live MRR growth reels"
+ ],
+ "frame_sec": 16.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "saas-spatial-tour",
+  "title": "Spatial Glass Walkthrough",
+  "license": "MIT"
+ }
+}

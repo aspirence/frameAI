@@ -1,0 +1,44 @@
+{
+ "slug": "glitch-hud",
+ "num": "228",
+ "en": "Glitch HUD",
+ "cn": "高反差工业故障界面",
+ "category_en": "Light & Lines",
+ "category_cn": "发光线条",
+ "film": "Breach Protocol 99.8%: High-Voltage Neural Throughput",
+ "film_cn": "入侵协议 99.8%：高能赛博算力与毫秒级神经同步",
+ "line": "High-contrast yellow and carbon frames with chamfered type, telemetry matrices, and RGB cuts.",
+ "line_cn": "明黄与碳黑斜切构图，融合切角工业字体、矩阵扫描与色差转场。",
+ "uses": [
+  "AI infrastructure, security & high-speed GPU launches",
+  "Cybersecurity, Red-Team & Web3 protocol trailers",
+  "High-energy gaming & hardware benchmark reels"
+ ],
+ "frame_sec": 17,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "gaming"
+  ],
+  "kind": "launch",
+  "look": "glow",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "cyberpunk-glitch",
+  "title": "Industrial Glitch HUD",
+  "license": "MIT"
+ }
+}

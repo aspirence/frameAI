@@ -1,0 +1,43 @@
+{
+ "slug": "3-second-hook",
+ "num": "122",
+ "en": "3-Second Hook",
+ "cn": "黄金 3 秒完播钩子解剖",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Why did the drop go up?",
+ "film_cn": "水滴为什么往上走？",
+ "line": "A drop jumps back into the pipette, posing a question that holds the cut together.",
+ "line_cn": "水滴倒跳回滴管，反常的一帧抛出问题，牵引观众看到揭晓。",
+ "uses": [
+  "Creator editing lessons",
+  "Short-form hook breakdowns",
+  "Retention analytics walkthroughs"
+ ],
+ "frame_sec": 16.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators"
+  ],
+  "kind": "quiz",
+  "look": "objects",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "viral-retention-hook",
+  "title": "3-Second Pattern-Interrupt Hook",
+  "license": "MIT"
+ }
+}

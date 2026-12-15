@@ -1,0 +1,44 @@
+{
+ "slug": "book-highlighter",
+ "num": "121",
+ "en": "Book Highlighter",
+ "cn": "精装金句荧光笔划线短片",
+ "category_en": "Print & Printmaking",
+ "category_cn": "印刷版画",
+ "film": "The margin remembers",
+ "film_cn": "页边留下的那句话",
+ "line": "An open clothbound book becomes a two-color pull quote you can pass on.",
+ "line_cn": "精装书在桌面摊开，双色笔迹把一句原创短诗留给下一位读者。",
+ "uses": [
+  "Original poetry reels",
+  "Reading journal excerpts",
+  "Independent author teasers"
+ ],
+ "frame_sec": 5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "mind",
+   "art"
+  ],
+  "kind": "essay",
+  "look": "paper",
+  "moods": [
+   "calm"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "quote-highlighter-reel",
+  "title": "Editorial Book Quote Highlighter",
+  "license": "MIT"
+ }
+}

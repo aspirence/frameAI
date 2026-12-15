@@ -1,0 +1,45 @@
+{
+ "slug": "force-diagram",
+ "num": "204",
+ "en": "Force Diagram",
+ "cn": "工程受力图解",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "Understanding Bernoulli’s Equation",
+ "film_cn": "理解伯努利方程",
+ "line": "Follow a streamline through a narrowing pipe as section cuts, pressure forces and equations explain the flow.",
+ "line_cn": "跟随流线穿过渐缩弯管，用剖面、压力箭头和公式看懂水流的变化。",
+ "uses": [
+  "Fluid mechanics and hydraulics",
+  "Free-body diagrams and force balances",
+  "Worked engineering examples"
+ ],
+ "frame_sec": 2.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering",
+   "science"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "engineering-force-diagram",
+  "title": "Engineering Force Diagram",
+  "reference": "The Efficient Engineer",
+  "license": "MIT"
+ }
+}

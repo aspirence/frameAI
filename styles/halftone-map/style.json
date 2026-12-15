@@ -1,0 +1,47 @@
+{
+ "slug": "halftone-map",
+ "num": "143",
+ "en": "Halftone Map",
+ "cn": "新闻地形图与荧光批注",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Why Vancouver Builds Up",
+ "film_cn": "温哥华为什么向上生长？",
+ "line": "Trace Vancouver’s shoreline from orbit, then see how a slender tower meets the street.",
+ "line_cn": "从卫星地形图推近温哥华海岸，拆解细高塔楼如何与街道衔接。",
+ "uses": [
+  "Urban planning and architecture",
+  "Geographic comparisons",
+  "Documentary investigations"
+ ],
+ "frame_sec": 17.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "world",
+   "travel"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "retro",
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "like": "halftone-dossier",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "vox-halftone",
+  "title": "Editorial Halftone & Relief Map",
+  "reference": "Vox",
+  "license": "MIT"
+ }
+}

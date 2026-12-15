@@ -1,0 +1,46 @@
+{
+ "slug": "nation-chronicle",
+ "num": "173",
+ "en": "Nation Chronicle",
+ "cn": "国家动画编年史",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "Poland • Three Partitions and a Return",
+ "film_cn": "波兰的三次瓜分与复国",
+ "line": "The courtiers reach across the table. On the map beneath their hands, a country disappears.",
+ "line_cn": "宫廷人物伸手争夺桌上的地图，一个国家的版图随之消失。",
+ "uses": [
+  "National histories",
+  "Shifting borders",
+  "Dynastic rivalries"
+ ],
+ "frame_sec": 3,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "retro",
+   "playful"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "nation-animated-chronicle",
+  "title": "Nation Animated Chronicle",
+  "reference": "Suibhne",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,5 @@
+CREDITS · Year-by-Year Atlas (year-by-year-atlas) · explainer-video's polity-year-morph, https://github.com/doorlessai/explainer-video at 94d8889 (MIT: core/explainer/LICENSE)
+
+- Coastlines, lakes and rivers: Natural Earth 1:50m physical vectors, simplified, public domain (LICENSES/LicenseRef-PublicDomain.txt).
+  https://www.naturalearthdata.com/downloads/50m-physical-vectors/
+- The political outlines are illustrative and interpolated between selected dates (see ../STYLE.md). Everything else is drawn in code.

@@ -1,0 +1,45 @@
+{
+ "slug": "type-stomp",
+ "num": "114",
+ "en": "Type Stomp",
+ "cn": "节奏撞色满版字卡",
+ "category_en": "Graphic & Type",
+ "category_cn": "平面排版",
+ "film": "Stop Scrolling. Write One Prompt. Own Your Studio.",
+ "film_cn": "停止划走！写下一句提示词，拥有你的 60 帧片场",
+ "line": "Full-bleed color inversions and beat-synced typographic slams built for fast-paced teasers.",
+ "line_cn": "随节拍切换的高饱和撞色背景与满屏动态排印，适合快节奏概念预告。",
+ "uses": [
+  "High-voltage product teasers & sizzle openers",
+  "Thumb-stopping X, TikTok & Shorts launch ads",
+  "Keynote hype reels & bold creator manifestos"
+ ],
+ "frame_sec": 12,
+ "dur": 18,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "business",
+   "creators",
+   "music"
+  ],
+  "kind": "launch",
+  "look": "type",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "kinetic-stomp-drums",
+  "title": "Percussion Type Stomp",
+  "license": "MIT"
+ }
+}

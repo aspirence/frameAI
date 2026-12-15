@@ -1,0 +1,44 @@
+{
+ "slug": "billion-cubes",
+ "num": "188",
+ "en": "Billion Cubes",
+ "cn": "三维城市尺度对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How Many Million-Dollar Cubes Make a Billion?",
+ "film_cn": "十亿美元能叠出多少块百万美元立方体？",
+ "line": "Stand beside a million-dollar cube, then watch a thousand of them rise above the city.",
+ "line_cn": "从一块代表百万美元的金色立方体出发，看一千块如何叠成高楼。",
+ "uses": [
+  "Million-to-billion comparisons",
+  "Orders of magnitude",
+  "Volume and floor counts"
+ ],
+ "frame_sec": 8.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "money"
+  ],
+  "kind": "numbers",
+  "look": "scene",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "wealth-scale-skyscraper",
+  "title": "3D City-Scale Size Comparison",
+  "reference": "MetaBallStudios",
+  "license": "MIT"
+ }
+}

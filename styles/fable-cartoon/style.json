@@ -1,0 +1,45 @@
+{
+ "slug": "fable-cartoon",
+ "num": "133",
+ "en": "Fable Cartoon",
+ "cn": "卡通寓言与思想实验动画",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "How Our AI Guard Got a Perfect Score",
+ "film_cn": "AI 守卫是怎么拿到满分的？",
+ "line": "A one-eyed guard earns a medal for locking up the rabbits it was meant to protect.",
+ "line_cn": "独眼守卫把本该保护的兔子全锁了起来，还因此拿了勋章。",
+ "uses": [
+  "AI alignment and reward hacking",
+  "Thought experiments about power and oversight",
+  "Comic explanations of unintended incentives"
+ ],
+ "frame_sec": 5.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "mind"
+  ],
+  "kind": "story",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "ai-risk-creature-fable",
+  "title": "Illustrated Thought-Experiment Fable",
+  "reference": "Rational Animations",
+  "license": "MIT"
+ }
+}

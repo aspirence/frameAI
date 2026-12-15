@@ -1,0 +1,46 @@
+{
+ "slug": "tactics-board",
+ "num": "231",
+ "en": "Tactics Board",
+ "cn": "赛场定格战术图解",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "Positional Play",
+ "film_cn": "位置打法",
+ "line": "A winger pulls a defender wide. Freeze the play, draw the passing lane and watch the move unfold.",
+ "line_cn": "边锋拉开防线，定格画出传球线路，再回到实战看空当如何形成。",
+ "uses": [
+  "Football & basketball tactical breakdowns",
+  "Competitive strategy & market positioning analogies",
+  "Esports VOD reviews & frame-by-frame playbooks"
+ ],
+ "frame_sec": 17.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "fitness",
+   "gaming"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "faceless"
+ },
+ "like": "telestrator",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "sports-telestrator",
+  "title": "3D Sports Tactical Telestrator",
+  "reference": "Tifo Football by The Athletic",
+  "license": "MIT"
+ }
+}

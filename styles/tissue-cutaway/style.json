@@ -1,0 +1,44 @@
+{
+ "slug": "tissue-cutaway",
+ "num": "193",
+ "en": "Tissue Cutaway",
+ "cn": "三维医疗器官与药理剖视",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Inside the Nose • A Droplet’s Journey",
+ "film_cn": "一滴鼻喷雾的旅程",
+ "line": "Follow a fine mist through a translucent nasal passage to the surface of the lining.",
+ "line_cn": "从半透明鼻腔剖面一路跟随雾滴，直至黏膜表面。",
+ "uses": [
+  "Airway anatomy",
+  "Pharmaceutical device animation",
+  "Microscopic tissue sections"
+ ],
+ "frame_sec": 20.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "health"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "amerra-medical-3d",
+  "title": "Clinical 3D Tissue Cutaway",
+  "reference": "Amerra Medical",
+  "license": "MIT"
+ }
+}

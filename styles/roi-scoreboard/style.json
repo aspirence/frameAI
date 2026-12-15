@@ -1,0 +1,44 @@
+{
+ "slug": "roi-scoreboard",
+ "num": "137",
+ "en": "ROI Scoreboard",
+ "cn": "商业回报排行计分板",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "The $1K Test · Five models on one score sheet",
+ "film_cn": "首个千美元测试 · 五种模式同榜",
+ "line": "Put five creator businesses on the same ninety-day score sheet.",
+ "line_cn": "用同一张九十天成绩单比较五种数字业务。",
+ "uses": [
+  "Creator business comparisons",
+  "ROI case studies",
+  "Digital product reviews"
+ ],
+ "frame_sec": 4.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators",
+   "money"
+  ],
+  "kind": "ranking",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "side-hustle-scoreboard",
+  "title": "ROI Tier & Ranking Scoreboard",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "heraldry-battle-map",
+ "num": "180",
+ "en": "Heraldry Battle Map",
+ "cn": "古地图兵推与纹章动画",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "The Battle of the Drava",
+ "film_cn": "德拉瓦河之战",
+ "line": "Ivory portraits and gilded standards track two armies across a crimson relief map.",
+ "line_cn": "象牙色雕像与鎏金军旗标出两军在绛红地形图上的行进路线。",
+ "uses": [
+  "Campaign histories",
+  "Frontier maps",
+  "Battle reconstructions"
+ ],
+ "frame_sec": 3,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "retro"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "bazbattles-war-parchment",
+  "title": "Parchment Heraldry Battle Map",
+  "reference": "BazBattles",
+  "license": "MIT"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "crime-scene-3d",
+ "num": "148",
+ "en": "Crime Scene 3D",
+ "cn": "三维案件空间还原",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Seven Seconds in Room B (Director's Cut)",
+ "film_cn": "B 室的七秒（导演剪辑版）",
+ "line": "A steel door swings open. Follow a seven-second walk through the vault, then read the route on the floor plan.",
+ "line_cn": "钢门开启，镜头跟随人影走过金库走廊。七秒后，俯视蓝图显出完整路径。",
+ "uses": [
+  "Spatial investigations",
+  "Witness timelines",
+  "Architectural cutaways"
+ ],
+ "frame_sec": 15,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "crime"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "fern-3d-crime-room",
+  "title": "3D Isometric Crime Scene",
+  "reference": "fern",
+  "license": "MIT"
+ }
+}

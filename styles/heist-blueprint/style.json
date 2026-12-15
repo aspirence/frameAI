@@ -1,0 +1,45 @@
+{
+ "slug": "heist-blueprint",
+ "num": "152",
+ "en": "Heist Blueprint",
+ "cn": "纸艺卡通案件故事板",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "The Missing Fox",
+ "film_cn": "消失的狐面",
+ "line": "A broken cord, three suspects and two photographs trace a missing theatre mask.",
+ "line_cn": "一根断绳、三名嫌疑人、两张照片，串起剧场面具失窃案。",
+ "uses": [
+  "Heist reconstructions",
+  "Witness accounts",
+  "Locked-room mysteries"
+ ],
+ "frame_sec": 20,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "crime"
+  ],
+  "kind": "story",
+  "look": "diagram",
+  "moods": [
+   "cinematic",
+   "retro"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "kento-bento-blueprint",
+  "title": "Paper-Cut Heist Blueprint",
+  "reference": "Kento Bento",
+  "license": "MIT"
+ }
+}

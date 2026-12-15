@@ -1,0 +1,45 @@
+{
+ "slug": "evidence-board",
+ "num": "144",
+ "en": "Evidence Board",
+ "cn": "调查档案软木板",
+ "category_en": "Light & Lines",
+ "category_cn": "发光线条",
+ "film": "Inside the $3.42 Billion Midnight Ledger Trail",
+ "film_cn": "追查午夜账本里的 34.2 亿美元",
+ "line": "Follow a crimson thread from a shared mailbox to a midnight wire under a moving tungsten lamp.",
+ "line_cn": "钨丝灯扫过软木证据墙，沿着绷紧的红线，从共用信箱追到午夜汇款单。",
+ "uses": [
+  "Offshore ownership investigations",
+  "Forensic accounting and wire transfers",
+  "Corporate bankruptcies and leaked records"
+ ],
+ "frame_sec": 11.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "crime",
+   "money"
+  ],
+  "kind": "story",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "magnates-corkboard",
+  "title": "Investigative Evidence Board",
+  "reference": "MagnatesMedia",
+  "license": "MIT"
+ }
+}

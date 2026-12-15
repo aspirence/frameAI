@@ -1,0 +1,44 @@
+{
+ "slug": "worlds-to-scale",
+ "num": "215",
+ "en": "Worlds to Scale",
+ "cn": "纯黑摄影棚级 3D 尺度排队对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "How Big Is Our Moon? 16 Worlds to Scale",
+ "film_cn": "月球有多大？16 颗天体同尺度对比",
+ "line": "Track a row of sculpted worlds from Hyperion to Ganymede, with their diameters suspended above the floor.",
+ "line_cn": "镜头沿深灰摄影棚地面横移，从土卫七到木卫三，逐一对比天体直径。",
+ "uses": [
+  "Moon and planet diameters",
+  "Natural history specimens",
+  "Object size comparisons"
+ ],
+ "frame_sec": 17,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "ranking",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "globaldata-3d-scale",
+  "title": "Dark Studio 3D Scale Arena",
+  "reference": "Global Data",
+  "license": "MIT"
+ }
+}

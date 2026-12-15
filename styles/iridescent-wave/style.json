@@ -1,0 +1,46 @@
+{
+ "slug": "iridescent-wave",
+ "num": "226",
+ "en": "Iridescent Wave",
+ "cn": "流光干涉场品牌视觉",
+ "category_en": "Light & Lines",
+ "category_cn": "发光线条",
+ "film": "Frontier Model v4 — Quantum Wave Architecture",
+ "film_cn": "Frontier v4 旗舰模型发布：液态流光与量子相干",
+ "line": "Domain-warped liquid shader resolving from organic turbulence into coherent wave interference.",
+ "line_cn": "流体片元着色器从有机湍流平滑收敛为双源相干波纹，配大字视觉标题。",
+ "uses": [
+  "Frontier AI & foundation model launches",
+  "Quantum computing & research keynotes",
+  "Luxury deep-tech brand anthem films"
+ ],
+ "frame_sec": 8,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "science",
+   "music"
+  ],
+  "kind": "launch",
+  "look": "glow",
+  "moods": [
+   "calm",
+   "cinematic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "quantum-fluid-shader",
+  "title": "Iridescent Wavefield",
+  "license": "MIT"
+ }
+}

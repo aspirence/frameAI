@@ -1,0 +1,44 @@
+{
+ "slug": "rise-and-fall",
+ "num": "146",
+ "en": "Rise & Fall",
+ "cn": "博主兴衰与数据纪实",
+ "category_en": "Graphic & Type",
+ "category_cn": "平面排版",
+ "film": "Four Years in Gold",
+ "film_cn": "凝成金碑的四年",
+ "line": "A skater spends four years building an audience. In three minutes, 4.2 million subscribers leave.",
+ "line_cn": "一名滑板创作者用了四年积累观众，却在三分钟内失去 420 万订阅者。",
+ "uses": [
+  "Creator retrospectives",
+  "Audience analytics stories",
+  "Source-video comparisons"
+ ],
+ "frame_sec": 5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "creators"
+  ],
+  "kind": "timeline",
+  "look": "type",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "sunnyv2-rise-fall",
+  "title": "Creator Rise & Fall Documentary",
+  "reference": "SunnyV2",
+  "license": "MIT"
+ }
+}

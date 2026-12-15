@@ -1,0 +1,45 @@
+{
+ "slug": "dark-tech-story",
+ "num": "142",
+ "en": "Dark Tech Story",
+ "cn": "暗黑科技与商业纪实",
+ "category_en": "Light & Lines",
+ "category_cn": "发光线条",
+ "film": "NVIDIA | From Games to AI",
+ "film_cn": "英伟达｜从游戏到人工智能",
+ "line": "Follow a graphics chip from a flight simulator to the racks of an AI data center.",
+ "line_cn": "跟着一枚图形芯片，从飞行模拟器走进 AI 数据中心。",
+ "uses": [
+  "Technology histories",
+  "Semiconductor supply chains",
+  "Business documentaries"
+ ],
+ "frame_sec": 9.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "money"
+  ],
+  "kind": "story",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "coldfusion-empire",
+  "title": "Dark Tech Empire Documentary",
+  "reference": "ColdFusion",
+  "license": "MIT"
+ }
+}

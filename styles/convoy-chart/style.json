@@ -1,0 +1,44 @@
+{
+ "slug": "convoy-chart",
+ "num": "168",
+ "en": "Convoy Chart",
+ "cn": "海战船队航迹图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "HI-71 in the Luzon Strait",
+ "film_cn": "吕宋海峡的 HI-71 船队",
+ "line": "Follow a convoy from a banked aerial view to the pencil line on a wartime chart.",
+ "line_cn": "镜头掠过海面，沿战时海图上的航线追踪船队的去向。",
+ "uses": [
+  "Naval history documentaries",
+  "Merchant shipping and convoy routes",
+  "Maritime loss timelines"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "naval-convoy-chart",
+  "title": "Naval Convoy Chart",
+  "reference": "House of History",
+  "license": "MIT"
+ }
+}

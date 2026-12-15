@@ -1,0 +1,45 @@
+{
+ "slug": "chalk-history",
+ "num": "222",
+ "en": "Chalk History",
+ "cn": "深色网格手绘历史插画",
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "Can You Read This Seal?",
+ "film_cn": "这枚印章，你读得懂吗？",
+ "line": "A raised eyebrow, a clay impression and a question the Indus Valley left us.",
+ "line_cn": "挑起的眉毛、黏土上的印痕，还有印度河文明留下的一道难题。",
+ "uses": [
+  "Illustrated history",
+  "Archaeology explainers",
+  "Character comedy"
+ ],
+ "frame_sec": 10,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "why",
+  "look": "ink",
+  "moods": [
+   "playful"
+  ],
+  "studio": "faceless"
+ },
+ "like": "chalkboard",
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "illustrated-civilization-story",
+  "title": "Hand-Drawn Chalkboard History",
+  "reference": "Odd Compass",
+  "license": "MIT"
+ }
+}

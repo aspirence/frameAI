@@ -1,0 +1,46 @@
+{
+ "slug": "race-replay",
+ "num": "191",
+ "en": "Race Replay",
+ "cn": "赛车事故三维复盘",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Turn 4 Apex: 4.8G Slipstream Replay",
+ "film_cn": "4 号弯弯心：4.8G 尾流追车复盘",
+ "line": "Follow the draft into a banked chicane and freeze the instant two wheels touch.",
+ "line_cn": "跟随尾流冲进倾斜的组合弯，定格两车车轮接触的瞬间。",
+ "uses": [
+  "Race incident analysis",
+  "Slipstream explainers",
+  "Slow-motion sports replays"
+ ],
+ "frame_sec": 20,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "fitness",
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "scene",
+  "moods": [
+   "energetic",
+   "cinematic"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "motorsport-crash-replay",
+  "title": "Motorsport Crash Replay",
+  "reference": "3DCrash",
+  "license": "MIT"
+ }
+}

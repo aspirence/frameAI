@@ -1,0 +1,44 @@
+{
+ "slug": "frontline-map",
+ "num": "181",
+ "en": "Frontline Map",
+ "cn": "动态战线与兵团推进地图",
+ "category_en": "Data & Maps",
+ "category_cn": "数据地图",
+ "film": "The Eastern Front, 22 June – 13 July 1944",
+ "film_cn": "东部战线，1944 年 6 月 22 日至 7 月 13 日",
+ "line": "Follow a changing front day by day, from a continental atlas to individual counters on a relief map.",
+ "line_cn": "从大陆地形图切入兵团沙盘，逐日追踪战线变化。",
+ "uses": [
+  "Historical campaign maps",
+  "Territorial change over time",
+  "Day-by-day documentary sequences"
+ ],
+ "frame_sec": 2,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "eastory-frontline-map",
+  "title": "Animated Frontline War Map",
+  "reference": "Eastory",
+  "license": "MIT"
+ }
+}

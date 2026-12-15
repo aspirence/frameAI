@@ -1,0 +1,43 @@
+{
+ "slug": "cloud-vs-local",
+ "num": "139",
+ "en": "Cloud vs Local",
+ "cn": "云端与本地私有算力对比",
+ "category_en": "3D & Miniature",
+ "category_cn": "立体微缩",
+ "film": "Where does your prompt go?",
+ "film_cn": "你的提示词去了哪里？",
+ "line": "Follow a single prompt from a throttled cloud gate into a shielded GPU.",
+ "line_cn": "追踪一个提示词，看它如何从拥堵的云端闸口转入封闭的本地 GPU 回路。",
+ "uses": [
+  "Offline inference demos",
+  "Cloud cost explainers",
+  "Privacy architecture comparisons"
+ ],
+ "frame_sec": 6.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "local-vs-cloud-stack",
+  "title": "Cloud vs. Local AI Architecture",
+  "license": "MIT"
+ }
+}

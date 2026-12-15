@@ -1,0 +1,45 @@
+{
+ "slug": "paper-cut-story",
+ "num": "230",
+ "en": "Paper-Cut Story",
+ "cn": "绘本插画与纸艺动画",
+ "category_en": "Print & Printmaking",
+ "category_cn": "印刷版画",
+ "film": "A One-Way Ticket on the Wind",
+ "film_cn": "一张乘风的单程票",
+ "line": "A breeze turns a dandelion's white filaments into a tiny traveler's parachute.",
+ "line_cn": "一阵风把蒲公英的白绒毛撑成了小旅客的降落伞。",
+ "uses": [
+  "Natural history",
+  "Wordless science stories",
+  "Visual metaphors"
+ ],
+ "frame_sec": 15.5,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "science"
+  ],
+  "kind": "story",
+  "look": "paper",
+  "moods": [
+   "calm",
+   "playful"
+  ],
+  "studio": "documentary"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "teded-editorial-cutout",
+  "title": "Storybook Paper-Cut Animation",
+  "reference": "TED-Ed",
+  "license": "MIT"
+ }
+}

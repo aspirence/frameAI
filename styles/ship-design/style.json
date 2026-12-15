@@ -1,0 +1,44 @@
+{
+ "slug": "ship-design",
+ "num": "208",
+ "en": "Ship Design",
+ "cn": "航海工程矢量剖视图解",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "Why Three Hulls?",
+ "film_cn": "为什么要用三个船体？",
+ "line": "Follow a trimaran from overhead to the waterline and see how a small float can right a leaning ship.",
+ "line_cn": "从俯视图切到水线下的剖面，看小小的侧船体如何帮三体船回正。",
+ "uses": [
+  "Ship design and naval architecture",
+  "Buoyancy and stability lessons",
+  "Marine engineering comparisons"
+ ],
+ "frame_sec": 3,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "engineering"
+  ],
+  "kind": "why",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "nautical-diagram-cutaway",
+  "title": "Nautical Engineering Cutaways",
+  "reference": "Casual Navigation",
+  "license": "MIT"
+ }
+}

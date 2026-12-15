@@ -1,0 +1,44 @@
+{
+ "slug": "commit-skyline",
+ "num": "108",
+ "en": "Commit Skyline",
+ "cn": "开源贡献 3D 天际线",
+ "category_en": "Line Diagrams",
+ "category_cn": "线稿图解",
+ "film": "Turn Every Commit Into a 3D Open-Source Launch",
+ "film_cn": "从第一行代码到 30,000 Star：GitHub 3D 摩天楼官宣片",
+ "line": "Isometric 3D city of emerald contribution towers with low-altitude camera fly-through and release milestones.",
+ "line_cn": "由代码提交矩阵生长出的三维翡翠城市群，配低空掠过镜头与发布里程碑。",
+ "uses": [
+  "Open-source GitHub repository announcements",
+  "Developer year-in-review & milestone reels",
+  "CLI, SDK & framework v2.0 release trailers"
+ ],
+ "frame_sec": 7.5,
+ "dur": 20,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "tech",
+   "creators"
+  ],
+  "kind": "launch",
+  "look": "diagram",
+  "moods": [
+   "energetic"
+  ],
+  "studio": "shorts"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "github-3d-skyline",
+  "title": "Commit Skyline",
+  "license": "MIT"
+ }
+}

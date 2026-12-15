@@ -1,0 +1,44 @@
+{
+ "slug": "stick-history-qanda",
+ "num": "221",
+ "en": "Stick History Q&A",
+ "cn": "火柴人一问一答史",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "Why did France sell Louisiana?",
+ "film_cn": "法国为什么卖掉路易斯安那？",
+ "line": "The Americans came for a port. France offered an entire territory.",
+ "line_cn": "美国人想买个港口，法国却把整片路易斯安那领地摆上了谈判桌。",
+ "uses": [
+  "Short history documentaries",
+  "Map-based explainers",
+  "Deadpan political comedy"
+ ],
+ "frame_sec": 11,
+ "dur": 24,
+ "engine": "explainer",
+ "formats": [
+  "16:9",
+  "9:16"
+ ],
+ "fps": 30,
+ "tags": {
+  "topics": [
+   "history"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "studio": "faceless"
+ },
+ "source": {
+  "repo": "https://github.com/doorlessai/explainer-video",
+  "commit": "94d8889",
+  "id": "stick-qa-history",
+  "title": "Stick-Figure History Q&A",
+  "reference": "History Matters",
+  "license": "MIT"
+ }
+}
