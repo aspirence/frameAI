@@ -37,7 +37,7 @@ frameAI's own from npm and PyPI), makes the video and hands you the MP4. If Clau
 setting to change (turn on web search, or let code reach fps.video).
 
 You can also add the frameAI plugin once (Customize → Plugins → marketplace `aspirence/frameai-plugin`, then Connect to sign in
-with your fps.video account; or only the connector: Settings → Connectors → Add custom connector, URL `https://fps.video/mcp`).
+with your fps.video account; or only the connector: Customize → Connectors → + → Add custom connector, URL `https://fps.video/mcp`).
 Then any chat can set up frameAI without the prompt, and if something doesn't work, ask Claude to check frameAI: it goes through
 the setup step by step and tells you the one thing to change.
 
