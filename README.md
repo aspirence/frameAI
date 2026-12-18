@@ -83,7 +83,7 @@ Caption this reel in the pixel look, with a hook and sound effects. [attach the 
 
 ## The styles
 
-102 styles in 15 categories, and 128 [explainer styles](#explainer-styles) below. Name a style by its name or its folder (in
+103 styles in 15 categories, and 128 [explainer styles](#explainer-styles) below. Name a style by its name or its folder (in
 backticks) when you ask for a film.
 
 ### Edit & Documentary (11)
@@ -175,7 +175,7 @@ backticks) when you ask for a film.
 | Pen Plotter | `pen-plotter` | Maps and terrain, Measurements and records, Generative and data drawings |
 | Assembly-Line Diagram | `assembly-line-diagram` | How a process works, Biology and medicine, Supply chains and pipelines |
 
-### Cartoons (6)
+### Cartoons (7)
 
 | Style | Folder | Good for |
 |---|---|---|
@@ -185,6 +185,7 @@ backticks) when you ask for a film.
 | Mid-century Cartoon | `midcentury-toon` | Set-up guides, Help centres, How-to |
 | Comic History Cartoon ✦ | `comic-history` | Territorial changes in history, Light explainers on geopolitics, Market share and turf-war stories |
 | Manga Panels ✦ | `manga-panels` | Music videos, Product launches, Anime openings |
+| Homeostasis | `homeostasis` | Health explainers, Body and biology for kids, Habit and diet challenges |
 
 ### Games (4)
 

@@ -1,0 +1,705 @@
+{
+ "title": [
+  "YOUR ORGANS ON",
+  "4 HOURS OF SLEEP"
+ ],
+ "cast": {
+  "brain": {
+   "kind": "brain",
+   "voice": "am_puck",
+   "pitch": 2.5,
+   "speed": 1.04
+  },
+  "heart": {
+   "kind": "heart",
+   "voice": "af_bella",
+   "pitch": 1.5,
+   "speed": 1.04
+  },
+  "stomach": {
+   "kind": "stomach",
+   "voice": "am_onyx",
+   "pitch": 1.5,
+   "speed": 1.02
+  },
+  "pancreas": {
+   "kind": "pancreas",
+   "voice": "bm_lewis",
+   "pitch": 1.5,
+   "speed": 0.98
+  },
+  "wbc": {
+   "kind": "wbc",
+   "voice": "bf_emma",
+   "pitch": 2,
+   "speed": 1.0
+  },
+  "phone": {
+   "kind": "phone",
+   "voice": "am_eric",
+   "pitch": 3,
+   "speed": 1.0
+  },
+  "virus": {
+   "kind": "virus",
+   "voice": "af_sky",
+   "pitch": 5,
+   "speed": 1.05
+  }
+ },
+ "shots": [
+  {
+   "bg": "hills",
+   "look": "day",
+   "cam": [
+    [
+     960,
+     690,
+     1.3
+    ],
+    [
+     960,
+     690,
+     1.38
+    ]
+   ],
+   "on": {
+    "heart": {
+     "x": 470,
+     "size": 0.78
+    },
+    "brain": {
+     "x": 960,
+     "size": 0.95
+    },
+    "stomach": {
+     "x": 1450,
+     "size": 0.8
+    }
+   },
+   "beats": [
+    {
+     "who": "brain",
+     "say": "Team. New challenge.",
+     "mood": "excited",
+     "arms": [
+      "up",
+      "up"
+     ],
+     "hop": true,
+     "react": {
+      "heart": "happy",
+      "stomach": "happy"
+     }
+    },
+    {
+     "who": "brain",
+     "say": "Tonight, we sleep four hours.",
+     "mood": "happy",
+     "arms": [
+      "point",
+      "hip"
+     ],
+     "react": {
+      "heart": "neutral",
+      "stomach": "neutral"
+     }
+    },
+    {
+     "who": "stomach",
+     "say": "Four?",
+     "mood": "shocked",
+     "arms": [
+      "head",
+      "head"
+     ],
+     "react": {
+      "heart": "shocked",
+      "brain": "smug"
+     },
+     "cam": [
+      1400,
+      690,
+      1.95
+     ]
+    },
+    {
+     "who": "heart",
+     "say": "I'm calling in sick.",
+     "mood": "grumpy",
+     "arms": [
+      "hip",
+      "hip"
+     ],
+     "react": {
+      "brain": "worried",
+      "stomach": "worried"
+     },
+     "cam": [
+      500,
+      690,
+      1.95
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "hills",
+   "look": "dusk",
+   "cam": [
+    [
+     1100,
+     690,
+     1.6
+    ],
+    [
+     1100,
+     690,
+     1.7
+    ]
+   ],
+   "on": {
+    "brain": {
+     "x": 820,
+     "size": 0.95
+    },
+    "phone": {
+     "x": 1380,
+     "size": 0.85,
+     "enter": "right"
+    }
+   },
+   "beats": [
+    {
+     "who": "phone",
+     "say": "Hey. Don't worry. I'll keep you company.",
+     "mood": "sly",
+     "arms": [
+      "wave",
+      "hip"
+     ],
+     "wave": [
+      1,
+      0
+     ],
+     "react": {
+      "brain": "happy"
+     }
+    },
+    {
+     "who": "brain",
+     "say": "Just one more episode.",
+     "mood": "happy",
+     "arms": [
+      "shrug",
+      "shrug"
+     ],
+     "react": {
+      "phone": "smug"
+     }
+    }
+   ]
+  },
+  {
+   "card": {
+    "icon": "clock",
+    "hour": 2,
+    "text": "HOUR 19"
+   },
+   "dur": 1.7
+  },
+  {
+   "bg": "hills",
+   "look": "day",
+   "cam": [
+    [
+     960,
+     640,
+     2.25
+    ],
+    [
+     960,
+     650,
+     2.45
+    ]
+   ],
+   "on": {
+    "brain": {
+     "x": 960,
+     "size": 0.95
+    },
+    "heart": {
+     "x": 1500,
+     "size": 0.8
+    }
+   },
+   "beats": [
+    {
+     "who": "brain",
+     "say": "Why is everything... spinning?",
+     "mood": "dizzy",
+     "arms": [
+      "head",
+      "head"
+     ],
+     "wobble": 1,
+     "fx": {
+      "brain": [
+       "stars"
+      ]
+     }
+    },
+    {
+     "who": "brain",
+     "say": "I feel like I had a drink.",
+     "mood": "dizzy",
+     "arms": [
+      "shrug",
+      "chin"
+     ],
+     "wobble": 1,
+     "fx": {
+      "brain": [
+       "stars"
+      ]
+     },
+     "cap": {
+      "text": "17 to 19 hours awake: reactions like a blood alcohol level of 0.05%",
+      "src": "Williamson & Feyer, Occupational and Environmental Medicine, 2000"
+     }
+    },
+    {
+     "who": "heart",
+     "say": "You're not tipsy. You're tired.",
+     "mood": "grumpy",
+     "arms": [
+      "hip",
+      "point"
+     ],
+     "react": {
+      "brain": "tired"
+     },
+     "cam": [
+      1240,
+      690,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "card": {
+    "icon": "moon",
+    "text": "NIGHT 2"
+   },
+   "dur": 1.6
+  },
+  {
+   "bg": "hills",
+   "look": "day",
+   "cam": [
+    [
+     1250,
+     690,
+     1.6
+    ],
+    [
+     1250,
+     690,
+     1.7
+    ]
+   ],
+   "on": {
+    "stomach": {
+     "x": 1000,
+     "size": 0.95
+    },
+    "phone": {
+     "x": 1500,
+     "size": 0.85
+    },
+    "heart": {
+     "x": 560,
+     "size": 0.8,
+     "enter": "left"
+    }
+   },
+   "beats": [
+    {
+     "who": "stomach",
+     "say": "Why am I so hungry? We just ate!",
+     "mood": "angry",
+     "arms": [
+      "hip",
+      "fist"
+     ],
+     "fx": {
+      "stomach": [
+       "vein"
+      ]
+     },
+     "stat": {
+      "text": "+28%",
+      "label": "hunger hormone",
+      "x": 960,
+      "y": 190
+     },
+     "cap": {
+      "text": "Two short nights: hunger hormone ghrelin up 28%, fullness hormone leptin down 18%",
+      "src": "Spiegel et al., Annals of Internal Medicine, 2004"
+     }
+    },
+    {
+     "who": "phone",
+     "say": "Hey. Midnight pizza?",
+     "mood": "sly",
+     "arms": [
+      "hold",
+      "hip"
+     ],
+     "react": {
+      "stomach": "excited"
+     },
+     "prop": "pizza"
+    },
+    {
+     "who": "heart",
+     "say": "Hands off.",
+     "mood": "angry",
+     "arms": [
+      "stop",
+      "hip"
+     ],
+     "react": {
+      "stomach": "sad",
+      "phone": "shocked"
+     },
+     "cam": [
+      900,
+      690,
+      1.38
+     ],
+     "enter": "left"
+    }
+   ]
+  },
+  {
+   "bg": "vessel",
+   "cam": [
+    [
+     930,
+     640,
+     1.8
+    ],
+    [
+     950,
+     640,
+     1.95
+    ]
+   ],
+   "on": {
+    "pancreas": {
+     "x": 930,
+     "size": 1.0
+    }
+   },
+   "beats": [
+    {
+     "who": "pancreas",
+     "say": "Sugar's in. I send insulin, and nobody listens.",
+     "mood": "tired",
+     "arms": [
+      "shrug",
+      "point"
+     ],
+     "fx": {
+      "pancreas": [
+       "sweat"
+      ]
+     },
+     "cap": {
+      "text": "Six short nights: the body cleared sugar from the blood more slowly",
+      "src": "Spiegel, Leproult & Van Cauter, The Lancet, 1999"
+     }
+    },
+    {
+     "who": "pancreas",
+     "say": "I need a nap.",
+     "mood": "sad",
+     "arms": [
+      "down",
+      "down"
+     ]
+    }
+   ],
+   "drift": [
+    {
+     "kind": "cube",
+     "n": 9,
+     "size": 1.0,
+     "band": [
+      0.08,
+      0.5
+     ],
+     "speed": 80
+    }
+   ]
+  },
+  {
+   "bg": "vessel",
+   "cam": [
+    [
+     1020,
+     650,
+     1.5
+    ],
+    [
+     1020,
+     650,
+     1.6
+    ]
+   ],
+   "on": {
+    "wbc": {
+     "x": 700,
+     "size": 0.95
+    },
+    "virus": {
+     "x": 1350,
+     "size": 1.0,
+     "float": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "virus",
+     "say": "Knock knock!",
+     "mood": "sly",
+     "arms": [
+      "wave",
+      "hip"
+     ],
+     "wave": [
+      1,
+      0
+     ],
+     "react": {
+      "wbc": "tired"
+     }
+    },
+    {
+     "who": "wbc",
+     "say": "Not now. I'm on four hours.",
+     "mood": "tired",
+     "arms": [
+      "head",
+      "down"
+     ],
+     "react": {
+      "virus": "excited"
+     },
+     "cap": {
+      "text": "Under 6 hours a night: about 4 times more likely to catch a cold",
+      "src": "Prather et al., Sleep, 2015"
+     }
+    }
+   ]
+  },
+  {
+   "card": {
+    "icon": "moon",
+    "text": "LIGHTS OUT"
+   },
+   "dur": 1.6
+  },
+  {
+   "bg": "hills",
+   "look": "night",
+   "cam": [
+    [
+     820,
+     690,
+     1.55
+    ],
+    [
+     840,
+     680,
+     1.7
+    ]
+   ],
+   "on": {
+    "heart": {
+     "x": 560,
+     "size": 0.8
+    },
+    "brain": {
+     "x": 1080,
+     "size": 0.95
+    }
+   },
+   "beats": [
+    {
+     "who": "heart",
+     "say": "Finally. While we sleep, the brain takes out the trash.",
+     "mood": "happy",
+     "arms": [
+      "point",
+      "hip"
+     ],
+     "react": {
+      "brain": "sleep"
+     },
+     "fx": {
+      "brain": [
+       "zzz"
+      ]
+     },
+     "cap": {
+      "text": "During sleep, the fluid that washes waste out of the brain flows faster",
+      "src": "Xie et al., Science, 2013 (in mice)"
+     }
+    },
+    {
+     "who": "brain",
+     "say": "Five more minutes.",
+     "mood": "sleep",
+     "arms": [
+      "down",
+      "down"
+     ],
+     "react": {
+      "heart": "joy"
+     },
+     "fx": {
+      "brain": [
+       "zzz"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bg": "hills",
+   "look": "day",
+   "cam": [
+    [
+     1000,
+     650,
+     1.27
+    ],
+    [
+     1000,
+     650,
+     1.33
+    ]
+   ],
+   "title": 1,
+   "on": {
+    "heart": {
+     "x": 470,
+     "size": 0.8
+    },
+    "stomach": {
+     "x": 735,
+     "size": 0.8
+    },
+    "brain": {
+     "x": 1000,
+     "size": 0.9
+    },
+    "pancreas": {
+     "x": 1270,
+     "size": 0.7
+    },
+    "wbc": {
+     "x": 1530,
+     "size": 0.76
+    }
+   },
+   "beats": [
+    {
+     "who": "brain",
+     "say": "Report. Eight hours of sleep.",
+     "mood": "happy",
+     "arms": [
+      "up",
+      "hip"
+     ],
+     "react": {
+      "heart": "happy",
+      "stomach": "happy",
+      "pancreas": "happy",
+      "wbc": "happy"
+     }
+    },
+    {
+     "who": "stomach",
+     "say": "Normal hungry.",
+     "mood": "happy",
+     "arms": [
+      "hip",
+      "hip"
+     ]
+    },
+    {
+     "who": "pancreas",
+     "say": "Insulin's working!",
+     "mood": "joy",
+     "arms": [
+      "cheer",
+      "cheer"
+     ],
+     "hop": true
+    },
+    {
+     "who": "wbc",
+     "say": "Immune guard, wide awake!",
+     "mood": "smug",
+     "arms": [
+      "hip",
+      "point"
+     ],
+     "cap": {
+      "text": "Adults need 7 or more hours of sleep a night",
+      "src": "American Academy of Sleep Medicine & Sleep Research Society, 2015"
+     }
+    },
+    {
+     "who": "brain",
+     "say": "Next challenge: no coffee.",
+     "mood": "smug",
+     "arms": [
+      "hip",
+      "up"
+     ],
+     "react": {
+      "heart": "neutral",
+      "stomach": "neutral",
+      "pancreas": "neutral",
+      "wbc": "neutral"
+     },
+     "prop": "coffee"
+    },
+    {
+     "who": "all",
+     "say": "No way!",
+     "mood": "shocked",
+     "arms": [
+      "head",
+      "head"
+     ],
+     "lines": [
+      "heart",
+      "stomach",
+      "pancreas",
+      "wbc"
+     ],
+     "react": {
+      "brain": "smug"
+     },
+     "hop": true
+    }
+   ]
+  }
+ ]
+}

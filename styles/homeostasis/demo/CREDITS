@@ -1,0 +1,21 @@
+Your Organs on 4 Hours of Sleep — Homeostasis demo · asset sources & licenses
+
+Artwork      Every character (brain, heart, stomach, pancreas, liver, lungs, white blood cell, virus, phone), prop, place and card
+             icon is drawn in code (engine/). No generated or traced images.
+Music        Original score, generated in code (music/score.py) with this library's physically modelled strings and kalimba
+             (core/audio/pluck.py). No samples.
+Sound FX     Synthesized in code (mix.py + core/audio/sfx.py). No recorded samples.
+Voices       Kokoro-82M TTS (kokoro-onnx), Apache-2.0 — am_puck, af_bella, am_onyx, bm_lewis, bf_emma, am_eric, af_sky, each pitched
+             into its character's register with ffmpeg's rubberband filter.
+Font         Fredoka (core/fonts) — Google Fonts, SIL Open Font License 1.1.
+Style        Grammar learned from talking-organ health cartoons on YouTube: soft-shaded organs with big faces and stick limbs, a pink
+             inner world, time cards, sourced captions. No character, drawing, line, music or sound from any of them is reproduced.
+
+SCIENCE (each claim is captioned on screen with its source)
+- 17–19 hours awake ≈ reactions at 0.05% blood alcohol: Williamson & Feyer, Occupational and Environmental Medicine, 2000.
+- Two nights of 4 hours: ghrelin +28%, leptin −18%: Spiegel, Tasali, Penev & Van Cauter, Annals of Internal Medicine, 2004.
+- Six nights of 4 hours: slower glucose clearance: Spiegel, Leproult & Van Cauter, The Lancet, 1999.
+- Under 6 hours a night: about 4.2 (5–6 h) to 4.5 (under 5 h) times as likely to catch a cold after exposure to a cold virus, against
+  over 7 hours: Prather, Janicki-Deverts, Hall & Cohen, Sleep, 2015.
+- More brain fluid flow and waste clearance in sleep (in mice): Xie et al., Science, 2013.
+- Adults need 7 or more hours: American Academy of Sleep Medicine & Sleep Research Society, 2015.

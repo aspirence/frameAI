@@ -1,0 +1,218 @@
+[
+ {
+  "id": "s00b0",
+  "text": "Team. New challenge.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s00b1",
+  "text": "Tonight, we sleep four hours.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s00b2",
+  "text": "Four?",
+  "voice": "am_onyx",
+  "speed": 1.02,
+  "who": "stomach",
+  "pitch": 1.5
+ },
+ {
+  "id": "s00b3",
+  "text": "I'm calling in sick.",
+  "voice": "af_bella",
+  "speed": 1.04,
+  "who": "heart",
+  "pitch": 1.5
+ },
+ {
+  "id": "s01b0",
+  "text": "Hey. Don't worry. I'll keep you company.",
+  "voice": "am_eric",
+  "speed": 1.0,
+  "who": "phone",
+  "pitch": 3
+ },
+ {
+  "id": "s01b1",
+  "text": "Just one more episode.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s03b0",
+  "text": "Why is everything... spinning?",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s03b1",
+  "text": "I feel like I had a drink.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s03b2",
+  "text": "You're not tipsy. You're tired.",
+  "voice": "af_bella",
+  "speed": 1.04,
+  "who": "heart",
+  "pitch": 1.5
+ },
+ {
+  "id": "s05b0",
+  "text": "Why am I so hungry? We just ate!",
+  "voice": "am_onyx",
+  "speed": 1.02,
+  "who": "stomach",
+  "pitch": 1.5
+ },
+ {
+  "id": "s05b1",
+  "text": "Hey. Midnight pizza?",
+  "voice": "am_eric",
+  "speed": 1.0,
+  "who": "phone",
+  "pitch": 3
+ },
+ {
+  "id": "s05b2",
+  "text": "Hands off.",
+  "voice": "af_bella",
+  "speed": 1.04,
+  "who": "heart",
+  "pitch": 1.5
+ },
+ {
+  "id": "s06b0",
+  "text": "Sugar's in. I send insulin, and nobody listens.",
+  "voice": "bm_lewis",
+  "speed": 0.98,
+  "who": "pancreas",
+  "pitch": 1.5
+ },
+ {
+  "id": "s06b1",
+  "text": "I need a nap.",
+  "voice": "bm_lewis",
+  "speed": 0.98,
+  "who": "pancreas",
+  "pitch": 1.5
+ },
+ {
+  "id": "s07b0",
+  "text": "Knock knock!",
+  "voice": "af_sky",
+  "speed": 1.05,
+  "who": "virus",
+  "pitch": 5
+ },
+ {
+  "id": "s07b1",
+  "text": "Not now. I'm on four hours.",
+  "voice": "bf_emma",
+  "speed": 1.0,
+  "who": "wbc",
+  "pitch": 2
+ },
+ {
+  "id": "s09b0",
+  "text": "Finally. While we sleep, the brain takes out the trash.",
+  "voice": "af_bella",
+  "speed": 1.04,
+  "who": "heart",
+  "pitch": 1.5
+ },
+ {
+  "id": "s09b1",
+  "text": "Five more minutes.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s10b0",
+  "text": "Report. Eight hours of sleep.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s10b1",
+  "text": "Normal hungry.",
+  "voice": "am_onyx",
+  "speed": 1.02,
+  "who": "stomach",
+  "pitch": 1.5
+ },
+ {
+  "id": "s10b2",
+  "text": "Insulin's working!",
+  "voice": "bm_lewis",
+  "speed": 0.98,
+  "who": "pancreas",
+  "pitch": 1.5
+ },
+ {
+  "id": "s10b3",
+  "text": "Immune guard, wide awake!",
+  "voice": "bf_emma",
+  "speed": 1.0,
+  "who": "wbc",
+  "pitch": 2
+ },
+ {
+  "id": "s10b4",
+  "text": "Next challenge: no coffee.",
+  "voice": "am_puck",
+  "speed": 1.04,
+  "who": "brain",
+  "pitch": 2.5
+ },
+ {
+  "id": "s10b5_heart",
+  "text": "No way!",
+  "voice": "af_bella",
+  "speed": 1.04,
+  "who": "heart",
+  "pitch": 1.5
+ },
+ {
+  "id": "s10b5_stomach",
+  "text": "No way!",
+  "voice": "am_onyx",
+  "speed": 1.02,
+  "who": "stomach",
+  "pitch": 1.5
+ },
+ {
+  "id": "s10b5_pancreas",
+  "text": "No way!",
+  "voice": "bm_lewis",
+  "speed": 0.98,
+  "who": "pancreas",
+  "pitch": 1.5
+ },
+ {
+  "id": "s10b5_wbc",
+  "text": "No way!",
+  "voice": "bf_emma",
+  "speed": 1.0,
+  "who": "wbc",
+  "pitch": 2
+ }
+]
