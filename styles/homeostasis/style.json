@@ -1,0 +1,30 @@
+{
+ "slug": "homeostasis",
+ "num": "232",
+ "en": "Homeostasis",
+ "cn": "稳态 · 器官小剧场",
+ "category_en": "Cartoons",
+ "category_cn": "卡通动画",
+ "film": "Your Organs on 4 Hours of Sleep",
+ "film_cn": "只睡四小时，你的器官会怎样",
+ "line": "The brain, heart, stomach, pancreas and a white blood cell live through one short night, each claim on screen with its study.",
+ "line_cn": "大脑、心脏、胃、胰腺和一个白细胞一起熬过一个短夜，每个说法都在画面上注明出处。",
+ "uses": [
+  "Health explainers",
+  "Body and biology for kids",
+  "Habit and diet challenges"
+ ],
+ "aka": [
+  "Talking Organs",
+  "Organ Cartoon",
+  "Your Organs When…",
+  "Body Explainer Cartoon",
+  "Health Cartoon"
+ ],
+ "frame_sec": 57.3,
+ "dur": 58.5,
+ "formats": [
+  "16:9",
+  "9:16"
+ ]
+}
