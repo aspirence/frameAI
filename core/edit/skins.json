@@ -1,0 +1,8257 @@
+{
+ "3-second-hook": {
+  "name": "3-Second Hook",
+  "num": "122",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators"
+  ],
+  "kind": "quiz",
+  "look": "objects",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "Creator editing lessons",
+   "Short-form hook breakdowns",
+   "Retention analytics walkthroughs"
+  ],
+  "line": "A drop jumps back into the pipette, posing a question that holds the cut together.",
+  "bg": "#fbf9f5",
+  "ink": "#374458",
+  "accent": "#ec7b8c",
+  "colors": [
+   "#ec7b8c",
+   "#64656d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "30-day-board": {
+  "name": "30-Day Board",
+  "num": "120",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "money",
+   "mind"
+  ],
+  "kind": "numbers",
+  "look": "objects",
+  "moods": [
+   "playful",
+   "clean"
+  ],
+  "uses": [
+   "Side-hustle experiments",
+   "Monthly habit recaps",
+   "Maker revenue diaries"
+  ],
+  "line": "A printmaker's order log stamps every sale and every quiet day.",
+  "bg": "#f2efe9",
+  "ink": "#14161c",
+  "accent": "#d5a043",
+  "colors": [
+   "#d5a043"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "5-second-quiz": {
+  "name": "5-Second Quiz",
+  "num": "118",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "creators"
+  ],
+  "kind": "quiz",
+  "look": "objects",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Spatial puzzles",
+   "Classroom warm-ups",
+   "Pause-and-guess reels"
+  ],
+  "line": "Three folds, one hole, and five seconds to call the result.",
+  "bg": "#fbf9f5",
+  "ink": "#1e293b",
+  "accent": "#ebb159",
+  "colors": [
+   "#ebb159",
+   "#717f9b",
+   "#daceba"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "80-20-lever": {
+  "name": "80/20 Lever",
+  "num": "218",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "mind",
+   "money",
+   "business"
+  ],
+  "kind": "essay",
+  "look": "objects",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "uses": [
+   "Sales concentration analysis",
+   "Solopreneur time audits",
+   "Business book summaries"
+  ],
+  "line": "Four iron weights, one gold ball. See how a small share of the work can drive most of the results.",
+  "bg": "#f8f8f8",
+  "ink": "#08080b",
+  "accent": "#009ecc",
+  "colors": [
+   "#009ecc",
+   "#ca841b",
+   "#bb0000",
+   "#855523",
+   "#00698d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "agent-swarm": {
+  "name": "Agent Swarm",
+  "num": "124",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "business",
+   "engineering",
+   "mind"
+  ],
+  "kind": "how",
+  "look": "glow",
+  "moods": [
+   "energetic",
+   "cinematic"
+  ],
+  "uses": [
+   "Multi-agent framework, SDK & orchestrator launches",
+   "Autonomous coding, shader & QA pipeline demos",
+   "AI architecture & parallel workflow explainers"
+  ],
+  "line": "Central orchestrator fanning tasks across six live sandbox panes with self-healing QA feedback.",
+  "bg": "#222426",
+  "ink": "#f8fafc",
+  "accent": "#a16f30",
+  "colors": [
+   "#a16f30"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "aircraft-chronicle": {
+  "name": "Aircraft Chronicle",
+  "num": "151",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "history",
+   "art"
+  ],
+  "kind": "story",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Airliner design histories",
+   "Engineering cutaways",
+   "Polar route documentaries"
+  ],
+  "line": "Orbit a polar airliner, peel back its silver skin and trace the route that shaped its wings.",
+  "bg": "#141426",
+  "ink": "#77cbc2",
+  "accent": "#20495d",
+  "colors": [
+   "#20495d",
+   "#659996",
+   "#9ccbc3"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "algorithm-visualizer": {
+  "name": "Algorithm Visualizer",
+  "num": "129",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "science"
+  ],
+  "kind": "versus",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Shortest paths and route planning",
+   "Visual comparisons of search algorithms",
+   "Graph theory and optimization lessons"
+  ],
+  "line": "Watch two search fronts cross a river of violet ink and trace the same shortest path.",
+  "bg": "#5622b2",
+  "ink": "#ffffff",
+  "accent": "#1e0e49",
+  "colors": [
+   "#1e0e49",
+   "#8d79a2"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "anatomy-orbit": {
+  "name": "Anatomy Orbit",
+  "num": "209",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "fitness"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Musculoskeletal anatomy",
+   "Muscle attachment tutorials",
+   "Layer-by-layer anatomical dissections"
+  ],
+  "line": "Orbit a dissected shoulder and follow each golden muscle from the shoulder blade to the upper arm.",
+  "bg": "#343c46",
+  "ink": "#ffffff",
+  "accent": "#852e21",
+  "colors": [
+   "#852e21",
+   "#8e99a9"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "ancient-mapboard": {
+  "name": "Ancient Mapboard",
+  "num": "175",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world",
+   "travel"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "Ancient history explainers",
+   "Migration and settlement maps",
+   "Archaeological finds in context"
+  ],
+  "line": "Ink portraits give way to a parchment atlas of sea crossings, coastal cities and painted pottery.",
+  "bg": "#fcf8ee",
+  "ink": "#5d3826",
+  "accent": "#ea1b33",
+  "colors": [
+   "#ea1b33",
+   "#c67541",
+   "#715940",
+   "#241613"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "archive-lighttable": {
+  "name": "Archive Light Table",
+  "num": "90",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "history"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Brand history",
+   "Archive stories",
+   "Museums"
+  ],
+  "line": "The telegram said 57 seconds; under a loupe, the Wrights' glass negatives and the archive say 59.",
+  "bg": "#b7b6b2",
+  "ink": "#16171a",
+  "accent": "#4e4e4c",
+  "colors": [
+   "#4e4e4c",
+   "#8a8985"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "art-deco": {
+  "name": "Art Deco",
+  "num": "38",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Luxury & hospitality",
+   "Galas",
+   "Invitations"
+  ],
+  "line": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight.",
+  "bg": "#2a1d10",
+  "ink": "#f3d98b",
+  "accent": "#c9a24b",
+  "colors": [
+   "#c9a24b",
+   "#8d6d39"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0
+ },
+ "ascii-crt": {
+  "name": "CRT ASCII Terminal",
+  "num": "62",
+  "category": "Film & Tape",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business",
+   "art",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Developer tools",
+   "Sci-fi",
+   "Tech brands"
+  ],
+  "line": "A moon-base AI wakes after forty years to a signal from Earth, and replies by drawing “home” in characters.",
+  "bg": "#000000",
+  "ink": "#ffffff",
+  "accent": "#724b11",
+  "colors": [
+   "#724b11",
+   "#727365"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 4
+ },
+ "assembly-line-diagram": {
+  "name": "Assembly-Line Diagram",
+  "num": "51",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "engineering",
+   "health"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "How a process works",
+   "Biology and medicine",
+   "Supply chains and pipelines"
+  ],
+  "line": "A body cut open as a factory that runs backwards: a 12:30 sandwich is taken apart station by station, and six hours later it runs for the bus.",
+  "bg": "#f2ece0",
+  "ink": "#30364b",
+  "accent": "#c99a5a",
+  "colors": [
+   "#c99a5a",
+   "#a6a6a0"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "automation-engine": {
+  "name": "Automation Engine",
+  "num": "134",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "creators",
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Publishing automation",
+   "Lead generation demos",
+   "Agent workflow walkthroughs"
+  ],
+  "line": "Slate marbles pass through three brass gates and a glass prism. A stream of gold takes over the flywheel.",
+  "bg": "#f2efe9",
+  "ink": "#30363b",
+  "accent": "#c07b3e",
+  "colors": [
+   "#c07b3e",
+   "#695b52",
+   "#cac3b7"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "backrooms": {
+  "name": "Liminal Found Footage",
+  "num": "64",
+  "category": "Film & Tape",
+  "engine": "frameai",
+  "topics": [
+   "crime",
+   "gaming"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Horror",
+   "Mystery & ARG",
+   "Game teasers"
+  ],
+  "line": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall.",
+  "bg": "#645b2d",
+  "ink": "#e8e3d2",
+  "accent": "#010000",
+  "colors": [
+   "#010000",
+   "#aaa274"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 4,
+  "numFont": "mono"
+ },
+ "bar-chart-race": {
+  "name": "Bar Chart Race",
+  "num": "132",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "health",
+   "money"
+  ],
+  "kind": "ranking",
+  "look": "diagram",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "Long-run rankings",
+   "Technology adoption by category",
+   "Market share shifts"
+  ],
+  "line": "Follow ten colorful bars through a thousand years of changing ranks.",
+  "bg": "#ffffff",
+  "ink": "#131d32",
+  "accent": "#f29832",
+  "colors": [
+   "#f29832",
+   "#f24862",
+   "#4787cd",
+   "#cc9082",
+   "#68475b"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "battle-tactics": {
+  "name": "Battle Tactics",
+  "num": "162",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "retro",
+   "cinematic"
+  ],
+  "uses": [
+   "Ancient history documentaries",
+   "Battlefield reconstructions",
+   "Animated campaign maps"
+  ],
+  "line": "Rank by rank, an army disappears inside a closing crescent on a sculpted parchment map.",
+  "bg": "#c59e83",
+  "ink": "#1d140d",
+  "accent": "#6c4726",
+  "colors": [
+   "#6c4726",
+   "#291d11",
+   "#827f6d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "bauhaus-shapes": {
+  "name": "Bauhaus Shapes",
+  "num": "40",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "money"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Finance and economics explainers",
+   "Mechanisms and principles",
+   "Titles and chapter cards"
+  ],
+  "line": "One dot doubles every ten years: 128 after seventy, 6.02 without compounding, and the last ten years are worth all the rest.",
+  "bg": "#f8f7f3",
+  "ink": "#2238c9",
+  "accent": "#0e9f7a",
+  "colors": [
+   "#0e9f7a",
+   "#2137c7",
+   "#dad597",
+   "#7792a5"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0
+ },
+ "before-and-after": {
+  "name": "Before & After",
+  "num": "111",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "tech",
+   "science",
+   "crime"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Checkout redesign launches",
+   "UX case studies",
+   "Conversion experiment recaps"
+  ],
+  "line": "One checkout stays in register as a laser handle strips away competing controls.",
+  "bg": "#fbf9f5",
+  "ink": "#343943",
+  "accent": "#7e9de2",
+  "colors": [
+   "#7e9de2",
+   "#cacac9",
+   "#7a7b7d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "bento-keynote": {
+  "name": "Bento Keynote",
+  "num": "109",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "tech",
+   "creators"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Apple-style hardware & flagship v2.0 keynotes",
+   "AI model benchmark & capability summary walls",
+   "SaaS changelog & multi-feature launch reels"
+  ],
+  "line": "Daylight architectural Bento layout with macro camera dives into custom silicon and performance tiles.",
+  "bg": "#fbf9f5",
+  "ink": "#383b40",
+  "accent": "#d18c5b",
+  "colors": [
+   "#d18c5b",
+   "#c2c6c5"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "billion-cubes": {
+  "name": "Billion Cubes",
+  "num": "188",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "travel"
+  ],
+  "kind": "numbers",
+  "look": "scene",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Million-to-billion comparisons",
+   "Orders of magnitude",
+   "Volume and floor counts"
+  ],
+  "line": "Stand beside a million-dollar cube, then watch a thousand of them rise above the city.",
+  "bg": "#040710",
+  "ink": "#949fa3",
+  "accent": "#ffda61",
+  "colors": [
+   "#ffda61",
+   "#7c3523",
+   "#9a7842",
+   "#566464",
+   "#b9b397"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "black-hole": {
+  "name": "Black Hole",
+  "num": "184",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "tech",
+   "engineering"
+  ],
+  "kind": "why",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Astrophysics & hard-science explainers",
+   "Deep-tech & compute engine reveals",
+   "Cosmology documentary cold opens"
+  ],
+  "line": "Fall feet first toward a black hole and follow the light from the far side of its disk.",
+  "bg": "#090519",
+  "ink": "#eaf1f3",
+  "accent": "#ffbf52",
+  "colors": [
+   "#ffbf52",
+   "#843630",
+   "#656d91",
+   "#cae5f1",
+   "#b69189"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "bloodflow-anatomy": {
+  "name": "Bloodflow Anatomy",
+  "num": "210",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "science"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Blood composition",
+   "Anatomical landmarks",
+   "Venous flow"
+  ],
+  "line": "Follow a red cell through a vessel, examine separated blood and watch a valve close in a leg vein.",
+  "bg": "#142b80",
+  "ink": "#ffffff",
+  "accent": "#984044",
+  "colors": [
+   "#984044",
+   "#33040a",
+   "#5e487b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "blueprint": {
+  "name": "Blueprint",
+  "num": "44",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "engineering"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Engineering",
+   "Hardware launches",
+   "Tech explainers"
+  ],
+  "line": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain.",
+  "bg": "#26437c",
+  "ink": "#ffffff",
+  "accent": "#99b4dd",
+  "colors": [
+   "#99b4dd",
+   "#637aa5"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "book-highlighter": {
+  "name": "Book Highlighter",
+  "num": "121",
+  "category": "Print & Printmaking",
+  "engine": "explainer",
+  "topics": [
+   "mind",
+   "art",
+   "creators"
+  ],
+  "kind": "essay",
+  "look": "paper",
+  "moods": [
+   "calm"
+  ],
+  "uses": [
+   "Original poetry reels",
+   "Reading journal excerpts",
+   "Independent author teasers"
+  ],
+  "line": "An open clothbound book becomes a two-color pull quote you can pass on.",
+  "bg": "#372e2b",
+  "ink": "#f2e5c6",
+  "accent": "#d3b78f",
+  "colors": [
+   "#d3b78f",
+   "#f8e9c8"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "numFont": "mono"
+ },
+ "border-oddities": {
+  "name": "Border Oddities",
+  "num": "171",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "travel"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "clean",
+   "playful"
+  ],
+  "uses": [
+   "Enclaves and exclaves",
+   "Political geography",
+   "Country size comparisons"
+  ],
+  "line": "Follow a pin from a shaded world map into the twists of a single border.",
+  "bg": "#1d464a",
+  "ink": "#f0f2f3",
+  "accent": "#d00d30",
+  "colors": [
+   "#d00d30",
+   "#e4d1ad",
+   "#761f3d",
+   "#a39680",
+   "#617552"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "border-timelapse": {
+  "name": "Border Timelapse",
+  "num": "182",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Border changes",
+   "Diplomatic history",
+   "Political geography"
+  ],
+  "line": "Follow the line between two German states until it disappears from the map.",
+  "bg": "#f2f2f2",
+  "ink": "#0d090b",
+  "accent": "#1585ab",
+  "colors": [
+   "#1585ab",
+   "#f690f6",
+   "#638eab"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "brain-pathways": {
+  "name": "Brain Pathways",
+  "num": "189",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "mind"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Reward-system explainers",
+   "Habit psychology essays",
+   "Qualitative signal comparisons"
+  ],
+  "line": "Follow dopamine across a synapse, then compare a sharp spike with a gradual rise.",
+  "bg": "#000000",
+  "ink": "#929aa8",
+  "accent": "#0e26a6",
+  "colors": [
+   "#0e26a6",
+   "#324cde"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "brick-toy": {
+  "name": "Brick Toy",
+  "num": "78",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science",
+   "business",
+   "engineering",
+   "family"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Toys & kids",
+   "Product builds",
+   "Space"
+  ],
+  "line": "A brick astronaut builds a rocket from spare parts and flies to a brick moon.",
+  "bg": "#b8cede",
+  "ink": "#000000",
+  "accent": "#ff4b3e",
+  "colors": [
+   "#ff4b3e",
+   "#c91a09",
+   "#5c904b",
+   "#a69171"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "round",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "briefing-board": {
+  "name": "Engineering Briefing Board",
+  "num": "87",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "engineering"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Engineering",
+   "Option comparisons",
+   "Briefings"
+  ],
+  "line": "Four bridge types are tested on one briefing wall, and the ship that must pass under picks the winner.",
+  "bg": "#d6d4ce",
+  "ink": "#202328",
+  "accent": "#37519d",
+  "colors": [
+   "#37519d",
+   "#a5a3a2"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "bright-science": {
+  "name": "Bright Science",
+  "num": "186",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "science"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Light and color experiments",
+   "Character-led science stories",
+   "Space and planetary exploration"
+  ],
+  "line": "A seaside expedition follows a beam of white light through a crystal and into a sky full of color.",
+  "bg": "#e9e7f3",
+  "ink": "#304b65",
+  "accent": "#2a6475",
+  "colors": [
+   "#2a6475",
+   "#6c9c99",
+   "#aad1c6"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "caption-news": {
+  "name": "Caption News",
+  "num": "01",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "creators"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Social news",
+   "Report explainers",
+   "Data shorts"
+  ],
+  "line": "America lost 1.3 million bee colonies, yet the count rose 6 %: a news short that works with the sound off.",
+  "bg": "#7a7874",
+  "ink": "#ffffff",
+  "accent": "#d5a724",
+  "colors": [
+   "#d5a724",
+   "#1f1e1b",
+   "#b4afa1"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "cashflow-paths": {
+  "name": "Cashflow Paths",
+  "num": "158",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "engineering",
+   "creators"
+  ],
+  "kind": "versus",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Household cashflow",
+   "Creator income models",
+   "Reinvestment explainers"
+  ],
+  "line": "One paycheck splits between car payments and shares that can pay dividends.",
+  "bg": "#60275f",
+  "ink": "#fffaff",
+  "accent": "#89602f",
+  "colors": [
+   "#89602f",
+   "#d95c7c",
+   "#ffd51b",
+   "#c8175a",
+   "#8781cb"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "cel-anime-80s": {
+  "name": "80s Cel Anime",
+  "num": "53",
+  "category": "Cartoons",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "art",
+   "travel",
+   "gaming",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Music videos",
+   "Game trailers",
+   "Nostalgia"
+  ],
+  "line": "A courier girl rides through a rain-soaked neon city to deliver a tape before the dawn launch.",
+  "bg": "#1a1030",
+  "ink": "#e8e0ff",
+  "accent": "#2c4bce",
+  "colors": [
+   "#2c4bce",
+   "#622a60",
+   "#978aae"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "chalk-history": {
+  "name": "Chalk History",
+  "num": "222",
+  "category": "Sketch & Board",
+  "engine": "explainer",
+  "topics": [
+   "history"
+  ],
+  "kind": "why",
+  "look": "ink",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Illustrated history",
+   "Archaeology explainers",
+   "Character comedy"
+  ],
+  "line": "A raised eyebrow, a clay impression and a question the Indus Valley left us.",
+  "bg": "#232726",
+  "ink": "#dbc7aa",
+  "accent": "#d7895b",
+  "colors": [
+   "#d7895b",
+   "#9e5d3d",
+   "#27728b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "chalkboard": {
+  "name": "Chalkboard",
+  "num": "16",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Word origins",
+   "Myth-busting",
+   "Lessons"
+  ],
+  "line": "Chalk writes a popular claim about two characters, wipes it, and traces 射 back three thousand years.",
+  "bg": "#2a2a28",
+  "ink": "#bdb8a8",
+  "accent": "#b47c47",
+  "colors": [
+   "#b47c47"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "chip-cutaway": {
+  "name": "Chip Cutaway",
+  "num": "141",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "engineering",
+   "business",
+   "creators"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "CPU architecture and electronics",
+   "Product teardowns",
+   "Semiconductor explainers"
+  ],
+  "line": "Follow a processor from its voltage regulators down to a single conducting channel.",
+  "bg": "#363738",
+  "ink": "#d2c5b7",
+  "accent": "#fbec65",
+  "colors": [
+   "#fbec65",
+   "#a9ac9f",
+   "#5d7270"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "numFont": "mono"
+ },
+ "chokepoint-globe": {
+  "name": "Chokepoint Globe",
+  "num": "156",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "money"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Geopolitical documentaries about maritime trade",
+   "Oil and LNG supply chains",
+   "Geography explainers about straits, canals and ports"
+  ],
+  "line": "Dive from a paper globe to tanker level, measure a strait and follow the oil east.",
+  "bg": "#091921",
+  "ink": "#cab893",
+  "accent": "#dec59c",
+  "colors": [
+   "#dec59c",
+   "#908a76"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "circuit-board": {
+  "name": "Circuit Board",
+  "num": "73",
+  "category": "Light & Lines",
+  "engine": "frameai",
+  "topics": [
+   "tech"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Energy",
+   "Supply chains",
+   "Devices"
+  ],
+  "line": "Rivers become copper traces as current runs 2,080 km from a dam to a phone charger.",
+  "bg": "#31553c",
+  "ink": "#f7f4ea",
+  "accent": "#e1c77a",
+  "colors": [
+   "#e1c77a"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "city-infrastructure": {
+  "name": "City Infrastructure",
+  "num": "205",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "tech",
+   "travel"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Submarine fiber and urban broadband",
+   "District heating and water mains",
+   "Power distribution and underground utilities"
+  ],
+  "line": "Lift a city street, peel back a submarine cable and follow a flash of light across the Atlantic.",
+  "bg": "#041626",
+  "ink": "#f9fcff",
+  "accent": "#1e5f6b",
+  "colors": [
+   "#1e5f6b",
+   "#b8bebb"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "city-symphony": {
+  "name": "City Symphony",
+  "num": "04",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "art",
+   "travel",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "City films",
+   "Music montages",
+   "Openers"
+  ],
+  "line": "One day in New York in time-lapse: rivers of light, a grid on the sixteenths, 1899 beside today.",
+  "bg": "#4b403a",
+  "ink": "#ffffff",
+  "accent": "#c28954",
+  "colors": [
+   "#c28954"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "clean-vector": {
+  "name": "Clean Vector",
+  "num": "190",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "mind",
+   "science",
+   "daily"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "clean",
+   "calm"
+  ],
+  "uses": [
+   "Habit formation and behavioral science",
+   "Feedback loops and control systems",
+   "Visual lessons about daily routines"
+  ],
+  "line": "A tiny runner pushes a giant switch. Each morning, a colored signal traces the habit taking shape.",
+  "bg": "#04070e",
+  "ink": "#fff3d7",
+  "accent": "#dc9375",
+  "colors": [
+   "#dc9375",
+   "#31373b",
+   "#96645d",
+   "#d3d1be"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "clinical-cells": {
+  "name": "Clinical Cells",
+  "num": "187",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "science",
+   "travel"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Clinical anatomy",
+   "Cell physiology",
+   "Patient education"
+  ],
+  "line": "Travel from a glistening organ surface to the cells and ducts beneath it.",
+  "bg": "#b28880",
+  "ink": "#3a2130",
+  "accent": "#9f4225",
+  "colors": [
+   "#9f4225",
+   "#ebc184",
+   "#c6ddef"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "clinical-procedure": {
+  "name": "Clinical Procedure",
+  "num": "211",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "family",
+   "creators"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "calm"
+  ],
+  "uses": [
+   "Childbirth education",
+   "Patient guides to surgery",
+   "Anatomy and clinical procedures"
+  ],
+  "line": "Follow a birth from the first incision to the last stitch with close surgical views and a four-stage timeline.",
+  "bg": "#072a34",
+  "ink": "#d6c5ba",
+  "accent": "#c4765e",
+  "colors": [
+   "#c4765e",
+   "#562f2b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "cloud-vs-local": {
+  "name": "Cloud vs Local",
+  "num": "139",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Offline inference demos",
+   "Cloud cost explainers",
+   "Privacy architecture comparisons"
+  ],
+  "line": "Follow a single prompt from a throttled cloud gate into a shielded GPU.",
+  "bg": "#f2efe9",
+  "ink": "#3b4652",
+  "accent": "#e18b84",
+  "colors": [
+   "#e18b84"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "code-diff-bench": {
+  "name": "Code Diff Bench",
+  "num": "125",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "crime"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Developer tool & compiler release notes",
+   "Performance optimization case studies",
+   "AI coding assistant PR & refactor demos"
+  ],
+  "line": "Clean dark-mode editor showing a live algorithmic refactor alongside a collapsing latency flamegraph.",
+  "bg": "#e6edf3",
+  "ink": "#333737",
+  "accent": "#ae8234",
+  "colors": [
+   "#ae8234",
+   "#958f81"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "collage-essay": {
+  "name": "Collage Essay",
+  "num": "225",
+  "category": "Print & Printmaking",
+  "engine": "explainer",
+  "topics": [
+   "mind"
+  ],
+  "kind": "essay",
+  "look": "paper",
+  "moods": [
+   "calm",
+   "retro"
+  ],
+  "uses": [
+   "Dating and attachment",
+   "Philosophical questions",
+   "Illustrated book essays"
+  ],
+  "line": "Six paper portraits, two quiet people and a record that keeps skipping.",
+  "bg": "#fcfcfc",
+  "ink": "#0f0e0d",
+  "accent": "#19d9c2",
+  "colors": [
+   "#19d9c2",
+   "#010101",
+   "#9bcdc7",
+   "#499188"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "quoteFont": "serif"
+ },
+ "colored-pencil": {
+  "name": "Colored-Pencil Science Illustration",
+  "num": "13",
+  "category": "Painting & Illustration",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "engineering",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Natural-science cutaways",
+   "Picture-book explainers",
+   "Hidden structures and processes"
+  ],
+  "line": "Do trees feed each other? A pencil drawing sinks below the grass, follows one grain of sugar along a fungal thread to the next tree, and pulls back over a whole wood joined underground.",
+  "bg": "#f8f4ea",
+  "ink": "#000000",
+  "accent": "#889b45",
+  "colors": [
+   "#889b45",
+   "#b4a28c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "comic-history": {
+  "name": "Comic History Cartoon",
+  "num": "56",
+  "category": "Cartoons",
+  "engine": "frameai",
+  "topics": [
+   "money",
+   "history"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Territorial changes in history",
+   "Light explainers on geopolitics",
+   "Market share and turf-war stories"
+  ],
+  "line": "Alsace-Lorraine changed hands four times between 1871 and 1945: each time someone tore off the paper and pasted a new piece, and the woman living on it never moved.",
+  "bg": "#d9cc9c",
+  "ink": "#2b2219",
+  "accent": "#3d5a92",
+  "colors": [
+   "#3d5a92",
+   "#a69064"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "command-bar": {
+  "name": "Command Bar",
+  "num": "107",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "business",
+   "world",
+   "mind"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Developer productivity & AI CLI/IDE tools",
+   "Cloud edge, serverless & API platform launches",
+   "Linear / Raycast style SaaS feature drops"
+  ],
+  "line": "Aurora mesh-gradient shader behind a frosted spotlight bar, keystroke search, and edge deployment pulse.",
+  "bg": "#f2efe9",
+  "ink": "#383b40",
+  "accent": "#df9d5b",
+  "colors": [
+   "#df9d5b",
+   "#979089"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "commit-skyline": {
+  "name": "Commit Skyline",
+  "num": "108",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "creators",
+   "business",
+   "travel"
+  ],
+  "kind": "launch",
+  "look": "diagram",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "Open-source GitHub repository announcements",
+   "Developer year-in-review & milestone reels",
+   "CLI, SDK & framework v2.0 release trailers"
+  ],
+  "line": "Isometric 3D city of emerald contribution towers with low-altitude camera fly-through and release milestones.",
+  "bg": "#060d14",
+  "ink": "#6dbb9d",
+  "accent": "#27a076",
+  "colors": [
+   "#27a076",
+   "#176249",
+   "#73c4a4"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "compute-cutaway": {
+  "name": "Compute Cutaway",
+  "num": "185",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "engineering",
+   "art"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "AI accelerators and advanced packaging",
+   "Liquid cooling and thermal design",
+   "Mechanical assemblies and industrial cutaways"
+  ],
+  "line": "Follow coolant through copper fins, then lift the cooler to trace data from stacked memory to silicon.",
+  "bg": "#101c29",
+  "ink": "#c7d4de",
+  "accent": "#277f70",
+  "colors": [
+   "#277f70",
+   "#b2bec4"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "content-flywheel": {
+  "name": "Content Flywheel",
+  "num": "136",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "science",
+   "business",
+   "daily"
+  ],
+  "kind": "how",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Content repurposing",
+   "Newsletter launches",
+   "Creator distribution strategy"
+  ],
+  "line": "Watch one research idea take five shapes and feed the next edition.",
+  "bg": "#fbf9f5",
+  "ink": "#30343b",
+  "accent": "#bd8f36",
+  "colors": [
+   "#bd8f36",
+   "#c7b58e",
+   "#897c6e"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "convoy-chart": {
+  "name": "Convoy Chart",
+  "num": "168",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Naval history documentaries",
+   "Merchant shipping and convoy routes",
+   "Maritime loss timelines"
+  ],
+  "line": "Follow a convoy from a banked aerial view to the pencil line on a wartime chart.",
+  "bg": "#6f7179",
+  "ink": "#ffffff",
+  "accent": "#7d241c",
+  "colors": [
+   "#7d241c",
+   "#12141b",
+   "#b7b6b9",
+   "#40434d"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "cosmic-scale": {
+  "name": "Cosmic Scale",
+  "num": "201",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "tech",
+   "engineering"
+  ],
+  "kind": "numbers",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Aviation documentaries",
+   "Solar physics",
+   "Astronomical scale comparisons"
+  ],
+  "line": "Follow a silver research aircraft above the clouds, then pull back from a solar loop to the observable universe.",
+  "bg": "#e0d8bf",
+  "ink": "#2c271f",
+  "accent": "#4a493f",
+  "colors": [
+   "#4a493f",
+   "#7c8581"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "cosmos-odyssey": {
+  "name": "Cosmos Odyssey",
+  "num": "212",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "engineering"
+  ],
+  "kind": "story",
+  "look": "space",
+  "moods": [
+   "calm",
+   "cinematic"
+  ],
+  "uses": [
+   "Narrated astronomy documentaries",
+   "Cosmic distance comparisons",
+   "Large-scale structure flythroughs"
+  ],
+  "line": "Drift through a spiral galaxy, follow filaments around a void and pull back to the horizon of visible space.",
+  "bg": "#02040c",
+  "ink": "#cdc9d0",
+  "accent": "#374481",
+  "colors": [
+   "#374481",
+   "#8983a3"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "cost-showdown": {
+  "name": "Cost Showdown",
+  "num": "138",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "money",
+   "creators",
+   "mind"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Software budget audits",
+   "Self-hosted stack reviews",
+   "Creator tooling comparisons"
+  ],
+  "line": "Break a monthly software bill into four replaceable line items.",
+  "bg": "#fbf9f5",
+  "ink": "#44484b",
+  "accent": "#bf9147",
+  "colors": [
+   "#bf9147"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "countdown": {
+  "name": "Live Countdown Split-screen",
+  "num": "03",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "business"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Launches",
+   "Countdowns",
+   "Live events"
+  ],
+  "line": "The last minute of the Artemis II launch, uncut: one cell opens to nine, and they merge into one at ignition.",
+  "bg": "#06080a",
+  "ink": "#bfbaae",
+  "accent": "#ff5b1f",
+  "colors": [
+   "#ff5b1f",
+   "#75665b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "crash-physics": {
+  "name": "Crash Physics",
+  "num": "197",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "science"
+  ],
+  "kind": "how",
+  "look": "scene",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "Vehicle dynamics",
+   "Collision replays",
+   "Chase choreography"
+  ],
+  "line": "Follow a yellow coupe into a tunnel and replay the instant a glancing blow turns its nose.",
+  "bg": "#70281e",
+  "ink": "#fbf3b7",
+  "accent": "#E4572E",
+  "colors": [
+   "#E4572E",
+   "#f87d70",
+   "#e8c751",
+   "#825d5c"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "crayon-book": {
+  "name": "Crayon Picture Book",
+  "num": "09",
+  "category": "Painting & Illustration",
+  "engine": "frameai",
+  "topics": [
+   "mind",
+   "health",
+   "family"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Picture books",
+   "Bedtime stories",
+   "Kids' learning"
+  ],
+  "line": "The moon can't sleep, so a little girl climbs onto the roof to sing it a lullaby.",
+  "bg": "#2c3b6e",
+  "ink": "#f4efe3",
+  "accent": "#a54644",
+  "colors": [
+   "#a54644",
+   "#928685"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "crayon-world": {
+  "name": "Crayon World 3D",
+  "num": "85",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "world"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Short stories",
+   "Tributes",
+   "Journeys"
+  ],
+  "line": "A first-person flight over a crayon village to one flower in an old man's garden; then his eyes, and what he says.",
+  "bg": "#c1cbb6",
+  "ink": "#2d3263",
+  "accent": "#c8452f",
+  "colors": [
+   "#c8452f",
+   "#8a8f3a",
+   "#5e5663"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "crime-scene-3d": {
+  "name": "Crime Scene 3D",
+  "num": "148",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "crime"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Spatial investigations",
+   "Witness timelines",
+   "Architectural cutaways"
+  ],
+  "line": "A steel door swings open. Follow a seven-second walk through the vault, then read the route on the floor plan.",
+  "bg": "#070e16",
+  "ink": "#8ec5d7",
+  "accent": "#88dcff",
+  "colors": [
+   "#88dcff",
+   "#2b4554",
+   "#58808e"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "numFont": "mono"
+ },
+ "dark-documentary": {
+  "name": "Radar Sweep Documentary",
+  "num": "92",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "history",
+   "world",
+   "engineering"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "History of science and engineering",
+   "Archaeology, sites and reconstructions",
+   "Astronomy, deep space and survey"
+  ],
+  "line": "A storm at Parkes, 21 July 1969: a 64-metre dish tipped to its limit holds on and catches the moonwalk for the world.",
+  "bg": "#1b1b1b",
+  "ink": "#ebf5ff",
+  "accent": "#ff8c78",
+  "colors": [
+   "#ff8c78"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "dark-keynote": {
+  "name": "Dark Tech Keynote",
+  "num": "67",
+  "category": "Screens & Interfaces",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Product launches",
+   "SaaS",
+   "Keynotes"
+  ],
+  "line": "Launch film for Tidy, a fictional app: one buried cursor snaps hundreds of windows back into place.",
+  "bg": "#151923",
+  "ink": "#f2a65a",
+  "accent": "#e0975e",
+  "colors": [
+   "#e0975e",
+   "#3c485d",
+   "#875348",
+   "#beb4b0"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "dark-tech-story": {
+  "name": "Dark Tech Story",
+  "num": "142",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "money",
+   "business",
+   "gaming"
+  ],
+  "kind": "story",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Technology histories",
+   "Semiconductor supply chains",
+   "Business documentaries"
+  ],
+  "line": "Follow a graphics chip from a flight simulator to the racks of an AI data center.",
+  "bg": "#343438",
+  "ink": "#c5c5c6",
+  "accent": "#9f9ea0",
+  "colors": [
+   "#9f9ea0"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "dark-wealth-essay": {
+  "name": "Dark Wealth Essay",
+  "num": "163",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "mind",
+   "science",
+   "business",
+   "daily"
+  ],
+  "kind": "essay",
+  "look": "objects",
+  "moods": [
+   "cinematic",
+   "calm"
+  ],
+  "uses": [
+   "Short essays on saving and patience",
+   "Visual explanations of compound growth",
+   "Motivational stories about everyday habits"
+  ],
+  "line": "A gold pawn advances, sand falls and a staircase climbs out of black marble.",
+  "bg": "#08090b",
+  "ink": "#eae4e2",
+  "accent": "#ffc077",
+  "colors": [
+   "#ffc077",
+   "#825d3e"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "data-physical": {
+  "name": "Data Physicalization",
+  "num": "96",
+  "category": "Data & Maps",
+  "engine": "frameai",
+  "topics": [
+   "tech"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Annual reports",
+   "Investor decks",
+   "Energy data"
+  ],
+  "line": "Twelve years of wind and solar stacked as real plates, spiralling round a walnut dial until solar overtakes.",
+  "bg": "#c4beb4",
+  "ink": "#3b2a12",
+  "accent": "#9c6b29",
+  "colors": [
+   "#9c6b29",
+   "#513b28",
+   "#948971"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "numFont": "mono"
+ },
+ "data-poster": {
+  "name": "Data Poster",
+  "num": "131",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "money",
+   "tech",
+   "world",
+   "engineering"
+  ],
+  "kind": "numbers",
+  "look": "diagram",
+  "moods": [
+   "retro",
+   "energetic"
+  ],
+  "uses": [
+   "EV and hardware launches",
+   "Quarterly company results",
+   "Product mix and growth comparisons"
+  ],
+  "line": "A red electric sedan races from a factory floor to a global delivery tally, one illustrated chart at a time.",
+  "bg": "#211e36",
+  "ink": "#ffce59",
+  "accent": "#ea2643",
+  "colors": [
+   "#ea2643",
+   "#829bcd",
+   "#b89872",
+   "#87564d",
+   "#e4d6a7"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "dataviz": {
+  "name": "Data Storytelling",
+  "num": "94",
+  "category": "Data & Maps",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science",
+   "world"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Data journalism",
+   "Reports",
+   "Climate & science"
+  ],
+  "line": "A hundred years of summer temperatures, where the chart itself tells the story.",
+  "bg": "#f6f3ec",
+  "ink": "#8e2232",
+  "accent": "#d97757",
+  "colors": [
+   "#d97757",
+   "#4393c3",
+   "#a1a9b8"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "numFont": "mono"
+ },
+ "desktop-flythrough": {
+  "name": "Tabletop App Flythrough",
+  "num": "70",
+  "category": "Screens & Interfaces",
+  "engine": "frameai",
+  "topics": [
+   "tech"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "App explainers",
+   "Workflows",
+   "Products"
+  ],
+  "line": "A cat photo hops across app cards on a sunlit desk, from one phone to a friend's.",
+  "bg": "#e2e8f5",
+  "ink": "#1f2535",
+  "accent": "#d8a470",
+  "colors": [
+   "#d8a470"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "desktop-stickman": {
+  "name": "Desktop Stickman",
+  "num": "219",
+  "category": "Sketch & Board",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "art"
+  ],
+  "kind": "story",
+  "look": "ink",
+  "moods": [
+   "playful",
+   "energetic"
+  ],
+  "uses": [
+   "Wordless physical comedy",
+   "Creative software demos",
+   "Coding stories"
+  ],
+  "line": "A stick figure steals the marquee tool and turns the tables on a very pushy cursor.",
+  "bg": "#191732",
+  "ink": "#eaeffb",
+  "accent": "#e95920",
+  "colors": [
+   "#e95920",
+   "#d1dbef",
+   "#704c6e",
+   "#a98b95"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14,
+  "numFont": "mono"
+ },
+ "domino-chain": {
+  "name": "Domino Chain",
+  "num": "217",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "mind",
+   "money",
+   "tech",
+   "business",
+   "creators"
+  ],
+  "kind": "essay",
+  "look": "objects",
+  "moods": [
+   "calm"
+  ],
+  "uses": [
+   "Compounding habits, strategy & leverage essays",
+   "Startup flywheel, growth & viral loop explainers",
+   "Financial compounding & systemic risk stories"
+  ],
+  "line": "A steel ball tips a five-centimetre domino. The thirtieth towers over the park at 101 metres.",
+  "bg": "#8c6832",
+  "ink": "#f7f5ea",
+  "accent": "#7ea8d2",
+  "colors": [
+   "#7ea8d2",
+   "#54616c"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "double-exposure": {
+  "name": "Double Exposure",
+  "num": "66",
+  "category": "Film & Tape",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "art",
+   "travel",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Brand and city films",
+   "Documentary and series openings",
+   "Music video intros"
+  ],
+  "line": "From the mountains to the sea as night falls: a stag, a wolf, an eagle, a salmon and a whale, each carrying its own place inside its silhouette, until the whale's harbour lands on the real shore.",
+  "bg": "#1c1c1f",
+  "ink": "#aea99c",
+  "accent": "#eec48e",
+  "colors": [
+   "#eec48e",
+   "#696766"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 4
+ },
+ "drug-whiteboard": {
+  "name": "Drug Whiteboard",
+  "num": "202",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "health"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Drug mechanisms",
+   "Receptor pharmacology",
+   "Physiology revision"
+  ],
+  "line": "Follow the marker from a stomach cutaway to the receptor where famotidine acts.",
+  "bg": "#ffffff",
+  "ink": "#131315",
+  "accent": "#39b7f6",
+  "colors": [
+   "#39b7f6",
+   "#edaa81",
+   "#116062",
+   "#c1dae2"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "economy-gears": {
+  "name": "Economy Gears",
+  "num": "157",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "money"
+  ],
+  "kind": "why",
+  "look": "diagram",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "Macroeconomic cycle & central bank explainers",
+   "Interest rate, inflation & liquidity breakdowns",
+   "Asset allocation & market regime deep dives"
+  ],
+  "line": "A brass gear train shows how a rate change travels through credit, spending, inflation and asset prices.",
+  "bg": "#030921",
+  "ink": "#bda882",
+  "accent": "#f0d096",
+  "colors": [
+   "#f0d096",
+   "#985526",
+   "#ce9641"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "empire-ranking": {
+  "name": "Empire Ranking",
+  "num": "170",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "ranking",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Historical geography",
+   "Territorial comparisons",
+   "Rankings over time"
+  ],
+  "line": "Follow five empires across the map and watch each take its place by peak land area.",
+  "bg": "#f7f7f5",
+  "ink": "#3a3e41",
+  "accent": "#5cabcb",
+  "colors": [
+   "#5cabcb",
+   "#ff8083",
+   "#393d41",
+   "#90666f"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "engraving": {
+  "name": "Copperplate Engraving",
+  "num": "31",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "business",
+   "history",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Museum labels",
+   "Science explainers",
+   "Brand heritage"
+  ],
+  "line": "A natural-history plate engraves itself: the burin cuts the copper, the bee builds up line by line, and a watercolour wash brings it to life.",
+  "bg": "#d6c8a7",
+  "ink": "#3e1f0c",
+  "accent": "#94502c",
+  "colors": [
+   "#94502c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "quoteFont": "serif"
+ },
+ "evidence-board": {
+  "name": "Evidence Board",
+  "num": "144",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "crime",
+   "money"
+  ],
+  "kind": "story",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Offshore ownership investigations",
+   "Forensic accounting and wire transfers",
+   "Corporate bankruptcies and leaked records"
+  ],
+  "line": "Follow a crimson thread from a shared mailbox to a midnight wire under a moving tungsten lamp.",
+  "bg": "#171213",
+  "ink": "#cbbda9",
+  "accent": "#855736",
+  "colors": [
+   "#855736",
+   "#a49076"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "evolution-blobs": {
+  "name": "Evolution Blobs",
+  "num": "198",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "gaming"
+  ],
+  "kind": "timeline",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Evolutionary game theory",
+   "Agent-based simulations",
+   "Emergent cooperation"
+  ],
+  "line": "Watch two blobs fight over lunch, then follow the cost of that fight across fifty generations.",
+  "bg": "#1b1c1e",
+  "ink": "#e4d8bf",
+  "accent": "#e46d59",
+  "colors": [
+   "#e46d59",
+   "#448aad",
+   "#ebe5cb",
+   "#68534b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "fable-cartoon": {
+  "name": "Fable Cartoon",
+  "num": "133",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "mind"
+  ],
+  "kind": "story",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "AI alignment and reward hacking",
+   "Thought experiments about power and oversight",
+   "Comic explanations of unintended incentives"
+  ],
+  "line": "A one-eyed guard earns a medal for locking up the rabbits it was meant to protect.",
+  "bg": "#201420",
+  "ink": "#9ec4a3",
+  "accent": "#ddb882",
+  "colors": [
+   "#ddb882",
+   "#53a6ae",
+   "#fdf4ce",
+   "#4e7a6f",
+   "#956646"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "field-physics": {
+  "name": "Field Physics",
+  "num": "130",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "tech",
+   "creators"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Transistors and circuits",
+   "Electric fields and charge transport",
+   "Vector diagrams in three dimensions"
+  ],
+  "line": "Follow the red arrows around a gold circuit, then look inside the transistor to see what sets the electrons in motion.",
+  "bg": "#000000",
+  "ink": "#bcf8ff",
+  "accent": "#41248a",
+  "colors": [
+   "#41248a",
+   "#1b3ccd",
+   "#cbc58b",
+   "#738384"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "firefly-pointillism": {
+  "name": "Firefly Pointillism",
+  "num": "74",
+  "category": "Light & Lines",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Picture-book stories",
+   "Many becoming one",
+   "Night and nature lyric"
+  ],
+  "line": "A firefly's blink is a question: a girl gets her answer as a deer, loses every light in a storm, and asks the whole dark with the last one.",
+  "bg": "#050708",
+  "ink": "#818c64",
+  "accent": "#626a4a",
+  "colors": [
+   "#626a4a"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "flat-history-map": {
+  "name": "Flat History Map",
+  "num": "174",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world",
+   "money"
+  ],
+  "kind": "story",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Diplomatic history",
+   "Territorial change",
+   "Trade and political geography"
+  ],
+  "line": "Two envoys agree on a price. A flag comes down and Alaska changes color.",
+  "bg": "#010026",
+  "ink": "#faf8ed",
+  "accent": "#986827",
+  "colors": [
+   "#986827",
+   "#3f6253",
+   "#baba9e",
+   "#770309"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "flat-infographic": {
+  "name": "Flat Infographic",
+  "num": "123",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "world"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful",
+   "energetic"
+  ],
+  "uses": [
+   "Economic explainers",
+   "Public policy stories",
+   "Classroom animations"
+  ],
+  "line": "A broker takes a four-dollar coupon from the bank steps to a crowded market and a classroom.",
+  "bg": "#ad3131",
+  "ink": "#f5f3e7",
+  "accent": "#ffb28e",
+  "colors": [
+   "#ffb28e",
+   "#23304b",
+   "#fefae6",
+   "#b66b63"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "flat-space-explainer": {
+  "name": "Scale Zoom Explainer",
+  "num": "41",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "science"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Science explainers",
+   "Scale and size",
+   "Classroom"
+  ],
+  "line": "A little probe whose eye is a zoom lens fires a dotted sight line at each next stop and takes us from the Milky Way down to a virus.",
+  "bg": "#252a63",
+  "ink": "#fff4e2",
+  "accent": "#4d7cfe",
+  "colors": [
+   "#4d7cfe",
+   "#ffc84a",
+   "#9298d4"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "quoteFont": "serif"
+ },
+ "fleet-tracks": {
+  "name": "Fleet Tracks",
+  "num": "177",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Naval history",
+   "Parallel event timelines",
+   "Fleet movements"
+  ],
+  "line": "Follow two white tracks across a midnight sea and watch the order of events reverse.",
+  "bg": "#041524",
+  "ink": "#ffd21b",
+  "accent": "#ffd21b",
+  "colors": [
+   "#e99503",
+   "#775016",
+   "#5f9248"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "numFont": "mono"
+ },
+ "flight-radar": {
+  "name": "Flight Radar",
+  "num": "147",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "crime",
+   "engineering",
+   "tech"
+  ],
+  "kind": "timeline",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Flight data reconstruction",
+   "ATC track visualizations",
+   "Recorder chronology"
+  ],
+  "line": "Radar loses Flight 721. The recorders capture another 36 seconds.",
+  "bg": "#3e587e",
+  "ink": "#fffcf3",
+  "accent": "#ff3436",
+  "colors": [
+   "#ff3436",
+   "#0c1b2f",
+   "#afbccc",
+   "#838798",
+   "#9e4957"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "flow-field": {
+  "name": "Flow-field Wind Lines",
+  "num": "75",
+  "category": "Light & Lines",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Storms, monsoons and other weather",
+   "Ocean currents and river floods",
+   "Any flow measured against a threshold"
+  ],
+  "line": "Thousands of ink wind lines, computed from the best track, draw Super Typhoon Yagi: the eye opening over the South China Sea, the landfall on Hainan, the spiral coming apart in Vietnam, and a whole week folded into one last line.",
+  "bg": "#cebca0",
+  "ink": "#000000",
+  "accent": "#b8432a",
+  "colors": [
+   "#b8432a"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "force-diagram": {
+  "name": "Force Diagram",
+  "num": "204",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "science",
+   "health"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Fluid mechanics and hydraulics",
+   "Free-body diagrams and force balances",
+   "Worked engineering examples"
+  ],
+  "line": "Follow a streamline through a narrowing pipe as section cuts, pressure forces and equations explain the flow.",
+  "bg": "#080f28",
+  "ink": "#4ab4e3",
+  "accent": "#820c3a",
+  "colors": [
+   "#820c3a",
+   "#2464a7",
+   "#80eeff",
+   "#092b74"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "frontline-map": {
+  "name": "Frontline Map",
+  "num": "181",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Historical campaign maps",
+   "Territorial change over time",
+   "Day-by-day documentary sequences"
+  ],
+  "line": "Follow a changing front day by day, from a continental atlas to individual counters on a relief map.",
+  "bg": "#91634b",
+  "ink": "#ffffff",
+  "accent": "#cdbf3d",
+  "colors": [
+   "#cdbf3d",
+   "#e8edeb",
+   "#b1ac96"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "numFont": "mono"
+ },
+ "game-show": {
+  "name": "Rhythm Game Show",
+  "num": "61",
+  "category": "Games",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "history",
+   "gaming",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Tech timelines",
+   "Year in review",
+   "Variety shows"
+  ],
+  "line": "The history of AI as a rhythm game: models take the stage on the beat, and a report card closes the show.",
+  "bg": "#f9a358",
+  "ink": "#2b1f55",
+  "accent": "#8a5a2b",
+  "colors": [
+   "#8a5a2b",
+   "#46455e",
+   "#a69490"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "pixel",
+  "shadow": "none",
+  "motion": "bouncy",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "geography-puzzle": {
+  "name": "Geography Puzzle",
+  "num": "172",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "science",
+   "history"
+  ],
+  "kind": "quiz",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Ancient coastlines and lost ports",
+   "Landlocked countries and trade routes",
+   "Geography quizzes with before-and-after maps"
+  ],
+  "line": "Spot the difference between two maps, then follow a boat and a grain of silt to the answer.",
+  "bg": "#e4cba9",
+  "ink": "#532f21",
+  "accent": "#478dc1",
+  "colors": [
+   "#478dc1",
+   "#354f88",
+   "#a4a28e"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "gilded-illumination": {
+  "name": "Gilded Illumination",
+  "num": "27",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "world",
+   "creators"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Fables and picture-book stories",
+   "Holiday and festival shorts",
+   "Brand and origin stories"
+  ],
+  "line": "In a painted world where only gold shines, the sun goes out; a girl carries the last lamp up the mountain and gives it its light back.",
+  "bg": "#132a6e",
+  "ink": "#e3b8a8",
+  "accent": "#e3b8a8",
+  "colors": [
+   "#944e34",
+   "#346a3d",
+   "#8e836f",
+   "#d6c483"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "glass-app-tour": {
+  "name": "Glass App Tour",
+  "num": "105",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "tech",
+   "creators",
+   "art"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "B2B SaaS & AI workspace product tours",
+   "Linear, Raycast & developer cloud feature launches",
+   "Interactive ⌘K workflow & live MRR growth reels"
+  ],
+  "line": "Perspective-tilted frosted workspace with animated cursor choreography, Command-K modal, and live metrics.",
+  "bg": "#fbf9f5",
+  "ink": "#383b40",
+  "accent": "#8195dc",
+  "colors": [
+   "#8195dc"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "glass-product": {
+  "name": "Glass Product Render",
+  "num": "82",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Product launches",
+   "Consumer tech",
+   "Beauty"
+  ],
+  "line": "Unboxing and close-ups of Aura, fictional glass earbuds, in strip-light sweeps and caustics.",
+  "bg": "#15181c",
+  "ink": "#becced",
+  "accent": "#a98bff",
+  "colors": [
+   "#a98bff",
+   "#5a687f"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "glitch-hud": {
+  "name": "Glitch HUD",
+  "num": "228",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "gaming",
+   "creators"
+  ],
+  "kind": "launch",
+  "look": "glow",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "AI infrastructure, security & high-speed GPU launches",
+   "Cybersecurity, Red-Team & Web3 protocol trailers",
+   "High-energy gaming & hardware benchmark reels"
+  ],
+  "line": "High-contrast yellow and carbon frames with chamfered type, telemetry matrices, and RGB cuts.",
+  "bg": "#0f1117",
+  "ink": "#e2e8f0",
+  "accent": "#8a2e37",
+  "colors": [
+   "#8a2e37",
+   "#b9b1b5"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "globe-network": {
+  "name": "Globe Network",
+  "num": "155",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "world"
+  ],
+  "kind": "how",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Global cloud & CDN infrastructure films",
+   "Telecom, subsea cable & satellite explainers",
+   "Geopolitical & cross-border payment stories"
+  ],
+  "line": "Trace a signal across the Atlantic, inside an armored fiber cable and through low Earth orbit.",
+  "bg": "#142235",
+  "ink": "#94b8cb",
+  "accent": "#457ca0",
+  "colors": [
+   "#457ca0",
+   "#aec9d6"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "glowing-cell": {
+  "name": "Glowing Cell",
+  "num": "196",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "science",
+   "travel"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "calm"
+  ],
+  "uses": [
+   "Cell biology",
+   "Molecular mechanisms of action",
+   "Biomedical animation"
+  ],
+  "line": "Travel from a capillary bed through a translucent cell to the rotating machinery of a mitochondrial membrane.",
+  "bg": "#571e31",
+  "ink": "#f1afb3",
+  "accent": "#176864",
+  "colors": [
+   "#176864",
+   "#c38287",
+   "#f5c3c7",
+   "#73657b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "gym-mannequin": {
+  "name": "Workout Video Style",
+  "num": "100",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "engineering",
+   "creators",
+   "health",
+   "fitness"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Fitness-app and workout-plan ads",
+   "Exercise how-tos for Reels, Shorts and TikTok",
+   "Gym, studio and personal-trainer promos"
+  ],
+  "line": "A real-looking, muscular man (or a grey anatomical mannequin) works through a workout picked from an exercise library for the body part you name, each exercise at its own bench or machine, then in close-up as the muscles it trains light up; in a light studio or a dark gym, with the mannequin as a man or a woman.",
+  "bg": "#d9d7d1",
+  "ink": "#1c1c1e",
+  "accent": "#8b5a2b",
+  "colors": [
+   "#8b5a2b",
+   "#1a1819",
+   "#a68371"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "halftone-dossier": {
+  "name": "Halftone Dossier",
+  "num": "29",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "creators",
+   "crime"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Humour",
+   "Pet content",
+   "Social shorts"
+  ],
+  "line": "A chubby orange cat stands trial for testing gravity and 4 a.m. parkour, and walks free.",
+  "bg": "#f4ecdd",
+  "ink": "#1d2340",
+  "accent": "#eb9336",
+  "colors": [
+   "#eb9336",
+   "#303a6a",
+   "#cbbdac",
+   "#9a6656"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "quoteFont": "serif"
+ },
+ "halftone-map": {
+  "name": "Halftone Map",
+  "num": "143",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "travel"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "retro",
+   "clean"
+  ],
+  "uses": [
+   "Urban planning and architecture",
+   "Geographic comparisons",
+   "Documentary investigations"
+  ],
+  "line": "Trace Vancouver’s shoreline from orbit, then see how a slender tower meets the street.",
+  "bg": "#bcbcae",
+  "ink": "#312b22",
+  "accent": "#e2c16a",
+  "colors": [
+   "#e2c16a",
+   "#626c6d"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "hardcore-info": {
+  "name": "Line-Art Cutaway",
+  "num": "47",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science",
+   "business",
+   "engineering",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Hardware explainers",
+   "Product engineering",
+   "Science education"
+  ],
+  "line": "A phone loses signal when held by the corner; taken apart, its metal frame turns out to be the antenna, cut into pieces your hand can bridge.",
+  "bg": "#f6f5f0",
+  "ink": "#141414",
+  "accent": "#e6633f",
+  "colors": [
+   "#e6633f",
+   "#9d8f88"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "hd-2d": {
+  "name": "2.5D Pixel Art",
+  "num": "59",
+  "category": "Games",
+  "engine": "frameai",
+  "topics": [
+   "art",
+   "gaming"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Game trailers",
+   "Fantasy",
+   "Story films"
+  ],
+  "line": "The lighthouse goes dark; a girl carries the last flame through a night forest and up the storm cliffs.",
+  "bg": "#0a0e20",
+  "ink": "#b4a992",
+  "accent": "#ebdaae",
+  "colors": [
+   "#ebdaae",
+   "#6d665e"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "pixel",
+  "shadow": "none",
+  "motion": "bouncy",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "heist-blueprint": {
+  "name": "Heist Blueprint",
+  "num": "152",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "crime"
+  ],
+  "kind": "story",
+  "look": "diagram",
+  "moods": [
+   "cinematic",
+   "retro"
+  ],
+  "uses": [
+   "Heist reconstructions",
+   "Witness accounts",
+   "Locked-room mysteries"
+  ],
+  "line": "A broken cord, three suspects and two photographs trace a missing theatre mask.",
+  "bg": "#18171f",
+  "ink": "#fbf4e9",
+  "accent": "#a33433",
+  "colors": [
+   "#a33433",
+   "#6f7555",
+   "#d8bdb4"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "heraldry-battle-map": {
+  "name": "Heraldry Battle Map",
+  "num": "180",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "Campaign histories",
+   "Frontier maps",
+   "Battle reconstructions"
+  ],
+  "line": "Ivory portraits and gilded standards track two armies across a crimson relief map.",
+  "bg": "#030202",
+  "ink": "#ece49b",
+  "accent": "#f6d794",
+  "colors": [
+   "#f6d794",
+   "#772a2b",
+   "#8f8169"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "heritage-walk": {
+  "name": "Heritage Walk",
+  "num": "192",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "calm"
+  ],
+  "uses": [
+   "Virtual heritage tours",
+   "Architectural reconstruction",
+   "Structural history explainers"
+  ],
+  "line": "Descend from tiled rooftops to a Roman forum, walk beneath its marble arches and watch the roof rise one truss at a time.",
+  "bg": "#562c20",
+  "ink": "#fffdf6",
+  "accent": "#a75c46",
+  "colors": [
+   "#a75c46",
+   "#bfb4a4"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "history-spoof": {
+  "name": "History Spoof",
+  "num": "183",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "story",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "History spoofs",
+   "Animated campaign maps",
+   "Rivalry explainers"
+  ],
+  "line": "Two armies cross Europe for one carrot. A horse settles the dispute.",
+  "bg": "#56392e",
+  "ink": "#dfdce1",
+  "accent": "#538b34",
+  "colors": [
+   "#538b34",
+   "#b46932",
+   "#7eb2ce",
+   "#86916e"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "hologram-hud": {
+  "name": "Sci-fi Hologram HUD",
+  "num": "69",
+  "category": "Screens & Interfaces",
+  "engine": "frameai",
+  "topics": [
+   "business"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Spec walkthroughs",
+   "Launch videos",
+   "Trade shows"
+  ],
+  "line": "An e-bike is scanned into a hologram; target boxes lock onto the battery, motor and brakes.",
+  "bg": "#0c1d22",
+  "ink": "#82d1d5",
+  "accent": "#6fbac1",
+  "colors": [
+   "#6fbac1",
+   "#4c8389",
+   "#ccf2f4"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "impasto": {
+  "name": "Impasto Oil Painting",
+  "num": "11",
+  "category": "Painting & Illustration",
+  "engine": "frameai",
+  "topics": [
+   "world",
+   "art",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Music videos",
+   "Art & culture",
+   "Emotional ads"
+  ],
+  "line": "In a grey, rainy square one red umbrella opens, and a waltz paints the whole plaza in colour.",
+  "bg": "#74757c",
+  "ink": "#ffffff",
+  "accent": "#781d2e",
+  "colors": [
+   "#781d2e",
+   "#d8a236",
+   "#c32844",
+   "#f3d47f",
+   "#363865"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "indian-news": {
+  "name": "Indian News Documentary",
+  "num": "101",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "history",
+   "world",
+   "crime"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Hindi news explainers",
+   "Case files and history",
+   "Stories built on documents and numbers"
+  ],
+  "line": "Bhopal, 1984: the official count of the dead kept changing, from 2,660 to 5,479. An India map, old photos and a Supreme Court order on newsprint, marked up in red pen.",
+  "bg": "#e6ddca",
+  "ink": "#1b1815",
+  "accent": "#bf383e",
+  "colors": [
+   "#bf383e",
+   "#b1a799",
+   "#77655c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "ink-and-crimson": {
+  "name": "Ink & Crimson",
+  "num": "150",
+  "category": "Sketch & Board",
+  "engine": "explainer",
+  "topics": [
+   "mind",
+   "daily",
+   "health"
+  ],
+  "kind": "essay",
+  "look": "ink",
+  "moods": [
+   "cinematic",
+   "calm"
+  ],
+  "uses": [
+   "Personal essays about attention and sleep",
+   "Visual investigations of hidden costs",
+   "Short psychological parables"
+  ],
+  "line": "A shadow offers one more minute. A bedside clock keeps the receipt.",
+  "bg": "#211f1f",
+  "ink": "#eee9d5",
+  "accent": "#cf2d32",
+  "colors": [
+   "#cf2d32",
+   "#eee8d6",
+   "#b29e94"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "ink-wash": {
+  "name": "Chinese Ink Wash",
+  "num": "21",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Wuxia",
+   "Cultural brands",
+   "Poetry"
+  ],
+  "line": "A swordsman crosses the river on the water and splits the current with a single stroke.",
+  "bg": "#e8dfcc",
+  "ink": "#2f2b27",
+  "accent": "#898277",
+  "colors": [
+   "#898277"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "instruction-manual": {
+  "name": "Instruction Manual Art",
+  "num": "49",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business",
+   "engineering",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Assembly and set-up guides",
+   "Safety instructions",
+   "Product onboarding"
+  ],
+  "line": "Two first-timers build a crib from a flat-pack manual, ten steps on one 45° page; step ten was never in the manual.",
+  "bg": "#f4f1ea",
+  "ink": "#1e1d1b",
+  "accent": "#a6a39c",
+  "colors": [
+   "#a6a39c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "ipad-sketch": {
+  "name": "Tablet Sketch Explainer",
+  "num": "19",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "daily",
+   "food"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Food & drink explainers",
+   "Craft and how-to",
+   "Lifestyle science"
+  ],
+  "line": "The coffee in your cup turns into a red cherry, then walks back to the cup: ripening, drying, roasting and grinding, one colour change at a time on a single pencil page.",
+  "bg": "#f3eadb",
+  "ink": "#4a2a1c",
+  "accent": "#c98a4b",
+  "colors": [
+   "#c98a4b",
+   "#8a5433"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "iridescent-wave": {
+  "name": "Iridescent Wave",
+  "num": "226",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "science",
+   "music",
+   "business"
+  ],
+  "kind": "launch",
+  "look": "glow",
+  "moods": [
+   "calm",
+   "cinematic"
+  ],
+  "uses": [
+   "Frontier AI & foundation model launches",
+   "Quantum computing & research keynotes",
+   "Luxury deep-tech brand anthem films"
+  ],
+  "line": "Domain-warped liquid shader resolving from organic turbulence into coherent wave interference.",
+  "bg": "#0f1117",
+  "ink": "#e2e8f0",
+  "accent": "#997238",
+  "colors": [
+   "#997238",
+   "#595e62"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "iso-infographic": {
+  "name": "Isometric Infographic",
+  "num": "45",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "world",
+   "travel"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Process explainers",
+   "Supply chains",
+   "Annual reports"
+  ],
+  "line": "A coffee's journey from the plantation to your hands, across one isometric world.",
+  "bg": "#d8ccb6",
+  "ink": "#3a3432",
+  "accent": "#b3352b",
+  "colors": [
+   "#b3352b",
+   "#ae833e",
+   "#3c7fb1",
+   "#e2b860"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "isometric-picture-book": {
+  "name": "Isometric People Scene",
+  "num": "84",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "engineering",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Everyday rules",
+   "Queues",
+   "Comparisons"
+  ],
+  "line": "Travellers board an isometric plane, and the order shows why one way is nearly twice as fast.",
+  "bg": "#f2e6d0",
+  "ink": "#231a2c",
+  "accent": "#dbb451",
+  "colors": [
+   "#dbb451",
+   "#868b80",
+   "#4f6456"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "isometric-system": {
+  "name": "Isometric System",
+  "num": "128",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "art"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "System design explainers",
+   "Cloud infrastructure & SRE postmortems",
+   "Enterprise SaaS scalability & SLA decks"
+  ],
+  "line": "Follow a profile request through an isometric server pool, Redis and PostgreSQL on a white diagram board.",
+  "bg": "#ffffff",
+  "ink": "#050505",
+  "accent": "#c93129",
+  "colors": [
+   "#c93129",
+   "#7da2b3",
+   "#8d5352",
+   "#d0b6b5",
+   "#010101"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "kino-montage": {
+  "name": "Constructivist Montage",
+  "num": "06",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "history",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Industry histories",
+   "Milestones",
+   "Collective effort"
+  ],
+  "line": "The Empire State's 1931 brochure credits its builders; the site film and Hine's photos answer: 2,500 a day.",
+  "bg": "#ede4d0",
+  "ink": "#1b1815",
+  "accent": "#d52b1e",
+  "colors": [
+   "#d52b1e",
+   "#876559",
+   "#c5b2a0"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "laptop-reveal": {
+  "name": "Laptop Reveal",
+  "num": "104",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "SaaS & developer tool launches",
+   "Product Hunt & X announcement videos",
+   "AI desktop app walkthroughs"
+  ],
+  "line": "A hinged notebook opens on a porcelain turntable. Its live blue display carries the camera into a personalized repository launch.",
+  "bg": "#fbf9f5",
+  "ink": "#52525b",
+  "accent": "#518ce1",
+  "colors": [
+   "#518ce1",
+   "#355287",
+   "#c0ceda"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "launch-day": {
+  "name": "Launch Day",
+  "num": "110",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "creators",
+   "tech",
+   "money"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "energetic",
+   "clean"
+  ],
+  "uses": [
+   "Product Hunt launch day #1 gallery trailers",
+   "Open-source & indie SaaS problem-to-solution reels",
+   "High-converting landing page hero videos"
+  ],
+  "line": "Before-and-after workflow contrast, 3D product card flip, maker quotes, and launch-day milestone lockup.",
+  "bg": "#f2efe9",
+  "ink": "#383b40",
+  "accent": "#bf8744",
+  "colors": [
+   "#bf8744"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "lidar-survey": {
+  "name": "LiDAR Survey",
+  "num": "88",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Heritage",
+   "Environment",
+   "Site surveys"
+  ],
+  "line": "A laser survey strips the canopy off a Connecticut forest and finds 3.4 km of old farm walls.",
+  "bg": "#1b241f",
+  "ink": "#a9b8b3",
+  "accent": "#b08245",
+  "colors": [
+   "#b08245",
+   "#76867b"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "display",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "display"
+ },
+ "liquid-glass": {
+  "name": "Liquid Glass",
+  "num": "229",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "art",
+   "business",
+   "mind"
+  ],
+  "kind": "essay",
+  "look": "product",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "uses": [
+   "Design manifestos",
+   "Luxury object reveals",
+   "Material studies"
+  ],
+  "line": "Three turning optics bring a suspended pair of crimson and cobalt spheres into and out of focus.",
+  "bg": "#ebe4d5",
+  "ink": "#383b41",
+  "accent": "#e68390",
+  "colors": [
+   "#e68390",
+   "#87676e",
+   "#b7b4b4"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "lowpoly-island": {
+  "name": "Low-poly Isometric Island",
+  "num": "81",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "world",
+   "engineering",
+   "creators",
+   "gaming"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Game trailers",
+   "World building",
+   "Calm content"
+  ],
+  "line": "An island and its village grow tile by tile from an empty sea, each tile a note, into a starry night.",
+  "bg": "#bed8d2",
+  "ink": "#2a2640",
+  "accent": "#239baa",
+  "colors": [
+   "#239baa",
+   "#d9644a",
+   "#877057",
+   "#95b994"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "round",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "machine-cutaway": {
+  "name": "Machine Cutaway",
+  "num": "203",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Construction equipment",
+   "Hydraulic systems",
+   "Exploded assembly walkthroughs"
+  ],
+  "line": "Follow a moving part from the whole machine into a working cross section and back.",
+  "bg": "#090a0c",
+  "ink": "#e4c77b",
+  "accent": "#e0bd67",
+  "colors": [
+   "#e0bd67",
+   "#787977"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "manga-panels": {
+  "name": "Manga Panels",
+  "num": "57",
+  "category": "Cartoons",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business",
+   "art",
+   "music",
+   "fitness"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Music videos",
+   "Product launches",
+   "Anime openings"
+  ],
+  "line": "A street photographer chases a running light to the moment the pigeons rise; her pocket camera splits that second into thirty panels.",
+  "bg": "#f3f0e8",
+  "ink": "#121212",
+  "accent": "#4a4a49",
+  "colors": [
+   "#4a4a49",
+   "#111111",
+   "#878787"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "map-explainer": {
+  "name": "3D Map Explainer",
+  "num": "98",
+  "category": "Data & Maps",
+  "engine": "frameai",
+  "topics": [
+   "world"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "News and geopolitics",
+   "Energy, trade and shipping",
+   "Rivers, borders and terrain"
+  ],
+  "line": "From the globe down into the strait a fifth of the world's oil squeezes through: two lanes, a cut through the sea floor, and pipelines that can carry only a fraction of it around.",
+  "bg": "#2b2119",
+  "ink": "#c4b58d",
+  "accent": "#e1c59c",
+  "colors": [
+   "#e1c59c",
+   "#8a7654"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "marker-paper": {
+  "name": "Marker on Paper",
+  "num": "20",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [
+   "science"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Worked problems",
+   "Science explainers",
+   "Lessons"
+  ],
+  "line": "A felt-tip marker works out how far the horizon is from a beach, then shows that climbing a hundred times higher only lets you see ten times farther.",
+  "bg": "#faf9f5",
+  "ink": "#1b1c20",
+  "accent": "#969594",
+  "colors": [
+   "#969594"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "memphis-diorama": {
+  "name": "Memphis Diorama",
+  "num": "83",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Web heroes",
+   "Ambient loops",
+   "Seasons"
+  ],
+  "line": "One river bend, four seasons, one take; each turns when the big tree squats and springs back.",
+  "bg": "#fffcf6",
+  "ink": "#4a4468",
+  "accent": "#e3b45f",
+  "colors": [
+   "#e3b45f",
+   "#7c87a2",
+   "#b8d4a7"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "metro-growth": {
+  "name": "Metro Growth",
+  "num": "164",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "travel",
+   "business"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Metro histories",
+   "Rail expansion plans",
+   "Urban growth timelines"
+  ],
+  "line": "Follow a waterfront railway across the river and out to the suburbs, one station at a time.",
+  "bg": "#cccdca",
+  "ink": "#090b10",
+  "accent": "#d83942",
+  "colors": [
+   "#d83942",
+   "#8a8995"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "microgame": {
+  "name": "Microgame Frenzy",
+  "num": "60",
+  "category": "Games",
+  "engine": "frameai",
+  "topics": [
+   "creators",
+   "gaming",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Game trailers",
+   "Onboarding",
+   "Social shorts"
+  ],
+  "line": "A clumsy cadet survives a five-second boot camp, faster and faster, until the boss: landing home.",
+  "bg": "#eae9e5",
+  "ink": "#8a1f3a",
+  "accent": "#ff3b3b",
+  "colors": [
+   "#ff3b3b",
+   "#9d627e",
+   "#98a7b3"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "pixel",
+  "shadow": "none",
+  "motion": "bouncy",
+  "radius": 18
+ },
+ "microscope": {
+  "name": "Under the Microscope",
+  "num": "89",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "science"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Biomedicine",
+   "Materials science",
+   "Skincare science"
+  ],
+  "line": "One continuous move from a liver slide to a single nucleus; two circles, counted pixel by pixel, differ 2.4 times in blue.",
+  "bg": "#e3cfd8",
+  "ink": "#2a3036",
+  "accent": "#886388",
+  "colors": [
+   "#886388"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "midcentury-toon": {
+  "name": "Mid-century Cartoon",
+  "num": "55",
+  "category": "Cartoons",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "history",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Set-up guides",
+   "Help centres",
+   "How-to"
+  ],
+  "line": "A robot vacuum set up in three steps, told like a 1950s classroom film.",
+  "bg": "#ebbe59",
+  "ink": "#2a3350",
+  "accent": "#e4613f",
+  "colors": [
+   "#e4613f",
+   "#7e8538",
+   "#f4e9d4"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "minimal-ink": {
+  "name": "Minimal Ink",
+  "num": "220",
+  "category": "Sketch & Board",
+  "engine": "explainer",
+  "topics": [
+   "mind",
+   "daily"
+  ],
+  "kind": "essay",
+  "look": "ink",
+  "moods": [
+   "calm"
+  ],
+  "uses": [
+   "Attention and habit explainers",
+   "Everyday psychology stories",
+   "Illustrated book lessons"
+  ],
+  "line": "A reader loses their place. A little red bell shows how to get it back.",
+  "bg": "#313131",
+  "ink": "#c2c2bf",
+  "accent": "#ff625f",
+  "colors": [
+   "#ff625f",
+   "#868684",
+   "#c5c5c3",
+   "#884c4a"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14,
+  "quoteFont": "serif"
+ },
+ "monument-scale": {
+  "name": "Monument Scale",
+  "num": "179",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "history",
+   "travel"
+  ],
+  "kind": "ranking",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Monument heights",
+   "International rankings",
+   "Comparisons of scale"
+  ],
+  "line": "Travel along a waterfront line of statues, then read their heights on flag-topped towers above the clouds.",
+  "bg": "#ddf9fa",
+  "ink": "#3a3c46",
+  "accent": "#c58a3e",
+  "colors": [
+   "#c58a3e",
+   "#20222b",
+   "#667182",
+   "#aac5cc"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "motor-cutaway": {
+  "name": "Motor Cutaway",
+  "num": "200",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "science"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Electric machines and drives",
+   "Electromagnetism",
+   "Mechanical cutaways"
+  ],
+  "line": "Slide a motor apart and follow the current from copper windings to a spinning fan.",
+  "bg": "#f2f2f2",
+  "ink": "#252527",
+  "accent": "#cb733b",
+  "colors": [
+   "#cb733b",
+   "#76452b",
+   "#282626",
+   "#859fa7",
+   "#5b6d73"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "moving-structures": {
+  "name": "Moving Structures",
+  "num": "199",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "scene",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "uses": [
+   "Civil engineering",
+   "Moving architecture",
+   "Port infrastructure"
+  ],
+  "line": "A cargo ship approaches a low bridge. Four counterweights sink as the road rises above the mast.",
+  "bg": "#1f2520",
+  "ink": "#f3f6f5",
+  "accent": "#c98a37",
+  "colors": [
+   "#c98a37",
+   "#943427",
+   "#5a5a56"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "nation-chronicle": {
+  "name": "Nation Chronicle",
+  "num": "173",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "retro",
+   "playful"
+  ],
+  "uses": [
+   "National histories",
+   "Shifting borders",
+   "Dynastic rivalries"
+  ],
+  "line": "The courtiers reach across the table. On the map beneath their hands, a country disappears.",
+  "bg": "#20151e",
+  "ink": "#c9a283",
+  "accent": "#9e1d37",
+  "colors": [
+   "#9e1d37",
+   "#bb6c53",
+   "#ece3d5",
+   "#675850"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "neon-tubes": {
+  "name": "Neon Tubes",
+  "num": "77",
+  "category": "Light & Lines",
+  "engine": "frameai",
+  "topics": [
+   "art",
+   "travel",
+   "daily",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Shop openings and mascot stories",
+   "Nightlife and city-pop music videos",
+   "City and festival night idents"
+  ],
+  "line": "A neon cat goes out for the goldfish on the sign at the end of the street, cracks its bowl, and runs the fading fish home through the rain to the goblet on its own sign.",
+  "bg": "#2c2e30",
+  "ink": "#d8d2c2",
+  "accent": "#3e9497",
+  "colors": [
+   "#3e9497",
+   "#a0c5b8"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "neural-matrix": {
+  "name": "Neural Matrix",
+  "num": "127",
+  "category": "Light & Lines",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "science",
+   "business",
+   "creators",
+   "mind"
+  ],
+  "kind": "how",
+  "look": "glow",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "LLM & foundation model architecture films",
+   "AI research paper visual summaries",
+   "Deep-learning keynote & launch reels"
+  ],
+  "line": "Follow four tokens through a stack of matrices to see how context shapes the next word.",
+  "bg": "#080808",
+  "ink": "#c4c0bc",
+  "accent": "#817f78",
+  "colors": [
+   "#817f78",
+   "#3e3e3d"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "news-package": {
+  "name": "Broadcast News Package",
+  "num": "08",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "money"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "News round-ups",
+   "Bulletins",
+   "Market updates"
+  ],
+  "line": "Four AI stories from one week in a full on-air package: rundown, headline strap, price board, spec card.",
+  "bg": "#1b1e23",
+  "ink": "#f4f1e8",
+  "accent": "#6e5a1e",
+  "colors": [
+   "#6e5a1e",
+   "#f2cf1d",
+   "#dbd3ac"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "newsreel": {
+  "name": "1920s Newsreel",
+  "num": "02",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "history",
+   "family"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "History stories",
+   "Fads & eras",
+   "Anniversaries"
+  ],
+  "line": "1926: the papers say the Charleston will ruin America's knees; at Ford's own picnic the kids dance it anyway.",
+  "bg": "#000000",
+  "ink": "#c9c1b4",
+  "accent": "#979085",
+  "colors": [
+   "#979085",
+   "#3d382f",
+   "#d2cbbd"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "display",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "numFont": "display"
+ },
+ "night-mystery": {
+  "name": "Night Mystery",
+  "num": "154",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "crime"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Night searches",
+   "Eyewitness reconstructions",
+   "Unexplained encounters"
+  ],
+  "line": "A search helicopter banks over a mountain lake. A second light holds still above the water.",
+  "bg": "#2d1a16",
+  "ink": "#cfdee5",
+  "accent": "#cc8c48",
+  "colors": [
+   "#cc8c48",
+   "#754b3e"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "old-vs-new": {
+  "name": "Old vs New",
+  "num": "135",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "tech"
+  ],
+  "kind": "versus",
+  "look": "objects",
+  "moods": [
+   "energetic",
+   "clean"
+  ],
+  "uses": [
+   "Editing workflow comparisons",
+   "Creator time studies",
+   "Command-line demos"
+  ],
+  "line": "Run one edit through a tangled timeline and a single command.",
+  "bg": "#f2efe9",
+  "ink": "#334155",
+  "accent": "#c29449",
+  "colors": [
+   "#c29449",
+   "#5d6369"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "one-bit-dither": {
+  "name": "1-bit Dither",
+  "num": "72",
+  "category": "Screens & Interfaces",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "history"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "History told through a chain of media",
+   "Printing, scanning and signals",
+   "Night scenes and space"
+  ],
+  "line": "February 1966: the first close-up of the Moon arrives at an English radio telescope as a newspaper fax, printed one line at a time in two inks, a day early and stretched too tall.",
+  "bg": "#111111",
+  "ink": "#b6b39a",
+  "accent": "#838071",
+  "colors": [
+   "#838071",
+   "#514f45"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "display",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18,
+  "numFont": "display"
+ },
+ "one-line": {
+  "name": "One-line Drawing",
+  "num": "14",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "art",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Brand stories",
+   "Life milestones",
+   "Minimal ads"
+  ],
+  "line": "One unbroken line draws a whole life, then the pen passes to a child.",
+  "bg": "#f4efe4",
+  "ink": "#000000",
+  "accent": "#b3332b",
+  "colors": [
+   "#b3332b"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "ops-room-radar": {
+  "name": "Ops Room Radar",
+  "num": "165",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Animated maritime history",
+   "Fleet and air movement timelines",
+   "Island geography and expedition routes"
+  ],
+  "line": "Follow a fleet and an air wing past a moonlit coastline, one GMT fix at a time.",
+  "bg": "#071c29",
+  "ink": "#d7ddd8",
+  "accent": "#216365",
+  "colors": [
+   "#216365",
+   "#849e8d"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "numFont": "mono"
+ },
+ "oscilloscope-math": {
+  "name": "Oscilloscope Math",
+  "num": "76",
+  "category": "Light & Lines",
+  "engine": "frameai",
+  "topics": [
+   "science"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Maths and physics lessons",
+   "Signals and electronics",
+   "Science explainers"
+  ],
+  "line": "How do you roll a square out of circles? Spinning circles stack into a square wave, until a dive into one corner finds the 9% spike that never goes away.",
+  "bg": "#000000",
+  "ink": "#ffffff",
+  "accent": "#4d9871",
+  "colors": [
+   "#4d9871",
+   "#1d3c2a"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "paper-cut-story": {
+  "name": "Paper-Cut Story",
+  "num": "230",
+  "category": "Print & Printmaking",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "history"
+  ],
+  "kind": "story",
+  "look": "paper",
+  "moods": [
+   "calm",
+   "playful"
+  ],
+  "uses": [
+   "Natural history",
+   "Wordless science stories",
+   "Visual metaphors"
+  ],
+  "line": "A breeze turns a dandelion's white filaments into a tiny traveler's parachute.",
+  "bg": "#b5dae3",
+  "ink": "#272849",
+  "accent": "#d44738",
+  "colors": [
+   "#d44738",
+   "#754e55"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4
+ },
+ "paper-lantern": {
+  "name": "Paper-cut Lightbox",
+  "num": "25",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [
+   "travel"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Journeys and travel",
+   "Farewells and anniversaries",
+   "Places and their stories"
+  ],
+  "line": "An old night train makes its last run, from a snowy mountain halt through a long tunnel to the sea, its lit windows going out one by one at the end of the line.",
+  "bg": "#082152",
+  "ink": "#ffd9a0",
+  "accent": "#2b498f",
+  "colors": [
+   "#2b498f"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "paper-map": {
+  "name": "Paper Map Story",
+  "num": "102",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "history",
+   "world",
+   "travel"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "History explainers",
+   "Trade and travel stories",
+   "How a place came to be"
+  ],
+  "line": "How Bombay went from a royal dowry to a £10-a-year lease: one engraved paper map, a flying camera, cut-out old engravings, brush pen and yellow paint.",
+  "bg": "#e9e2d2",
+  "ink": "#292628",
+  "accent": "#e5b424",
+  "colors": [
+   "#e5b424",
+   "#b8af9f",
+   "#756e63"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "paper-popup": {
+  "name": "Paper Pop-up Book",
+  "num": "79",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "gaming",
+   "family"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Children's books",
+   "Game trailers",
+   "Story films"
+  ],
+  "line": "A pop-up book opens on a desk; a sprite named Pip adventures through paper worlds and jumps out into ours.",
+  "bg": "#cfc8ba",
+  "ink": "#3a2a24",
+  "accent": "#e8413a",
+  "colors": [
+   "#e8413a",
+   "#9a6a3a",
+   "#88b54d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "round",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "papercut-red": {
+  "name": "Red Paper-cut",
+  "num": "24",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Lunar New Year",
+   "Festive greetings",
+   "Folk tales"
+  ],
+  "line": "On New Year's Eve the beast Nian comes to town, and one girl's giant paper-cut lights up the village to scare it off.",
+  "bg": "#0c1024",
+  "ink": "#ffaa64",
+  "accent": "#7e1424",
+  "colors": [
+   "#7e1424",
+   "#303c74",
+   "#c92a1c",
+   "#6d78b0"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "pastel-economics": {
+  "name": "Pastel Economics",
+  "num": "178",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "world"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Retail pricing",
+   "Last-mile logistics",
+   "Geographic comparisons"
+  ],
+  "line": "Follow one bag of tortilla chips from a store roof to a doorstep and isolate the online markup.",
+  "bg": "#d6d5c8",
+  "ink": "#293d4f",
+  "accent": "#d56242",
+  "colors": [
+   "#d56242",
+   "#a82b25",
+   "#45565d",
+   "#768f89"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "numFont": "mono"
+ },
+ "pen-plotter": {
+  "name": "Pen Plotter",
+  "num": "50",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "world"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Maps and terrain",
+   "Measurements and records",
+   "Generative and data drawings"
+  ],
+  "line": "At night under a desk lamp, a pen plotter draws Mount Qomolangma from real elevation data with four pens, and writes its height last.",
+  "bg": "#b79679",
+  "ink": "#0c0a08",
+  "accent": "#5e352d",
+  "colors": [
+   "#5e352d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "phone-studio": {
+  "name": "Phone Studio",
+  "num": "106",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "tech",
+   "science",
+   "creators"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "iOS & Android flagship app launches",
+   "AI voice assistant & fintech promos",
+   "App Store preview & Reels ads"
+  ],
+  "line": "Warm cyclorama 3D smartphone showcase with live Dynamic Island waveforms and swipeable cards.",
+  "bg": "#f5efe6",
+  "ink": "#090d18",
+  "accent": "#e77ab6",
+  "colors": [
+   "#e77ab6",
+   "#1a1c27",
+   "#74747e",
+   "#c5c2bc"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "pictogram-motion": {
+  "name": "Pictogram Motion",
+  "num": "39",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "travel",
+   "music"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Public services and city stories",
+   "Brand and event identity films",
+   "Explainers told through signs and objects"
+  ],
+  "line": "A yellow umbrella left on a bus waits out a sunny day on the lost-property shelf, then opens with 312 others when the storm comes back: objects, vehicles, weather and signs as beat-locked geometric pictograms.",
+  "bg": "#0b7f70",
+  "ink": "#fbf6ec",
+  "accent": "#f6d77f",
+  "colors": [
+   "#f6d77f",
+   "#eeefe4",
+   "#84b2a8"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "numFont": "mono"
+ },
+ "pip-simulation": {
+  "name": "Blob Simulation",
+  "num": "99",
+  "category": "Data & Maps",
+  "engine": "frameai",
+  "topics": [
+   "money",
+   "gaming",
+   "food"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Evolution and natural selection",
+   "Game theory and agent-based models",
+   "Epidemics, queues and markets"
+  ],
+  "line": "160 flocked Pips race for beans: the fast ones eat first and run dry first, and after 20 generations the board turns blue.",
+  "bg": "#e9e2d5",
+  "ink": "#262a3b",
+  "accent": "#4a6fe3",
+  "colors": [
+   "#4a6fe3"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "round",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "pixel-rpg": {
+  "name": "16-bit Pixel RPG",
+  "num": "58",
+  "category": "Games",
+  "engine": "frameai",
+  "topics": [
+   "travel",
+   "gaming"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Game trailers",
+   "Recaps",
+   "Nostalgia"
+  ],
+  "line": "At the final boss door a hero saves the game, and the save screen replays the whole journey.",
+  "bg": "#58323a",
+  "ink": "#fee761",
+  "accent": "#f6757a",
+  "colors": [
+   "#f6757a",
+   "#f77622",
+   "#0099db",
+   "#c1c69e",
+   "#a8526e"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "pixel",
+  "shadow": "none",
+  "motion": "bouncy",
+  "radius": 18
+ },
+ "planet-flyby": {
+  "name": "Planet Flyby",
+  "num": "195",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "tech",
+   "history"
+  ],
+  "kind": "story",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Planetary flybys",
+   "Spacecraft anatomy",
+   "Deep-space documentaries"
+  ],
+  "line": "Follow Voyager 1 past the cloud belts of Jupiter and the rings of Saturn into interstellar space.",
+  "bg": "#163a65",
+  "ink": "#f3dcab",
+  "accent": "#be8159",
+  "colors": [
+   "#be8159",
+   "#767374"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "plant-flow": {
+  "name": "Plant Flow",
+  "num": "207",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "tech",
+   "business",
+   "fitness"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Refinery and chemical plant walkthroughs",
+   "Industrial process training",
+   "Fluid systems and separation equipment"
+  ],
+  "line": "Follow a stream through a cutaway plant, from the feed pipe to a glass of separated product.",
+  "bg": "#030608",
+  "ink": "#5fbcc9",
+  "accent": "#995936",
+  "colors": [
+   "#995936",
+   "#4b6267",
+   "#7fb2b6",
+   "#9d8f70",
+   "#3e2f28"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "pop-art": {
+  "name": "Pop Art",
+  "num": "34",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science",
+   "business",
+   "art",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Everyday-object explainers",
+   "Brand and product posters",
+   "Small data stories"
+  ],
+  "line": "Almost every banana in the shops is one plant, copied: a wall of identical prints, an old banana eaten black by dots, and a wave of colour that turns into many bananas.",
+  "bg": "#ece0c0",
+  "ink": "#1d2330",
+  "accent": "#1a5690",
+  "colors": [
+   "#1a5690",
+   "#da481d",
+   "#f2c117",
+   "#5b4746",
+   "#979d8c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "display",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "numFont": "display"
+ },
+ "precise-mechanism": {
+  "name": "Color-Coded Mechanism",
+  "num": "48",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science",
+   "business",
+   "engineering"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "How machines work",
+   "Product and engineering explainers",
+   "Science teaching"
+  ],
+  "line": "A watch with no battery is cut open: its three systems are dyed one by one, the train races when the escapement is pulled out, and one slowed tick lets it all out again.",
+  "bg": "#f3f0ea",
+  "ink": "#25282d",
+  "accent": "#8a97d4",
+  "colors": [
+   "#8a97d4",
+   "#dfb958",
+   "#8c9480"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "pricing-spotlight": {
+  "name": "Pricing Spotlight",
+  "num": "112",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "money",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "SaaS pricing launches",
+   "Billing cycle walkthroughs",
+   "Subscription revenue stories"
+  ],
+  "line": "Three glass plans orbit a billing switch before the Pro cohort resolves into monthly revenue.",
+  "bg": "#fbf9f5",
+  "ink": "#343c49",
+  "accent": "#d7c479",
+  "colors": [
+   "#d7c479",
+   "#868a92"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "printed-long-take": {
+  "name": "Scratchboard Long Take",
+  "num": "33",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Journeys",
+   "Wildlife",
+   "Landscapes"
+  ],
+  "line": "Red-crowned cranes in a Hokkaido valley, one scratchboard take, counted back from 33 to 1,927.",
+  "bg": "#34353b",
+  "ink": "#ede5cd",
+  "accent": "#c8a05f",
+  "colors": [
+   "#c8a05f",
+   "#72695a"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "quoteFont": "serif"
+ },
+ "pyramid-collapse": {
+  "name": "Pyramid Collapse",
+  "num": "149",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "crime"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Ponzi cash-flow explainers",
+   "Liquidity stress illustrations",
+   "Fraud investigations"
+  ],
+  "line": "Trace a $100 deposit up a glass pyramid and watch the base split when the money stops.",
+  "bg": "#ffffff",
+  "ink": "#090909",
+  "accent": "#a1c61c",
+  "colors": [
+   "#a1c61c",
+   "#bc2026",
+   "#008acc",
+   "#cd8869",
+   "#437829"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "race-replay": {
+  "name": "Race Replay",
+  "num": "191",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "fitness",
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "scene",
+  "moods": [
+   "energetic",
+   "cinematic"
+  ],
+  "uses": [
+   "Race incident analysis",
+   "Slipstream explainers",
+   "Slow-motion sports replays"
+  ],
+  "line": "Follow the draft into a banked chicane and freeze the instant two wheels touch.",
+  "bg": "#445967",
+  "ink": "#ffffff",
+  "accent": "#c72a3d",
+  "colors": [
+   "#c72a3d",
+   "#93928b",
+   "#d1cdc3"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "numFont": "mono"
+ },
+ "receipt-unroll": {
+  "name": "Receipt Unroll",
+  "num": "119",
+  "category": "Print & Printmaking",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "daily",
+   "engineering",
+   "travel"
+  ],
+  "kind": "numbers",
+  "look": "paper",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Checkout breakdowns",
+   "Travel budgets",
+   "Fee investigations"
+  ],
+  "line": "An adding machine follows a cabin quote all the way to checkout.",
+  "bg": "#211d22",
+  "ink": "#efe1c8",
+  "accent": "#f1e0bc",
+  "colors": [
+   "#f1e0bc",
+   "#a99989"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "numFont": "mono"
+ },
+ "revenue-stairs": {
+  "name": "Revenue Stairs",
+  "num": "113",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "money",
+   "tech",
+   "business"
+  ],
+  "kind": "numbers",
+  "look": "objects",
+  "moods": [
+   "calm",
+   "clean"
+  ],
+  "uses": [
+   "Founder updates",
+   "Subscription product launches",
+   "Revenue retrospectives"
+  ],
+  "line": "Follow the first subscription through a sapphire ledger to a five-figure monthly run rate.",
+  "bg": "#dceaf7",
+  "ink": "#1a3e78",
+  "accent": "#3474dd",
+  "colors": [
+   "#3474dd",
+   "#122e5c",
+   "#b0adae"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "rise-and-fall": {
+  "name": "Rise & Fall",
+  "num": "146",
+  "category": "Graphic & Type",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "engineering"
+  ],
+  "kind": "timeline",
+  "look": "type",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Creator retrospectives",
+   "Audience analytics stories",
+   "Source-video comparisons"
+  ],
+  "line": "A skater spends four years building an audience. In three minutes, 4.2 million subscribers leave.",
+  "bg": "#000000",
+  "ink": "#e8ab68",
+  "accent": "#a94e47",
+  "colors": [
+   "#a94e47",
+   "#482e32",
+   "#f6e2ac"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "quoteFont": "serif"
+ },
+ "risograph": {
+  "name": "Risograph Print",
+  "num": "28",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "travel",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Indie brands",
+   "Zines",
+   "Lifestyle"
+  ],
+  "line": "A Sunday-morning bike ride through the city — bakery, park, riverside — each stop adding an ink until three misregistered plates overprint.",
+  "bg": "#f6f1e6",
+  "ink": "#373c7c",
+  "accent": "#ff48b0",
+  "colors": [
+   "#ff48b0",
+   "#f2e056",
+   "#b27562",
+   "#40557c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4
+ },
+ "roi-scoreboard": {
+  "name": "ROI Scoreboard",
+  "num": "137",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "money",
+   "tech",
+   "business",
+   "crime"
+  ],
+  "kind": "ranking",
+  "look": "objects",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Creator business comparisons",
+   "ROI case studies",
+   "Digital product reviews"
+  ],
+  "line": "Put five creator businesses on the same ninety-day score sheet.",
+  "bg": "#dceaf7",
+  "ink": "#273548",
+  "accent": "#bf7048",
+  "colors": [
+   "#bf7048",
+   "#8a807d",
+   "#464c5d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "rubber-hose": {
+  "name": "1930s Rubber Hose Cartoon",
+  "num": "52",
+  "category": "Cartoons",
+  "engine": "frameai",
+  "topics": [
+   "family",
+   "food"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Food & drink",
+   "Retro ads",
+   "Kids"
+  ],
+  "line": "A coffee cup chases a runaway sugar cube around the kitchen, 1930s-cartoon style.",
+  "bg": "#9a978f",
+  "ink": "#000000",
+  "accent": "#2e2b26",
+  "colors": [
+   "#2e2b26",
+   "#d1cdc4",
+   "#5d5a53"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "round",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "satellite-briefing": {
+  "name": "Satellite Briefing",
+  "num": "86",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "world"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Climate",
+   "News explainers",
+   "Geography"
+  ],
+  "line": "A satellite follows the map to the Aral Sea and finds a desert; only the part someone dammed came back.",
+  "bg": "#474948",
+  "ink": "#ffffff",
+  "accent": "#9b9e9c",
+  "colors": [
+   "#9b9e9c"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "satire-punch": {
+  "name": "Satire Punch",
+  "num": "117",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "tech",
+   "mind"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful",
+   "energetic"
+  ],
+  "uses": [
+   "Satirical science and technology explainers",
+   "Study habits and dubious productivity hacks",
+   "Short cause-and-effect countdowns"
+  ],
+  "line": "A smug stick figure makes one tiny change. Hand-lettered punchlines and a row of toppling dominoes do the rest.",
+  "bg": "#020202",
+  "ink": "#5ddde5",
+  "accent": "#5ddde5",
+  "colors": [
+   "#ff3d41",
+   "#5e4e51",
+   "#94d9de",
+   "#8f9493"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "scifi-toon": {
+  "name": "Sci-Fi Sitcom Toon",
+  "num": "54",
+  "category": "Cartoons",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business",
+   "creators"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Comedy",
+   "Tech brands",
+   "Social shorts"
+  ],
+  "line": "A jaded genius opens a portal just to buy coffee and tumbles through ever-stranger universes.",
+  "bg": "#b4b9a4",
+  "ink": "#000000",
+  "accent": "#65e849",
+  "colors": [
+   "#65e849",
+   "#6c8a72",
+   "#4b4e46"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "round",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28
+ },
+ "scratch-film": {
+  "name": "Scratch Film",
+  "num": "65",
+  "category": "Film & Tape",
+  "engine": "frameai",
+  "topics": [
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Things that happen in the dark",
+   "One mark to a whole system",
+   "Small adventures told in light and shadow"
+  ],
+  "line": "A finger-long lanternfish climbs half a kilometre in the dark, hides its shadow with its own lights, and turns out to be one of countless animals rising every night.",
+  "bg": "#171b1b",
+  "ink": "#ffffff",
+  "accent": "#50b5ad",
+  "colors": [
+   "#50b5ad",
+   "#4c7674"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 4,
+  "numFont": "mono"
+ },
+ "sea-campaign": {
+  "name": "Sea Campaign",
+  "num": "153",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history"
+  ],
+  "kind": "story",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Ancient campaigns",
+   "Naval history",
+   "Command portraits"
+  ],
+  "line": "A commander signals through a break in the storm. A painted chart follows his fleet through the narrows.",
+  "bg": "#c5d6e2",
+  "ink": "#3f262d",
+  "accent": "#571821",
+  "colors": [
+   "#571821",
+   "#9da1a2",
+   "#696d6e"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "security-xray": {
+  "name": "Security X-ray",
+  "num": "91",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "money",
+   "business"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Airport and customs screening",
+   "Parcel and cargo inspection",
+   "Product internals"
+  ],
+  "line": "One night at an airport screening console: a power bank, a bottle of water, and six live crabs that move in the CT.",
+  "bg": "#000000",
+  "ink": "#ffffff",
+  "accent": "#8b541f",
+  "colors": [
+   "#8b541f",
+   "#203c42",
+   "#899989"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "senate-tokens": {
+  "name": "Senate Tokens",
+  "num": "176",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "why",
+  "look": "diagram",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "Parliamentary votes",
+   "Faction realignments",
+   "Trade and political history"
+  ],
+  "line": "Follow a single square across the senate floor and watch a tied vote release three ships.",
+  "bg": "#f0ddb5",
+  "ink": "#100f0d",
+  "accent": "#366ba5",
+  "colors": [
+   "#366ba5",
+   "#c14d3e",
+   "#765a6b",
+   "#a39888"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "shadow-puppet": {
+  "name": "Shadow Puppetry",
+  "num": "22",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Myths & folklore",
+   "Heritage",
+   "Festivals"
+  ],
+  "line": "Ten suns scorch the earth until the archer Hou Yi draws his bow, told with leather puppets on a lit screen.",
+  "bg": "#ffffff",
+  "ink": "#4a2612",
+  "accent": "#ffb05a",
+  "colors": [
+   "#ffb05a",
+   "#bd8647",
+   "#ddc1a9"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "ship-design": {
+  "name": "Ship Design",
+  "num": "208",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "art"
+  ],
+  "kind": "why",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Ship design and naval architecture",
+   "Buoyancy and stability lessons",
+   "Marine engineering comparisons"
+  ],
+  "line": "Follow a trimaran from overhead to the waterline and see how a small float can right a leaning ship.",
+  "bg": "#0075be",
+  "ink": "#f5f8f6",
+  "accent": "#034c81",
+  "colors": [
+   "#04497c",
+   "#a4c2af",
+   "#52787b",
+   "#853f4c"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "ship-turntable": {
+  "name": "Ship Turntable",
+  "num": "214",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering",
+   "art",
+   "science"
+  ],
+  "kind": "why",
+  "look": "objects",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Fictional spacecraft design critiques",
+   "Vehicle scale comparisons",
+   "Science fiction production design"
+  ],
+  "line": "Orbit a weathered cargo tug, duck beneath its hull and measure the gap that makes the whole design work.",
+  "bg": "#101722",
+  "ink": "#a9b1a7",
+  "accent": "#e2b387",
+  "colors": [
+   "#e2b387",
+   "#505b67",
+   "#999a9d"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "shrinking-basket": {
+  "name": "Shrinking Basket",
+  "num": "159",
+  "category": "Print & Printmaking",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "food"
+  ],
+  "kind": "numbers",
+  "look": "paper",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "CPI comparisons",
+   "Package downsizing",
+   "Real-return explainers"
+  ],
+  "line": "Follow $100 through a grocery aisle, weigh a lighter pack and compare cash with a hypothetical CPI hedge.",
+  "bg": "#fff6de",
+  "ink": "#1c1613",
+  "accent": "#ab732b",
+  "colors": [
+   "#ab732b",
+   "#110c0c",
+   "#4c392b",
+   "#dfc67d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4,
+  "quoteFont": "serif"
+ },
+ "siege-fortress": {
+  "name": "Siege Fortress",
+  "num": "167",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world",
+   "travel"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "Siege chronologies",
+   "Fortified port cities",
+   "Architectural cutaways"
+  ],
+  "line": "An engraved map of Candia tilts into relief as twenty-one years pass along the coast of Crete.",
+  "bg": "#724727",
+  "ink": "#fff2b2",
+  "accent": "#d8bc82",
+  "colors": [
+   "#d8bc82",
+   "#ba8350",
+   "#29abf5",
+   "#649339",
+   "#72a5b0"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "silent-film": {
+  "name": "1920s Silent Film",
+  "num": "63",
+  "category": "Film & Tape",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Comedy",
+   "Retro brands",
+   "Silent storytelling"
+  ],
+  "line": "A baker's boy chases a runaway loaf downhill, then breaks it in half for a hungry girl.",
+  "bg": "#0e0d0b",
+  "ink": "#ddd8d0",
+  "accent": "#b1a89f",
+  "colors": [
+   "#b1a89f",
+   "#534c44",
+   "#e2ded5",
+   "#837970"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 4,
+  "quoteFont": "serif"
+ },
+ "silhouette-rhythm": {
+  "name": "Silhouette Rhythm",
+  "num": "43",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "art",
+   "music",
+   "fitness"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Music videos",
+   "Sports and team films",
+   "Nature and festival openers"
+  ],
+  "line": "A flock of flamingos moves on every beat, and one young bird is always half a beat late; the ripples the others left on the water teach it the beat.",
+  "bg": "#ef6669",
+  "ink": "#000000",
+  "accent": "#FFD23F",
+  "colors": [
+   "#FFD23F",
+   "#9c3958",
+   "#fef9c5"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "display",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "numFont": "display"
+ },
+ "silkscreen-poster": {
+  "name": "Silkscreen Travel Poster",
+  "num": "32",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "world",
+   "travel",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Destination guides",
+   "Tourism",
+   "Event posters"
+  ],
+  "line": "A traveller crosses the world one full-bleed screen print at a time, a ticket stub counting the distance from home, until the far side turns into the way back.",
+  "bg": "#edca9d",
+  "ink": "#202c38",
+  "accent": "#c48a52",
+  "colors": [
+   "#c48a52",
+   "#524e4d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4
+ },
+ "sketchnote": {
+  "name": "Sketchnote",
+  "num": "17",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Lecture notes",
+   "Science explainers",
+   "One-page summaries"
+  ],
+  "line": "One bee makes 1/12 of a teaspoon of honey in her life; the pen follows one yellow drop from flower to jar until the whole page is a poster.",
+  "bg": "#fbfaf6",
+  "ink": "#000000",
+  "accent": "#e5bb49",
+  "colors": [
+   "#e5bb49",
+   "#b5ac98"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "space-simulation": {
+  "name": "Space Simulation",
+  "num": "216",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science"
+  ],
+  "kind": "how",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Space observatories",
+   "Stellar outflows",
+   "Gravitational lensing"
+  ],
+  "line": "Follow light from an orbiting observatory to the warped image of a black hole’s disk.",
+  "bg": "#060606",
+  "ink": "#f9d972",
+  "accent": "#f67720",
+  "colors": [
+   "#f67720",
+   "#b94a14",
+   "#f7ec8a",
+   "#4b2b1f"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "split-timeline": {
+  "name": "Split Timeline",
+  "num": "145",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "crime",
+   "engineering"
+  ],
+  "kind": "timeline",
+  "look": "scene",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Escape and heist reconstructions",
+   "Parallel eyewitness accounts",
+   "Timed chains of events"
+  ],
+  "line": "One clock follows a figure at a window and a car on the street until their paths meet.",
+  "bg": "#b4a793",
+  "ink": "#11161d",
+  "accent": "#4b4842",
+  "colors": [
+   "#4b4842",
+   "#7e7567"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "numFont": "mono"
+ },
+ "spotlight-map": {
+  "name": "Spotlight Map",
+  "num": "160",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "money"
+  ],
+  "kind": "why",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Island logistics",
+   "Port transfers",
+   "Maritime trade routes"
+  ],
+  "line": "A spotlight follows one gold container from a ship in Honolulu to a barge bound for Hilo.",
+  "bg": "#8c5933",
+  "ink": "#fffdf5",
+  "accent": "#1ab9b4",
+  "colors": [
+   "#1ab9b4",
+   "#161f2b",
+   "#98bac4",
+   "#42827f",
+   "#cab878"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "spreadsheet": {
+  "name": "Spreadsheet Film",
+  "num": "71",
+  "category": "Screens & Interfaces",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science",
+   "money",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Data literacy",
+   "Finance & costs",
+   "Analytics explainers"
+  ],
+  "line": "The total says treatment B; unhide the stone-size columns and A wins every group. Simpson's paradox told in one sheet, 1 cell = 1 patient.",
+  "bg": "#b3ccd7",
+  "ink": "#000000",
+  "accent": "#2a2f6c",
+  "colors": [
+   "#2a2f6c",
+   "#f3f3f1",
+   "#7a646a",
+   "#e7e08b"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "scan",
+  "shadow": "glow",
+  "motion": "snappy",
+  "radius": 18
+ },
+ "spy-titles": {
+  "name": "60s Spy Title Sequence",
+  "num": "37",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Title sequences",
+   "Event openers",
+   "Trailers"
+  ],
+  "line": "Opening titles for an imaginary 1964 spy film: a chase for a stolen key until the shapes lock into the title.",
+  "bg": "#efe4c9",
+  "ink": "#281e17",
+  "accent": "#b3301c",
+  "colors": [
+   "#b3301c",
+   "#1c1814",
+   "#ac7249"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0
+ },
+ "stack-layers": {
+  "name": "Stack Layers",
+  "num": "140",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "tech"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Creator workflow tours",
+   "Production pipeline explainers",
+   "Solo studio tool reviews"
+  ],
+  "line": "Explode a one-person production line into four glass plates and follow one idea through it.",
+  "bg": "#0b1832",
+  "ink": "#eff7fc",
+  "accent": "#204b68",
+  "colors": [
+   "#204b68",
+   "#617777"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "stained-glass": {
+  "name": "Stained Glass",
+  "num": "26",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Legends",
+   "Heritage",
+   "Holiday stories"
+  ],
+  "line": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale.",
+  "bg": "#7a4e24",
+  "ink": "#ebe28c",
+  "accent": "#cc7026",
+  "colors": [
+   "#cc7026",
+   "#d2a288",
+   "#eab640",
+   "#7a736e",
+   "#ca1c17"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "starship-systems": {
+  "name": "Starship Systems",
+  "num": "213",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Fictional spacecraft tours",
+   "Propulsion system cutaways",
+   "Vehicle performance comparisons"
+  ],
+  "line": "Orbit a starship, peel back its armor and follow a pulse from the core to the exhaust.",
+  "bg": "#ffc68e",
+  "ink": "#100e19",
+  "accent": "#e83739",
+  "colors": [
+   "#e83739",
+   "#62141b",
+   "#9f8675",
+   "#f28069"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "stick-explainer": {
+  "name": "Stick-figure Explainer",
+  "num": "18",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Science explainers",
+   "Networks & social ideas",
+   "Data comparisons"
+  ],
+  "line": "A chain of hands from you to a stranger: tested with letters in 1967, explained by rings that outgrow the Earth, closed around the globe.",
+  "bg": "#f3f0ea",
+  "ink": "#24242c",
+  "accent": "#eb4a2a",
+  "colors": [
+   "#eb4a2a",
+   "#d0b4ab",
+   "#a87e75"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "stick-history-qanda": {
+  "name": "Stick History Q&A",
+  "num": "221",
+  "category": "Cartoons",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "why",
+  "look": "cartoon",
+  "moods": [
+   "playful"
+  ],
+  "uses": [
+   "Short history documentaries",
+   "Map-based explainers",
+   "Deadpan political comedy"
+  ],
+  "line": "The Americans came for a port. France offered an entire territory.",
+  "bg": "#803c49",
+  "ink": "#fffcf1",
+  "accent": "#f9c34d",
+  "colors": [
+   "#f9c34d",
+   "#e16b48",
+   "#ffe69f",
+   "#2c2436"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "offset",
+  "motion": "bouncy",
+  "radius": 28,
+  "quoteFont": "serif"
+ },
+ "stick-logic": {
+  "name": "Stick Logic",
+  "num": "224",
+  "category": "Sketch & Board",
+  "engine": "explainer",
+  "topics": [
+   "world",
+   "mind",
+   "gaming"
+  ],
+  "kind": "why",
+  "look": "ink",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Voting systems",
+   "Game theory",
+   "Rules and incentives"
+  ],
+  "line": "Nine pirates, three candidates and a single very important hat.",
+  "bg": "#483628",
+  "ink": "#c6dff0",
+  "accent": "#40759b",
+  "colors": [
+   "#40759b",
+   "#c21223",
+   "#9cbbdc",
+   "#d7effa"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14,
+  "quoteFont": "serif"
+ },
+ "structure-sketch": {
+  "name": "Structure Sketch",
+  "num": "206",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "engineering"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Civil engineering lectures",
+   "Structural mechanics exam review",
+   "Foundation and retaining wall cutaways"
+  ],
+  "line": "Trace a load through a concrete section with force arrows, bending diagrams and a rotating cutaway.",
+  "bg": "#155885",
+  "ink": "#fafdff",
+  "accent": "#813a21",
+  "colors": [
+   "#813a21",
+   "#bac6c7",
+   "#7b9397"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "subject-map": {
+  "name": "Subject Map",
+  "num": "223",
+  "category": "Sketch & Board",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "mind",
+   "world",
+   "family"
+  ],
+  "kind": "why",
+  "look": "ink",
+  "moods": [
+   "playful",
+   "clean"
+  ],
+  "uses": [
+   "Subject overviews",
+   "Illustrated book summaries",
+   "Scientific family trees"
+  ],
+  "line": "Follow a falling apple, a curved grid and a photon across one hand-lettered map of physics.",
+  "bg": "#5f5961",
+  "ink": "#fffdf4",
+  "accent": "#dbdadb",
+  "colors": [
+   "#dbdadb"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14,
+  "quoteFont": "serif"
+ },
+ "swiss-motion": {
+  "name": "Swiss Motion Graphics",
+  "num": "36",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "art"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Brand identity",
+   "Events",
+   "Design education"
+  ],
+  "line": "A concert poster lays itself out by five Swiss design rules; the fifth is to break just one.",
+  "bg": "#eae9e5",
+  "ink": "#111111",
+  "accent": "#e30613",
+  "colors": [
+   "#e30613",
+   "#4e3c3c"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "quoteFont": "serif"
+ },
+ "swiss-type-grid": {
+  "name": "Swiss Type Grid",
+  "num": "227",
+  "category": "Graphic & Type",
+  "engine": "explainer",
+  "topics": [
+   "art",
+   "business",
+   "tech",
+   "creators"
+  ],
+  "kind": "essay",
+  "look": "type",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Design system & typography manifestos",
+   "Architecture, brand identity & product principles",
+   "Cultural commentary & creative studio reels"
+  ],
+  "line": "Exposed modular grid rules, International Orange slabs, and counter-sliding grotesk bands.",
+  "bg": "#eee9dc",
+  "ink": "#252723",
+  "accent": "#e83f22",
+  "colors": [
+   "#e83f22",
+   "#723529",
+   "#b7a499"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "numFont": "mono"
+ },
+ "tactics-board": {
+  "name": "Tactics Board",
+  "num": "231",
+  "category": "Line Diagrams",
+  "engine": "explainer",
+  "topics": [
+   "fitness",
+   "gaming",
+   "money",
+   "business"
+  ],
+  "kind": "how",
+  "look": "diagram",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "Football & basketball tactical breakdowns",
+   "Competitive strategy & market positioning analogies",
+   "Esports VOD reviews & frame-by-frame playbooks"
+  ],
+  "line": "A winger pulls a defender wide. Freeze the play, draw the passing lane and watch the move unfold.",
+  "bg": "#2bce7d",
+  "ink": "#132736",
+  "accent": "#ed3651",
+  "colors": [
+   "#ed3651",
+   "#128455",
+   "#1d3040",
+   "#f2d262",
+   "#867963"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "quoteFont": "serif"
+ },
+ "teardown": {
+  "name": "Exploded Teardown",
+  "num": "46",
+  "category": "Line Diagrams",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "business"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Hardware launches",
+   "Product pages",
+   "Spec explainers"
+  ],
+  "line": "Half an open-source keyboard comes apart in one orbit, down to the chip, then closes with its real dimensions.",
+  "bg": "#111111",
+  "ink": "#b9bcbf",
+  "accent": "#b74d38",
+  "colors": [
+   "#b74d38",
+   "#686a6b",
+   "#969698"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6,
+  "numFont": "mono"
+ },
+ "telestrator": {
+  "name": "Sports Telestrator",
+  "num": "07",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "world",
+   "fitness"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Sports analysis",
+   "Match recaps",
+   "Coaching"
+  ],
+  "line": "Down 3–0 at half-time, Fenerbahçe scored three in 12 minutes: freeze, draw, split screen, shot map.",
+  "bg": "#0c1411",
+  "ink": "#f2ecdd",
+  "accent": "#bca41a",
+  "colors": [
+   "#bca41a",
+   "#3e4335",
+   "#838161"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "temple-rebuild": {
+  "name": "Temple Rebuild",
+  "num": "194",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "travel"
+  ],
+  "kind": "story",
+  "look": "scene",
+  "moods": [
+   "calm",
+   "cinematic"
+  ],
+  "uses": [
+   "Classical architecture",
+   "Archaeological site tours",
+   "Ancient city reconstructions"
+  ],
+  "line": "Fly over a marble roof, look up into a painted pediment and cross the shaded hall toward daylight.",
+  "bg": "#ebcfb3",
+  "ink": "#312429",
+  "accent": "#803530",
+  "colors": [
+   "#803530",
+   "#ab8c75"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "terminal-launch": {
+  "name": "Terminal Launch",
+  "num": "126",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "tech",
+   "business",
+   "engineering",
+   "fitness"
+  ],
+  "kind": "launch",
+  "look": "product",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Open-source CLI & developer SDK launches",
+   "GitHub README & Product Hunt release trailers",
+   "AI coding agent & build-tool announcements"
+  ],
+  "line": "Translucent terminal over an aurora desktop running a one-line build alongside a live preview window.",
+  "bg": "#dbd6c6",
+  "ink": "#262a28",
+  "accent": "#f7a163",
+  "colors": [
+   "#f7a163",
+   "#908b7e"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "numFont": "mono"
+ },
+ "territory-timelapse": {
+  "name": "Territory Timelapse",
+  "num": "161",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "money",
+   "world",
+   "business"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Market concentration stories",
+   "Regional rollout timelines",
+   "Distribution network growth"
+  ],
+  "line": "Follow a fictional parcel carrier from one Portland depot to six rail hubs and 74% of U.S. parcel volume.",
+  "bg": "#a19378",
+  "ink": "#050707",
+  "accent": "#f4d48f",
+  "colors": [
+   "#f4d48f",
+   "#114d60",
+   "#ee8817",
+   "#6a4b3a"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "text-flash-cuts": {
+  "name": "Text Flash Cuts",
+  "num": "42",
+  "category": "Graphic & Type",
+  "engine": "frameai",
+  "topics": [
+   "tech"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Suspense & drama trailers",
+   "Title sequences",
+   "Manifesto films"
+  ],
+  "line": "A letter, a phone call, a wall of windows, thirteen steps: the girl who told him not to look back is always one step closer, until she turns her head.",
+  "bg": "#f2efe8",
+  "ink": "#0d0d10",
+  "accent": "#c2c1bf",
+  "colors": [
+   "#c2c1bf",
+   "#0a0a0c"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "quoteFont": "serif"
+ },
+ "thermal-camera": {
+  "name": "Thermal Camera",
+  "num": "93",
+  "category": "Instruments & Evidence",
+  "engine": "frameai",
+  "topics": [
+   "engineering"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Building and energy inspection",
+   "Wildlife at night",
+   "Machines and electrics"
+  ],
+  "line": "A thermal camera circles an old apartment block on a snowy night: a leaking window, pipes inside the walls, a cat asleep on a warm bonnet, and the same block a year after its retrofit.",
+  "bg": "#0c0c0e",
+  "ink": "#ffbe6e",
+  "accent": "#6d0e8d",
+  "colors": [
+   "#6d0e8d",
+   "#563740"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 6
+ },
+ "thread-breakdown": {
+  "name": "Thread Breakdown",
+  "num": "115",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "tech",
+   "business",
+   "engineering"
+  ],
+  "kind": "story",
+  "look": "objects",
+  "moods": [
+   "playful",
+   "clean"
+  ],
+  "uses": [
+   "Founder build-in-public stories & viral X thread breakdowns",
+   "SaaS ROI teardowns & leaked chat receipt reels",
+   "High-retention Shorts, Reels & TikTok social proof hooks"
+  ],
+  "line": "3D-angled social post thread paired with team chat excerpts and optical highlight zoom.",
+  "bg": "#eae7e3",
+  "ink": "#14161c",
+  "accent": "#607cd5",
+  "colors": [
+   "#607cd5",
+   "#6a5365",
+   "#cea786"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30
+ },
+ "tilt-shift": {
+  "name": "Tilt-Shift Miniature",
+  "num": "80",
+  "category": "3D & Miniature",
+  "engine": "frameai",
+  "topics": [
+   "travel",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "City promos",
+   "Real estate",
+   "Transport"
+  ],
+  "line": "Morning rush hour in a town that looks like a model: traffic, trains and tiny people.",
+  "bg": "#4b4e53",
+  "ink": "#f4f4f0",
+  "accent": "#2f8a5a",
+  "colors": [
+   "#d8c9a4",
+   "#978c87",
+   "#055b7e",
+   "#5a994c"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "numFont": "mono"
+ },
+ "tissue-cutaway": {
+  "name": "Tissue Cutaway",
+  "num": "193",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "health",
+   "travel"
+  ],
+  "kind": "how",
+  "look": "cutaway",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Airway anatomy",
+   "Pharmaceutical device animation",
+   "Microscopic tissue sections"
+  ],
+  "line": "Follow a fine mist through a translucent nasal passage to the surface of the lining.",
+  "bg": "#90a8a7",
+  "ink": "#0b0f12",
+  "accent": "#fbef56",
+  "colors": [
+   "#fbef56",
+   "#a7364f",
+   "#f7c3b5"
+  ],
+  "dark": false,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "transit-map": {
+  "name": "Transit Map",
+  "num": "97",
+  "category": "Data & Maps",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "world"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Transport",
+   "Growth over time",
+   "Networks"
+  ],
+  "line": "A printed metro map grows from one 6 km line in 1993 to 21 lines and 906 km.",
+  "bg": "#f2eee5",
+  "ink": "#1b1c1e",
+  "accent": "#8fb5d6",
+  "colors": [
+   "#8fb5d6",
+   "#181717",
+   "#a37476",
+   "#c7aea2"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "type-stomp": {
+  "name": "Type Stomp",
+  "num": "114",
+  "category": "Graphic & Type",
+  "engine": "explainer",
+  "topics": [
+   "business",
+   "creators",
+   "music",
+   "tech"
+  ],
+  "kind": "launch",
+  "look": "type",
+  "moods": [
+   "energetic"
+  ],
+  "uses": [
+   "High-voltage product teasers & sizzle openers",
+   "Thumb-stopping X, TikTok & Shorts launch ads",
+   "Keynote hype reels & bold creator manifestos"
+  ],
+  "line": "Full-bleed color inversions and beat-synced typographic slams built for fast-paced teasers.",
+  "bg": "#bef264",
+  "ink": "#09090b",
+  "accent": "#e38b75",
+  "colors": [
+   "#e38b75",
+   "#1c2017",
+   "#545f3b",
+   "#dffaae",
+   "#82935f"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "numFont": "mono"
+ },
+ "ukiyoe": {
+  "name": "Ukiyo-e",
+  "num": "23",
+  "category": "Traditional Crafts",
+  "engine": "frameai",
+  "topics": [
+   "world",
+   "art",
+   "travel"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Travel",
+   "Japanese culture",
+   "Poetry"
+  ],
+  "line": "A traveller walks toward a distant mountain; every shot is a woodblock print, a great wave at the climax, the mountain and the whole scroll at the end.",
+  "bg": "#eee2c6",
+  "ink": "#1d3a66",
+  "accent": "#24446c",
+  "colors": [
+   "#24446c",
+   "#818a8d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "unit-cards": {
+  "name": "Unit Cards",
+  "num": "166",
+  "category": "Print & Printmaking",
+  "engine": "explainer",
+  "topics": [
+   "history"
+  ],
+  "kind": "why",
+  "look": "paper",
+  "moods": [
+   "retro"
+  ],
+  "uses": [
+   "Unit organization charts",
+   "Illustrated equipment inventories",
+   "Before and after comparisons"
+  ],
+  "line": "Follow one field ambulance from an empty slot on a team card to the platoon inventory.",
+  "bg": "#f8ebc7",
+  "ink": "#131e19",
+  "accent": "#cf9342",
+  "colors": [
+   "#cf9342",
+   "#252c20",
+   "#827857"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4
+ },
+ "urban-sketch": {
+  "name": "Urban Sketch · Pen & Wash",
+  "num": "12",
+  "category": "Painting & Illustration",
+  "engine": "frameai",
+  "topics": [
+   "business",
+   "travel",
+   "daily"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "City & travel",
+   "Architecture",
+   "Lifestyle brands"
+  ],
+  "line": "A park that is only a pen sketch; wherever the wind carries her straw hat, colour follows.",
+  "bg": "#f5eede",
+  "ink": "#4a3a30",
+  "accent": "#d9a383",
+  "colors": [
+   "#d9a383",
+   "#7b824b"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "hand",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18
+ },
+ "vintage-collage": {
+  "name": "Vintage Engraving Collage",
+  "num": "35",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "history",
+   "engineering"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "The history of an object",
+   "Magazine-style explainers on ideas and society",
+   "Archive and collecting stories"
+  ],
+  "line": "A 1918 airmail sheet printed with its plane upside down: bought for $24, cut up and scattered, and number 66 is still missing.",
+  "bg": "#ecdfc2",
+  "ink": "#221c17",
+  "accent": "#c65f3a",
+  "colors": [
+   "#c65f3a",
+   "#2f7f7a",
+   "#d59b6c",
+   "#5f554d"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4
+ },
+ "visual-investigation": {
+  "name": "Visual Investigation",
+  "num": "05",
+  "category": "Edit & Documentary",
+  "engine": "frameai",
+  "topics": [
+   "crime"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Reconstructions",
+   "Fact-checks",
+   "Incident reports"
+  ],
+  "line": "Newsreel, photos, testimony and the 1937 inquiry on one clock: five sources point to the same spot.",
+  "bg": "#0b0c0e",
+  "ink": "#b9b6ae",
+  "accent": "#9a3529",
+  "colors": [
+   "#9a3529",
+   "#4b4b4d",
+   "#7c7c7e",
+   "#b6b7b8"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "mono",
+  "texture": "grain",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "numFont": "mono"
+ },
+ "watercolor": {
+  "name": "Watercolor Brush",
+  "num": "10",
+  "category": "Painting & Illustration",
+  "engine": "frameai",
+  "topics": [
+   "science",
+   "health",
+   "travel"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Nature documentary",
+   "Travel",
+   "Science explainers"
+  ],
+  "line": "Follow the rain from Australia's red desert heart to its green coast in one unbroken painted walk.",
+  "bg": "#f1e9da",
+  "ink": "#2b2520",
+  "accent": "#547358",
+  "colors": [
+   "#547358",
+   "#b7c0ab"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "smooth",
+  "radius": 18,
+  "quoteFont": "serif"
+ },
+ "white-model": {
+  "name": "Projection-Mapped Model",
+  "num": "95",
+  "category": "Data & Maps",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "travel"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Urban planning",
+   "Exhibitions",
+   "City data"
+  ],
+  "line": "A projector paints Rotterdam's white model layer by layer, from the 1940 gap to today's towers.",
+  "bg": "#5b5455",
+  "ink": "#ffffff",
+  "accent": "#e8cbae",
+  "colors": [
+   "#e8cbae",
+   "#0b0c11",
+   "#a29187"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "sans",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10
+ },
+ "whiteboard": {
+  "name": "Whiteboard Explainer",
+  "num": "15",
+  "category": "Sketch & Board",
+  "engine": "frameai",
+  "topics": [
+   "tech",
+   "science"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Explainers",
+   "Online courses",
+   "Science"
+  ],
+  "line": "How your phone knows where you are: GPS, atomic clocks, and the 38 microseconds relativity adds every day.",
+  "bg": "#eeede9",
+  "ink": "#23262c",
+  "accent": "#dc9984",
+  "colors": [
+   "#dc9984"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "paper",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 14
+ },
+ "woodcut": {
+  "name": "Woodcut Print",
+  "num": "30",
+  "category": "Print & Printmaking",
+  "engine": "frameai",
+  "topics": [
+   "business"
+  ],
+  "kind": null,
+  "look": null,
+  "moods": [],
+  "uses": [
+   "Folk tales",
+   "Craft brands",
+   "Book trailers"
+  ],
+  "line": "A village spends a whole winter casting one bell; the first time it rings, the snow stops.",
+  "bg": "#efe8d8",
+  "ink": "#1e1e1c",
+  "accent": "#44423e",
+  "colors": [
+   "#44423e",
+   "#837d76",
+   "#b7b0a5"
+  ],
+  "dark": false,
+  "onAccent": "#ffffff",
+  "font": "sans",
+  "texture": "halftone",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 4
+ },
+ "worlds-to-scale": {
+  "name": "Worlds to Scale",
+  "num": "215",
+  "category": "3D & Miniature",
+  "engine": "explainer",
+  "topics": [
+   "science",
+   "history"
+  ],
+  "kind": "ranking",
+  "look": "space",
+  "moods": [
+   "cinematic"
+  ],
+  "uses": [
+   "Moon and planet diameters",
+   "Natural history specimens",
+   "Object size comparisons"
+  ],
+  "line": "Track a row of sculpted worlds from Hyperion to Ganymede, with their diameters suspended above the floor.",
+  "bg": "#000000",
+  "ink": "#c0b9b3",
+  "accent": "#878584",
+  "colors": [
+   "#878584",
+   "#434343",
+   "#c1bfbe"
+  ],
+  "dark": true,
+  "onAccent": "#ffffff",
+  "font": "serif",
+  "texture": "none",
+  "shadow": "soft",
+  "motion": "bouncy",
+  "radius": 30,
+  "quoteFont": "serif"
+ },
+ "year-by-year-atlas": {
+  "name": "Year-by-Year Atlas",
+  "num": "169",
+  "category": "Data & Maps",
+  "engine": "explainer",
+  "topics": [
+   "history",
+   "world"
+  ],
+  "kind": "timeline",
+  "look": "map",
+  "moods": [
+   "clean"
+  ],
+  "uses": [
+   "Political geography",
+   "Historical border changes",
+   "Regional diffusion maps"
+  ],
+  "line": "Follow a moving frontier one year at a time, from the whole continent down to a single strait.",
+  "bg": "#151516",
+  "ink": "#61f345",
+  "accent": "#61f345",
+  "colors": [
+   "#38d7f5",
+   "#198de4",
+   "#ffcb5b",
+   "#a7de87",
+   "#9174dc"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "serif",
+  "texture": "grid",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 10,
+  "quoteFont": "serif"
+ },
+ "year-wrapped": {
+  "name": "Year Wrapped",
+  "num": "116",
+  "category": "Graphic & Type",
+  "engine": "explainer",
+  "topics": [
+   "creators",
+   "tech",
+   "business"
+  ],
+  "kind": "numbers",
+  "look": "type",
+  "moods": [
+   "energetic",
+   "playful"
+  ],
+  "uses": [
+   "Annual product, SaaS & creator Wrapped recaps",
+   "GitHub Unwrapped & community milestone showreels",
+   "Shareable user persona & achievement trading cards"
+  ],
+  "line": "Kinetic geometric ribbons, rolling milestone odometers, ranked highlights, and summary persona card.",
+  "bg": "#390f50",
+  "ink": "#d6ff49",
+  "accent": "#d7ee6a",
+  "colors": [
+   "#d7ee6a",
+   "#bcb798",
+   "#744c77"
+  ],
+  "dark": true,
+  "onAccent": "#111111",
+  "font": "mono",
+  "texture": "none",
+  "shadow": "none",
+  "motion": "snappy",
+  "radius": 0,
+  "numFont": "mono"
+ }
+}

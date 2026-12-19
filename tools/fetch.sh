@@ -10,7 +10,7 @@ usage() {
   cat <<USAGE
 usage: sh tools/fetch.sh voice | captions | whisper-small | whisper-large-v3-turbo | hdri | instruments <lib> | instruments all
   voice              Kokoro TTS model (offline; English, Hindi and more) → core/tts/
-  captions           the cut-out model for words behind the speaker (MODNet, 26 MB) → core/captions/models/
+  captions           the cut-out model for words behind the speaker (MODNet, 26 MB) and the face finder (YuNet, 0.2 MB) → core/captions/models/
   whisper-small      speech to text for captions (480 MB) → core/captions/models/whisper-small/
   whisper-large-v3-turbo  the same, better for Hindi, Hinglish and names (1.6 GB) → core/captions/models/whisper-large-v3-turbo/
   hdri               Poly Haven HDRIs → core/assets/polyhaven/

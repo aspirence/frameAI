@@ -77,6 +77,26 @@ You get the MP4 and a `.srt` subtitle file. It asks about the look and the hook 
 The tools are in `core/captions/`; the skill is `plugin/skills/captions/SKILL.md`.
 In the list of styles below it is Creator Captions (`creator-captions`); its demo rebuilds a sample from a public-domain video.
 
+## Edit your raw footage
+
+The third skill, `edit`, takes raw footage of you talking, one take or several with the mistakes still in, and makes a finished
+short. First the cut: it hears every word and keeps the last full take of each line. Retakes, false starts, fillers and long pauses
+go. Then the edit, in one of eight templates:
+- **Kinetic:** big words that pop as you say them, a punch-in on every cut, B-roll full screen or in place of the room behind you.
+- **Golden Hour:** a warm picture, calm words with one golden serif line, notes drawn by hand, B-roll on floating photo cards.
+- **Darkroom:** the room goes dark while you stay lit, small spaced capitals, big serif words that rise, B-roll framed like a print.
+- **Breakdown:** captions in a white box with key words marked, numbered chapters, labels, B-roll on the top half.
+- **Overdrive:** loud colour, a zoom on every cut, slanted capitals lit word by word, slams, glitching B-roll.
+- **Monolith:** one huge word on the set behind you, a camera that follows you and pushes in slowly, the room falling to grey.
+- **Margin Notes:** key words pinned beside your head on paper notes, a line from each to you, a marker circle on the point.
+- **Signal Lock:** brackets that lock onto your face with a live readout, key words stacked as labels, a cold teal picture.
+
+Monolith, Margin Notes and Signal Lock follow you frame by frame, so they suit footage where you move.
+
+The B-roll is drawn in the look of a frameAI style that fits your topic: numbers that count up, lists, comparisons, charts, quotes,
+a phone with a search or a chat, maps, or your own clips. It shows you the cut and the plan before it renders, and you get the MP4
+and a `.srt`. The tools are in `core/edit/`; the skill is `plugin/skills/edit/SKILL.md`.
+
 ```text
 Caption this reel in the pixel look, with a hook and sound effects. [attach the video]
 ```
@@ -448,13 +468,14 @@ keeps their credits and licences.
 sh plugin/skills/frameai/scripts/setup.sh            # checks Node 20+, ffmpeg 7+, Python 3.11+ and what's installed
 sh plugin/skills/frameai/scripts/setup.sh deps       # install core packages, and the browser and ffmpeg if they're missing (a few minutes the first time)
 sh plugin/skills/frameai/scripts/setup.sh deps voice music   # only when a film needs narration or music
-sh plugin/skills/frameai/scripts/setup.sh deps captions      # for the captions skill (speech to text, the cut-out model, its fonts)
+sh plugin/skills/frameai/scripts/setup.sh deps captions      # for the captions and edit skills (speech to text, the cut-out model, their fonts)
 ```
 
 ## Layout
 
-- `core/`: render, TTS, speech check, SFX, mix and mux tools; `core/captions/` captions a video of your own
+- `core/`: render, TTS, speech check, SFX, mix and mux tools; `core/captions/` captions a video of your own; `core/edit/` edits
+  raw footage in eight templates
 - `core/explainer/`: the runtime the explainer styles draw with (from explainer-video, MIT)
 - `styles/<slug>/`: `style.json` and `demo/` reference code per style
 - `tools/`: helper scripts
-- `plugin/`: the Claude Code plugin (skills `frameai` and `captions`)
+- `plugin/`: the Claude Code plugin (skills `frameai`, `captions` and `edit`)

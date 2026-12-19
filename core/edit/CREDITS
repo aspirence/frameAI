@@ -1,0 +1,29 @@
+frameAI Edit · third-party parts
+
+The fonts and models aren't kept in git: core/edit/fonts.sh (with core/captions/fonts.sh) and tools/fetch.sh download them.
+
+## Fonts (SIL Open Font License 1.1, LICENSES/OFL-1.1.txt; from npm's @fontsource packages)
+- Inter Tight, by Rasmus Andersson: Kinetic's captions
+- DM Sans, by Colophon Foundry and others: Golden Hour's captions
+- Fraunces, by Undercase Type: Golden Hour's serif line and hook
+- Space Grotesk, by Florian Karsten: Darkroom's captions
+- Bodoni Moda, by Owen Earl: Darkroom's serif words and hook
+- Plus Jakarta Sans, by Tokotype: Breakdown's captions and hook
+- JetBrains Mono, by JetBrains: Breakdown's chapter numbers and labels
+- Montserrat, by Julieta Ulanovsky and others: Overdrive's captions
+- Shared with frameAI Captions (core/captions/CREDITS): Anton (Overdrive's slams), Caveat (hand-written notes), Inter, Mukta
+
+## Models
+- Whisper (MIT), by OpenAI, run with faster-whisper: what was said, word by word (hear.py, through core/captions' setup).
+- MODNet (Apache License 2.0), by Zhanghan Ke and others: the speaker's cut-out (person.py). The same files as frameAI Captions'.
+- YuNet (MIT), by Shiqi Yu and others, from the OpenCV Zoo (face_detection_yunet_2023mar): where the face is, with the eyes, nose
+  and mouth (person.py), so text keeps off them. tools/fetch.sh captions downloads it to core/captions/models/yunet.onnx.
+
+## Code
+- B-roll is drawn with the explainer runtime in core/explainer/runtime/ (primitives, sketch effects, easing), from
+  doorlessai/explainer-video (MIT, core/explainer/LICENSE). broll.js imports it unchanged.
+- skins.json is made from the library's own styles (their style.json, STYLE.md and demo code) and pictures of them; it holds
+  colours, type kinds and topic tags, not their drawings.
+
+## Sounds
+Every sound effect is synthesised by core/captions/mix.py from noise and tones: no recordings.
