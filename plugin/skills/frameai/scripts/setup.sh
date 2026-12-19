@@ -336,7 +336,9 @@ fi
 mark() { if "$@"; then printf '✓'; else printf '✗'; fi; }
 core_ok() { node_ok && py_ok core; }
 voice_ok() { py_ok voice && [ -f "$LIB/core/tts/kokoro-v1.0.onnx" ] && [ -f "$LIB/core/tts/voices-v1.0.bin" ]; }
-captions_ok() { py_ok captions && [ -s "$LIB/core/captions/fonts/silkscreen-latin-400-normal.woff2" ] && [ -s "$LIB/core/edit/fonts/bodoni-moda-latin-800-normal.woff2" ] && [ -f "$LIB/core/captions/models/modnet.onnx" ] && [ -f "$LIB/core/captions/models/yunet.onnx" ]; }
+# YuNet (core/captions/models/yunet.onnx) is optional: without it the edit skill finds the face from the cut-out, and Creator
+# Captions never uses it, so a sandbox that can't download it still counts as ready (tools/assets.json "optional").
+captions_ok() { py_ok captions && [ -s "$LIB/core/captions/fonts/silkscreen-latin-400-normal.woff2" ] && [ -s "$LIB/core/edit/fonts/bodoni-moda-latin-800-normal.woff2" ] && [ -f "$LIB/core/captions/models/modnet.onnx" ]; }
 add=""; voice_ok || add="$add voice"; py_ok music || add="$add music"; captions_ok || add="$add captions"
 blender_ok || add="$add blender"
 tline="packages: core $(mark core_ok) · voice $(mark voice_ok) · music $(mark py_ok music) · blender $(mark blender_ok) · captions $(mark captions_ok)"
