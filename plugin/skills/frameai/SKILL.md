@@ -32,7 +32,9 @@ choice they haven't seen.
    - **Style:** unless they named one, suggest three or four from `styles/*/style.json` that suit the topic, each with its name and a
      few words from its `line` and `uses`. Leave out styles whose `needs` you can't meet (`image-generation`), and those that
      need `own-video`: Creator Captions (`creator-captions`) captions a video the user shot, with the captions skill
-     (`plugin/skills/captions/SKILL.md`). When they ask for it or bring their own video, use that skill instead.
+     (`plugin/skills/captions/SKILL.md`). When they ask for it or bring their own video, use that skill instead. Raw footage of
+     themselves talking that they want cut and edited (retakes out, captions, B-roll, a template's look) goes to the edit skill
+     (`plugin/skills/edit/SKILL.md`).
    - **For a workout film** (the Workout Video Style, `gym-mannequin`): the body part or the exercises (`node core/three/fitness/tools/exercises.mjs
      --pick "<their words>"` shows what the exercise library would pick), how many, the equipment (any, dumbbells, barbell, machines,
      bodyweight), who does it (a real-looking muscular man, or the grey anatomy mannequin as a man or a woman; there is no

@@ -20,7 +20,7 @@
    ]
   },
   "captions": {
-   "note": "MODNet portrait matting (Apache-2.0, ZHKKKe/MODNet; ONNX export by Xenova), for words behind the speaker (core/captions/masks.py): frameAI's assets release on GitHub, else Hugging Face",
+   "note": "MODNet portrait matting (Apache-2.0, ZHKKKe/MODNet; ONNX export by Xenova), for words behind the speaker (core/captions/masks.py): frameAI's assets release on GitHub, else Hugging Face. YuNet face detection (MIT, Shiqi Yu; OpenCV Zoo face_detection_yunet_2023mar), for where the face is in core/edit (person.py): OpenCV Zoo on GitHub, else its copy on Hugging Face",
    "files": [
     {
      "url": "https://github.com/aspirence/frameAI/releases/download/assets/modnet.onnx",
@@ -28,6 +28,13 @@
      "to": "core/captions/models/modnet.onnx",
      "size": 25888640,
      "sha256": "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9"
+    },
+    {
+     "url": "https://github.com/opencv/opencv_zoo/raw/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+     "mirror": "https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310/face_detection_yunet_2023mar.onnx",
+     "to": "core/captions/models/yunet.onnx",
+     "size": 232589,
+     "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
     }
    ]
   },

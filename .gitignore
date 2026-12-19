@@ -10,6 +10,7 @@ core/tts/*.onnx
 core/tts/*.bin
 core/captions/models/
 core/captions/fonts/
+core/edit/fonts/
 core/assets/polyhaven/*.hdr
 # Render intermediates
 styles/*/demo/out/
