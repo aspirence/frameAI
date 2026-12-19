@@ -121,7 +121,7 @@ def place(files):
     need, free = sum(f['size'] - (os.path.getsize(part(f)) if os.path.exists(part(f)) else 0) for f in todo) * 1.05, shutil.disk_usage('.').free
     if free < need:
         sys.exit(f'✗ not enough disk space: the download needs about {need / 1e9:.1f} GB free here; {free / 1e9:.1f} GB is available')
-    for f in todo:
+    def one(f):
         tmp = part(f)
         # "mirror": the same file where its makers publish it, tried when the first address fails
         try: download(f['url'], tmp, f['size'])
@@ -136,6 +136,13 @@ def place(files):
                      '  Refresh the library (sh plugin/skills/frameai/scripts/setup.sh, or git pull) and run this again.')
         os.makedirs(os.path.dirname(f['to']) or '.', exist_ok=True)
         os.replace(tmp, f['to'])
+    for f in todo:
+        # "optional": the pack works without it (YuNet: the edit skill then finds the face from the speaker's cut-out), so a
+        # sandbox that can't reach its host (a Claude chat's may not) still gets the rest, and the pack still counts as ready
+        try: one(f)
+        except SystemExit as e:
+            if not f.get('optional'): raise
+            print(f'{str(e).splitlines()[0]}\n  {f["to"]} is optional: carrying on without it', flush=True)
 
 
 os.makedirs('.release', exist_ok=True)
