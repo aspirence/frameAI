@@ -131,8 +131,9 @@ Give them `edit.mp4` (or `edit-small.mp4` when the build made one; in a chat, sa
 the hook, the B-roll and its look, and anything that differs from the plan, with the reason. For more footage in the same chat, offer
 the same template and settings.
 
-When the fps.video connector is in the chat, give the work a project name before you start and follow what it says about handing the
-video over into FPS (`fps_progress`).
+The video goes back to the user in the chat. Put it into FPS only when they ask to have it there: then, with the fps.video connector
+in the chat, give it a project name and follow what the connector says (`fps_progress`). Bought as FPS Edits, the edit stays in the
+chat unless they ask.
 
 ## The rules
 
