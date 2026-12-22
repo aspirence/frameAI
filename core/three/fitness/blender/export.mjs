@@ -18,9 +18,10 @@ if (!(FPS > 0)) { console.error('bad --fps'); process.exit(2); }
 fs.mkdirSync(path.join(out, 'body'), { recursive: true });
 const t0 = Date.now(), say = s => console.log(`[export ${((Date.now() - t0) / 1000).toFixed(1)}s] ${s}`);
 
-// the film: set, body and frames, from a page that draws nothing it doesn't have to
+// the film: set, body and frames, from a page that draws nothing it doesn't have to (thumbs=skip: the thumbnails aren't
+// drawn, but the shots still leave room for them, as the overlay laid over them has them)
 const Q = opt('--q', ''), and = Q ? '&' + Q : '';   // --q 'def=1.4': the page's own checking settings
-const { browser, page } = await openDemo(dir, { w, h, q: 'thumbs=0' + and });
+const { browser, page } = await openDemo(dir, { w, h, q: (Q ? Q + '&' : '') + 'thumbs=skip' });
 const has = await page.evaluate(() => !!window.BLENDER);
 if (!has) { console.error(`${dir} has no window.BLENDER: this demo can't be rendered in Blender (see core/three/fitness/blender.js)`); process.exit(2); }
 const DUR = await page.evaluate(() => window.DUR), N = Math.max(1, Math.round(DUR * FPS));

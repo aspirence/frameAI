@@ -336,7 +336,7 @@ window.EV = EV.sort((a, b) => a.t - b.t);
 
 // —— the row of anatomy thumbnails along the top: one per exercise, a headless torso with that move's muscles in the
 // accent colour, seen from the front or from behind as the muscles face; drawn once, laid over every frame by hud() ——
-const thumbs = THUMBS_ON ? await makeThumbs() : [];   // ?thumbs=0 leaves them out (checking)
+const thumbs = THUMBS_ON && QS.get('thumbs') !== 'skip' ? await makeThumbs() : [];   // ?thumbs=0 leaves them out (checking); skip: not drawn, but the shots keep room for them (Blender's export)
 async function makeThumbs() {
   const tr = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   tr.setPixelRatio(SS); tr.setSize(TW, TH); tr.setClearColor(0x000000, 0);
