@@ -22,6 +22,12 @@ The fonts and models aren't kept in git: core/edit/fonts.sh (with core/captions/
 ## Code
 - B-roll is drawn with the explainer runtime in core/explainer/runtime/ (primitives, sketch effects, easing), from
   doorlessai/explainer-video (MIT, core/explainer/LICENSE). broll.js imports it unchanged.
+- The medical B-roll kinds (medical.js: anatomy, bloodflow, cells, cell, tissue, procedure) are ported from the demo code of six
+  frameAI styles, which come from doorlessai/explainer-video (MIT, core/explainer/LICENSE): Anatomy Orbit (anatomy-orbit-tutorial),
+  Bloodflow Anatomy (organ-physiology-anim), Clinical Cells (bio-cellular-micro), Glowing Cell (cellular-bio-3d), Tissue Cutaway
+  (amerra-medical-3d) and Clinical Procedure (clinical-procedure-3d). Their shaders, materials, lights, backgrounds, label styles and
+  procedural geometry are kept; the body, organs, joints, germs, instruments and the states each kind can show are new, written for
+  the edit skill. They draw with three.js (MIT, from npm).
 - skins.json is made from the library's own styles (their style.json, STYLE.md and demo code) and pictures of them; it holds
   colours, type kinds and topic tags, not their drawings.
 

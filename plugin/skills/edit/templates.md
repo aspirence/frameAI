@@ -51,7 +51,7 @@ like a gallery print over the darkened picture, or as a panel on the wall beside
 - **For:** interviews, expertise, founders, serious or premium topics.
 - **Pace:** relaxed (0.35 / 0.30 s): it lets the words land.
 - **Hook:** `editorial`: big Bodoni lines; add a `kicker`, a few words in small spaced capitals above them.
-- **B-roll layouts:** `plate` (default; add a `label` under the print), `window` (a panel beside the speaker, on the side away from
+- **B-roll layouts:** `plate` (default; add a `label` under the print, or `caption` for a medical scene, which labels itself: `broll.md`), `window` (a panel beside the speaker, on the side away from
   their face, under their cut-out).
 - **Callouts:** `label`: small spaced capitals, with a line to `to` if you give one.
 - **Captions:** one or two `"serif": true` groups, short (three or four words).
@@ -82,7 +82,7 @@ word that hits with a shake and a colour split, over everything. B-roll glitches
 - **For:** hype, gaming, fitness, motivation, sport, challenges.
 - **Pace:** tight.
 - **Hook:** `slam`, with a white flash on its first frame.
-- **B-roll layouts:** `flash` (default; glitch slices in and out, short: 0.9–2.2 s), `split`.
+- **B-roll layouts:** `flash` (default; glitch slices in and out, short: 0.9–2.2 s), `split` (and for a medical scene, which needs 2–5 s to be seen).
 - **Callouts:** `slam`. A slam may cross the face for under a second; mark it `"overFace": true` when it does.
 - **Captions:** mark the hardest word `"hi": true`: it turns hot pink and shakes the picture.
 - **Sound:** hits for the hook, slams and B-roll; whooshes on joins; punches for words.

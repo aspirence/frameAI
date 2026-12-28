@@ -1,7 +1,7 @@
 // The edit page: draws <project>/edit.json over the cut (frames/), one frame at a time (window.render(t), for core/render/video.mjs,
 // still.mjs and events.mjs). The template (core/edit/templates.json) sets the grade, the type and how everything moves; edit.json says
 // what happens when (plugin/skills/edit/edit-format.md). ?edit=other.json draws another edit of the same cut.
-import { drawBroll } from './broll.js';
+import { drawBroll, prepareBroll, MEDICAL_KINDS } from './broll.js';
 
 const BASE = new URL('.', location.href), Q = new URLSearchParams(location.search);
 const get = async (u, opt) => { const r = await fetch(u); if (!r.ok) { if (opt) return null; throw new Error(`${u}: ${r.status}`); } return r.json(); };
@@ -903,6 +903,7 @@ function endCard(t, P) {
 
 // —— B-roll: drawn by broll.js in a skin, placed by the layout ——
 const BROLL = (E.broll || []).slice().sort((a, b) => a.t0 - b.t0);
+await prepareBroll(BROLL);   // the medical kinds' scenes (three.js), only when the edit has one
 const brollAt = t => BROLL.find(b => t >= b.t0 - .35 && t < b.t1 + .35);
 const layoutOf = b => b.layout || TP.broll.layout;
 function layoutNow(t) { const b = BROLL.find(b => t >= b.t0 && t < b.t1); return b ? layoutOf(b) : null; }
@@ -925,8 +926,22 @@ async function brollCanvas(b, t, w, h, area, ui) {   // the insert at its own ti
   const lt = Math.max(0, t - b.t0);
   if (BC.width !== Math.round(w) || BC.height !== Math.round(h)) { BC.width = Math.round(w); BC.height = Math.round(h); }
   bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, BC.width, BC.height);
-  drawBroll(bg, BC.width, BC.height, lt, { ...b, dur: b.t1 - b.t0, ...(area ? { area } : {}), ...(ui && !b.ui ? { ui } : {}) }, skinOf(b), await mediaFor(b, lt), b.t0);
+  BC.texts = drawBroll(bg, BC.width, BC.height, lt, { ...b, dur: b.t1 - b.t0, ...(area ? { area } : {}), ...(ui && !b.ui ? { ui } : {}), ...(MEDICAL_KINDS.includes(b.kind) && !b.safe ? { safe: medSafe(b, w, h) } : {}) }, skinOf(b), await mediaFor(b, lt), b.t0);
   return BC;
+}
+// where a medical scene may put its labels, as fractions of its canvas: the frame's safe area when it fills the frame (clear of the
+// speaker's circle in pip), the top half's clear of the captions on the join in split, a margin in a panel
+function medSafe(b, w, h) {
+  const lay = layoutOf(b), sx = SAFE.side / W;
+  if (lay === 'split') return [sx, Math.min(.3, SAFE.top / h), 1 - sx, Math.max(.6, (h - 110 * U) / h)];
+  if (Math.round(w) === W && Math.round(h) === H && lay !== 'behind') return [sx, SAFE.top / H, TALL ? .88 : 1 - sx, (lay === 'pip' ? SAFE.bottom - W * .44 : SAFE.bottom) / H];
+  return [.06, .06, .94, .94];
+}
+// a medical scene's labels, where they land on the frame, for check.mjs (moving while the insert slides in or out)
+function brollLabels(b, cv, x, y, sx, sy, k = 1) {
+  if (!MEDICAL_KINDS.includes(b.kind) || !cv.texts) return;
+  const over = ['full', 'flash', 'pip', 'plate'].includes(layoutOf(b));   // these cover the picture: the face under them isn't seen
+  for (const r of cv.texts) BOXES.push({ s: r.s, x: x + r.x * sx, y: y + r.y * sy, w: r.w * sx, h: r.h * sy, face: !over, moving: k < .95, who: 'broll' });
 }
 // how far in and out an insert is: 0 before, 1 fully on
 const brollK = (b, t, din = .3, dout = .25) => Math.min(clamp((t - b.t0) / din), clamp((b.t1 - t) / dout));
@@ -967,7 +982,7 @@ window.render = async t => {
   g.save(); g.beginPath(); g.rect(...box); g.clip();
   if (b && lay === 'behind' && bk > 0 && mask) {   // B-roll replaces the room (the room steps back with the speaker: no double image as it fades)
     g.fillStyle = skinOf(b).bg; g.fillRect(...box); drawPicture(g, img, t, SP, G.filter); gradeOver(g, box);
-    g.globalAlpha = out3(bk); g.drawImage(await brollCanvas(b, t, W, H, area), 0, 0); g.globalAlpha = 1;
+    g.globalAlpha = out3(bk); const cvb = await brollCanvas(b, t, W, H, area); g.drawImage(cvb, 0, 0); g.globalAlpha = 1; brollLabels(b, cvb, 0, 0, 1, 1, bk);
   } else {
     if (P.w < box[2] - 1 || P.h < box[3] - 1) {   // the picture doesn't fill its box: a soft, dark copy behind it
       const k = Math.max(box[2] / W, box[3] / H) * 1.08, cw = W * k, ch = H * k;
@@ -978,7 +993,8 @@ window.render = async t => {
   if (b && lay === 'window' && bk > 0) {   // a framed panel on the wall beside the speaker, on the side away from their face
     const { x: px, y: py, w: pw, h: ph } = windowRect(b), k = out3(bk);
     g.save(); g.globalAlpha = k; g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 40 * U; g.fillStyle = '#000'; g.fillRect(px - 8 * U, py - 8 * U + (1 - k) * 30 * U, pw + 16 * U, ph + 16 * U);
-    g.shadowColor = 'transparent'; g.drawImage(await brollCanvas(b, t, pw, ph, null, 1.9 * Math.sqrt(W * .46 / pw)), px, py + (1 - k) * 30 * U, pw, ph); g.restore();
+    g.shadowColor = 'transparent'; const cvw = await brollCanvas(b, t, pw, ph, null, 1.9 * Math.sqrt(W * .46 / pw)); g.drawImage(cvw, px, py + (1 - k) * 30 * U, pw, ph); g.restore();
+    brollLabels(b, cvw, px, py + (1 - k) * 30 * U, pw / cvw.width, ph / cvw.height, bk);
     if (k > .5) BOXES.push({ s: 'the B-roll window', x: px - 8 * U, y: py - 8 * U, w: pw + 16 * U, h: ph + 16 * U, face: true, panel: true, who: 'broll' });
   }
   if (bh) { WHO = 'word behind'; drawBehind(t, P, bh); }
@@ -1022,14 +1038,14 @@ window.render = async t => {
         for (let i = 0; i < 9; i++) { const y0 = H * i / 9, off = (hash(i + Math.floor(t * 30)) - .5) * W * .3 * q;
           g.drawImage(cvb, 0, y0, W, H / 9, off, y0, W, H / 9); }
         g.globalCompositeOperation = 'screen'; g.globalAlpha = .5 * q; g.drawImage(cvb, 10 * U * q, 0); g.globalCompositeOperation = 'source-over';
-      } else { g.translate(W / 2, H / 2); g.scale(sc, sc); g.translate(-W / 2, -H / 2); g.globalAlpha = lay === 'full' ? clamp(bk * 4) : 1; g.drawImage(cvb, 0, 0); }
+      } else { g.translate(W / 2, H / 2); g.scale(sc, sc); g.translate(-W / 2, -H / 2); g.globalAlpha = lay === 'full' ? clamp(bk * 4) : 1; g.drawImage(cvb, 0, 0); brollLabels(b, cvb, W / 2 * (1 - sc), H / 2 * (1 - sc), sc, sc, bk); }
       g.restore();
       if (lay === 'full' && t - b.t0 < .12) { g.fillStyle = `rgba(255,255,255,${.35 * (1 - (t - b.t0) / .12)})`; g.fillRect(0, 0, W, H); }
     } else if (lay === 'split') {
-      const sh = box[1]; if (sh > 2) { g.drawImage(await brollCanvas(b, t, W, H * .5), 0, sh - H * .5, W, H * .5);
+      const sh = box[1]; if (sh > 2) { const cvs = await brollCanvas(b, t, W, H * .5); g.drawImage(cvs, 0, sh - H * .5, W, H * .5); brollLabels(b, cvs, 0, sh - H * .5, W / cvs.width, H * .5 / cvs.height, splitK(b, t));
         g.fillStyle = '#fff'; g.fillRect(0, sh - 3 * U, W, 6 * U); }
     } else if (lay === 'pip') {
-      g.save(); g.globalAlpha = clamp(bk * 3); g.drawImage(await brollCanvas(b, t, W, H), 0, 0); g.restore();
+      g.save(); g.globalAlpha = clamp(bk * 3); const cvp = await brollCanvas(b, t, W, H); g.drawImage(cvp, 0, 0); g.restore(); brollLabels(b, cvp, 0, 0, 1, 1, bk);
       const r = W * .19 * out3(clamp((t - b.t0 - .15) / .3)), cx = SAFE.side + W * .2, cy = SAFE.bottom - W * .22;
       if (r > 2) { g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip(); const hd = headAt(t) || { cx: .5, top: .2, chin: .4 };
         const sc = (r * 1.5) / Math.max(.05, hd.chin - hd.top) / H;   // the face about three quarters of the circle
@@ -1051,9 +1067,10 @@ window.render = async t => {
     } else if (lay === 'plate') {   // a framed print over the dimmed picture
       g.fillStyle = `rgba(8,8,10,${.62 * k})`; g.fillRect(0, 0, W, H);
       const pw = W * .8, ph = Math.min(pw * 1.25, H * .52), px = (W - pw) / 2, py = SAFE.top + (H * .62 - SAFE.top - ph) / 2 + (1 - k) * 24 * U;
-      g.save(); g.globalAlpha = k; g.drawImage(await brollCanvas(b, t, pw, ph), px, py, pw, ph);
+      g.save(); g.globalAlpha = k; const cvl = await brollCanvas(b, t, pw, ph); g.drawImage(cvl, px, py, pw, ph); brollLabels(b, cvl, px, py, pw / cvl.width, ph / cvl.height, bk);
       g.strokeStyle = rgba(C.text, .7); g.lineWidth = 2 * U; g.strokeRect(px - 14 * U, py - 14 * U, pw + 28 * U, ph + 28 * U); g.restore();
-      if (b.label) text(g, b.label.toUpperCase(), W / 2, py + ph + 70 * U, { font: TP.fonts.main, size: 26 * U, track: .32, align: 'center', color: C.text, alpha: k, who: 'B-roll label' });
+      const plateLabel = MEDICAL_KINDS.includes(b.kind) ? b.caption : b.label;   // a medical scene labels itself; its plate line is `caption`
+      if (plateLabel) text(g, plateLabel.toUpperCase(), W / 2, py + ph + 70 * U, { font: TP.fonts.main, size: 26 * U, track: .32, align: 'center', color: C.text, alpha: k, who: 'B-roll label' });
     }
   }
 

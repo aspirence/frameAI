@@ -327,9 +327,18 @@ KINDS.media = (ctx, w, h, t, it, skin, S, abs, media) => {
 const u_ = (w, h) => Math.min(w, h) / 1080;
 KINDS.frames = KINDS.media;
 
-export const BROLL_KINDS = Object.keys(KINDS);
+// the medical kinds, drawn as frameAI's medical styles' own scenes (core/edit/medical.js, on three.js): loaded only when an edit
+// uses one, so every other edit draws exactly as before. page.js awaits prepareBroll(items) before the first frame.
+export const MEDICAL_KINDS = ['anatomy', 'bloodflow', 'cells', 'cell', 'tissue', 'procedure'];
+let MED = null;
+export async function prepareBroll(items) { if (!MED && (items || []).some(b => MEDICAL_KINDS.includes(b?.kind))) MED = await import('./medical.js'); }
+export const BROLL_KINDS = [...Object.keys(KINDS), ...MEDICAL_KINDS];
 export const SELF_BACKGROUND = new Set(['media', 'frames']);
 export function drawBroll(ctx, w, h, t, it, skin, media, abs) {
+  if (MEDICAL_KINDS.includes(it.kind)) {   // the style's own ground, light and lettering: the skin isn't used
+    if (!MED) throw new Error(`B-roll ${it.kind}: medical.js isn't loaded (page.js calls prepareBroll first)`);
+    return MED.draw(ctx, w, h, t, it, abs);
+  }
   const S = stageFor(ctx, w, h, skin);
   ctx.save();
   if (!SELF_BACKGROUND.has(it.kind)) ground(ctx, w, h, t, skin);
