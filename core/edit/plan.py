@@ -22,7 +22,9 @@ KINDS = ['number', 'list', 'steps', 'versus', 'chart', 'timeline', 'quote', 'scr
 # the medical kinds (core/edit/medical.js, broll.md "Medical and health videos") and the values their fields take
 MEDICAL = {'anatomy': ('organ', ['brain', 'thyroid', 'lungs', 'lung', 'heart', 'liver', 'gallbladder', 'stomach', 'pancreas', 'spleen', 'kidneys', 'kidney',
                                  'intestines', 'colon', 'appendix', 'bladder', 'uterus', 'prostate', 'esophagus', 'trachea', 'spine', 'back', 'neck',
-                                 'knee', 'hip', 'shoulder', 'elbow', 'wrist', 'ankle', 'ribs', 'pelvis', 'skull']),
+                                 'knee', 'hip', 'shoulder', 'elbow', 'wrist', 'ankle', 'ribs', 'pelvis', 'skull',
+                                 'intestine', 'gut', 'bowel', 'large intestine', 'small intestine', 'lower back', 'backbone', 'windpipe',
+                                 'food pipe', 'womb', 'bones', 'skeleton', 'head', 'chest', 'belly', 'abdomen']),   # with medical.js's aliases
            'bloodflow': ('state', ['normal', 'narrow', 'blocked', 'pressure', 'valve']),
            'cells': ('show', ['cells', 'immune', 'bacteria', 'virus', 'infection', 'cancer']),
            'cell': ('part', ['cell', 'membrane', 'nucleus', 'dna', 'mitochondria', 'energy', 'insulin']),
@@ -217,7 +219,7 @@ def check(P):
                 if ws and ws[0]['t'] < b['t0'] - .1 and end > b['t0'] + .2:
                     warn.append(f'{name}: it comes in during "{" ".join(w["w"] for w in ws)}", which jumps up to the join; start it at {ws[0]["t"]:.2f} or {end:.2f}, where that caption starts or ends')
     med = [b for b in B if b.get('kind') in MEDICAL and isinstance(b.get('t0'), (int, float)) and isinstance(b.get('t1'), (int, float))]
-    if med: medical_checks(E, B, med, D, T, warn)
+    if med: medical_checks(E, B, med, D, T, warn, P)
     for i, b in enumerate(E.get('behind') or []):
         name = f'behind[{i}]'
         if not span(b, name): continue
@@ -275,17 +277,21 @@ def check(P):
     if bad: sys.exit(1)
     print('✓ edit.json')
 
-def last_line(E):
-    """When the closing line starts (the last sentence, or a call to action), from the captions: medical.py's rule."""
-    ws = [w for c in E.get('captions') or [] for w in c.get('words') or [] if isinstance(w.get('t'), (int, float))]
+def last_line(E, P=None):
+    """When the closing line starts (the last sentence, or a call to action): medical.py's rule, on the cut's words.json (what
+    medical.py planned from), else the captions."""
+    ws = []
+    try: ws = [w for w in json.load(open(os.path.join(P, 'words.json')))['words'] if isinstance(w.get('t'), (int, float))] if P else []
+    except (OSError, ValueError, KeyError): ws = []
+    ws = ws or [w for c in E.get('captions') or [] for w in c.get('words') or [] if isinstance(w.get('t'), (int, float))]
     if len(ws) < 2: return None
     sys.path.insert(0, HERE); import medical
     return medical.closing(ws)
 
-def medical_checks(E, B, med, D, T, warn):
+def medical_checks(E, B, med, D, T, warn, P=None):
     """The timing rules for medical B-roll (broll.md): 2–5 s each (a procedure up to about 6), none in the hook's first 1.5 s or over
     the last line, about one every 6–10 s, at most about 40% of the video, and only the template's own layouts."""
-    end = last_line(E)
+    end = last_line(E, P)
     for b in med:
         k, name, d = b['kind'], f'broll {b["kind"]} at {b["t0"]:.2f}', b['t1'] - b['t0']
         field, values = MEDICAL[k]

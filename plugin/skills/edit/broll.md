@@ -140,7 +140,7 @@ What a medical scene shows has to be what the speaker says, and right:
 `medical.py` times its plan by these rules, and `plan.py --check` and `check.mjs` hold them:
 - Start on the word that names the thing (a few frames early is fine). With `split`, start where a caption starts, just before it.
 - Each lasts 2–5 s; a procedure up to about 6 s.
-- About one every 6–10 s, and never two at once.
+- About one every 6–10 s, and never two at once (`plan.py --check` and `check.mjs` call two that start under 4 s apart too close).
 - None in the first 1.5 s (the hook), and none over the closing line or a call to action ("follow for more", "फॉलो करें").
 - None over a personal or emotional moment (a loss, a fear, their family): the speaker's face carries those.
 - All the B-roll together stays at or under about 35–40% of the video.

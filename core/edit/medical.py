@@ -8,7 +8,7 @@ moment that could carry a medical scene (the words, the time, the kind and its f
 plugin/skills/edit/broll.md ("Medical and health videos"):
   - each insert starts on the word that names the thing (0.1 s early) and lasts 2–5 s (a procedure up to 6 s);
   - about one every 6–10 s, never two at once, none in the first 1.5 s (the hook), none over the last line or a call to action;
-  - none over a personal or emotional moment; B-roll at most about 38% of the video; concrete things (an organ, cells, blood, a test)
+  - none over a personal or emotional moment; B-roll at most about 37% of the video (the docs say 35–40%); concrete things (an organ, cells, blood, a test)
     before abstract talk; each in the template's own layout, starting where a caption starts when the layout moves the captions.
 The verdict is a suggestion: Claude makes the call and tells the user in one line, and the user can say no. --write adds the plan to
 <project>/edit.json's broll (replacing medical inserts already there, keeping the rest); without it nothing is changed. Labels are the
@@ -24,7 +24,7 @@ LAYOUT = {'kinetic': 'full', 'golden-hour': 'cards', 'darkroom': 'plate', 'break
 
 # —— what the words name: (pattern, kind, fields, weight, concrete). Patterns are matched on the lower-cased words, joined by spaces.
 DEV = r'(?<![\u0900-\u097f])'   # a Devanagari word start (\b doesn't see Devanagari letters as word characters)
-def W(*alts): return '(?:' + '|'.join(a if re.match(r'[\u0900-\u097f]', a) is None else DEV + a for a in alts) + ')'
+def W(*alts): return '(?:' + '|'.join(a if re.match(r'[\u0900-\u097f]', a) is None else DEV + a + r'(?![\u0900-\u097f])' for a in alts) + ')'
 LEX = [
     # organs and the body: anatomy
     (W(r'\bhearts?\b', r'\bcardiac\b', 'दिल', 'हृदय', 'हार्ट'), 'anatomy', {'organ': 'heart'}, 3, True),
@@ -57,16 +57,14 @@ LEX = [
     (W(r'\bcholesterol\b', r'\bplaques?\b', r'\bclogged\b', r'\bnarrow\w*\b', 'कोलेस्ट्रॉल', 'कोलेस्ट्रोल', 'प्लाक'), 'bloodflow', {'state': 'narrow'}, 4, True),
     (W(r'\bclots?\b', r'\bblockages?\b', r'\bblocked\b', r'\bblock the flow\b', r'\bthrombo\w*', 'थक्का', 'थक्के', 'ब्लॉकेज'), 'bloodflow', {'state': 'blocked'}, 4, True),
     (W(r'\bvaricose\b', r'\bvalves?\b'), 'bloodflow', {'state': 'valve', 'vessel': 'vein'}, 3, True),
-    (W(r'\barter(?:y|ies)\b', r'\bblood vessels?\b', r'\bcirculation\b', r'\bblood flow\b', 'धमनी', 'धमनियों', 'नसें', 'नसों'), 'bloodflow', {'state': 'normal'}, 3, True),
+    (W(r'\barter(?:y|ies)\b', r'\bblood vessels?\b', r'\bcirculation\b', r'\bblood flow\b', 'धमनी', 'धमनियों'), 'bloodflow', {'state': 'normal'}, 3, True),
     (W(r'\bveins?\b'), 'bloodflow', {'state': 'normal', 'vessel': 'vein'}, 3, True),
-    (W(r'\bblood\b', 'खून', 'रक्त'), 'bloodflow', {'state': 'normal'}, 2, True),
     # cells, germs, immunity: cells
     (W(r'\bimmune\b', r'\bimmunity\b', r'\bwhite blood cells?\b', r'\bantibod\w+', 'इम्युनिटी', 'इम्यूनिटी', 'रोग प्रतिरोधक'), 'cells', {'show': 'immune'}, 4, True),
     (W(r'\binfect\w*', 'संक्रमण', 'इन्फेक्शन', 'इंफेक्शन'), 'cells', {'show': 'infection'}, 4, True),
     (W(r'\bbacteri\w*', r'\bgerms?\b', 'बैक्टीरिया', 'कीटाणु', 'कीटाणुओं'), 'cells', {'show': 'bacteria'}, 4, True),
     (W(r'\bvirus\w*', r'\bviral\b', 'वायरस'), 'cells', {'show': 'virus'}, 4, True),
     (W(r'\bcancer\w*', r'\btumou?rs?\b', 'कैंसर', 'ट्यूमर'), 'cells', {'show': 'cancer'}, 4, True),
-    (W(r'\bcells?\b', 'कोशिका', 'कोशिकाएं', 'कोशिकाओं', 'सेल्स'), 'cells', {'show': 'cells'}, 2, True),
     # inside one cell: cell
     (W(r'\binsulin\b', 'इंसुलिन', 'इन्सुलिन'), 'cell', {'part': 'insulin'}, 4, True),
     (W(r'\bmitochondri\w*'), 'cell', {'part': 'mitochondria'}, 4, True),
@@ -84,6 +82,9 @@ LEX = [
     (W(r'\bblood tests?\b', r'\bsugar tests?\b', r'\btests?\b', r'\bscans?\b', r'\bmri\b', r'\bct scan\b', r'\bx-?rays?\b', r'\bultrasound\b', r'\bsurger\w+',
        r'\boperation\b', r'\binjections?\b', r'\bvaccin\w+', r'\bstitch\w*', r'\bbandage\w*', r'\becg\b', r'\bekg\b', r'\bendoscop\w+', r'\bbiops\w+',
        r'\bcheck-?ups?\b', r'\bcuff\b', r'\bwash\b', 'टेस्ट', 'जांच', 'जाँच', 'ऑपरेशन', 'सर्जरी', 'इंजेक्शन', 'टीका', 'स्कैन', 'एक्स-रे', 'पट्टी'), 'procedure', {}, 3, True),
+    # the plain words last, so the phrases above keep theirs ("white blood cells", "a blood test", "the cell membrane")
+    (W(r'\bblood\b', 'खून', 'रक्त'), 'bloodflow', {'state': 'normal'}, 2, True),
+    (W(r'\bcells?\b', 'कोशिका', 'कोशिकाएं', 'कोशिकाओं', 'कोशिकाओ'), 'cells', {'show': 'cells'}, 2, True),
 ]
 # a health professional speaking, or talk of illness and care: they make the verdict surer but carry no scene of their own
 CUES = [W(r'\bdoctors?\b', r'\bdr\b', r'\bphysicians?\b', r'\bnurses?\b', r'\bpatients?\b', r'\bclinic\w*', r'\bhospital\w*', r'\bdiagnos\w+', r'\bsymptoms?\b',
@@ -130,7 +131,7 @@ def scan(words):
     for pat, kind, fields, wt, conc in LEX:
         for m in re.finditer(pat, text):
             i, j = at(m.start()), at(max(m.start(), m.end() - 1))
-            if any(k in taken for k in range(i, j + 1)): continue   # the first (more specific) pattern keeps its words
+            if any(k in taken for k in range(i, j + 1)): continue   # words already taken by an earlier pattern (the phrases come first)
             taken.update(range(i, j + 1))
             hits.append({'i': i, 'n': j - i + 1, 'phrase': ' '.join(words[k]['w'] for k in range(i, j + 1)).strip('.,!?;:"\'।'),
                          'kind': kind, 'fields': dict(fields), 'w': wt, 'concrete': conc})
@@ -158,20 +159,22 @@ def steps_from(words, s0, s1):
 
 def closing(words, sents=None, D=None):
     """When the closing line starts: the last sentence, or a call to action's clause (at most 2 s before its word) when there is one."""
-    if not words: return 0
+    if len(words) < 2: return None
     sents = sents or sentences(words); D = D if D is not None else words[-1].get('e', words[-1]['t']) + .3
     end = words[sents[-1][0]]['t'] if len(sents) > 1 else D
     toks = [clean(w) + ' ' for w in words]
     def opens(i):   # a call to action that starts on word i (it may run on into the next word: "like and share")
         m = re.search(CTA, ' ' + toks[i] + ''.join(toks[i + 1:i + 3]))
         return m is not None and m.start() <= len(toks[i])
-    cta = [i for i in range(len(words)) if opens(i)]
+    # only near the end (the last two sentences, or the last 30% of the talk): "follow the doctor's advice" early on isn't one
+    late = min(sents[-2][0] if len(sents) > 1 else 0, next((i for i, w in enumerate(words) if w['t'] >= .7 * D), len(words) - 1))
+    cta = [i for i in range(late, len(words)) if opens(i)]
     if cta:
         i = cta[0]; k = next(k for k, (a, b) in enumerate(sents) if a <= i <= b)
         end = min(end if k != len(sents) - 1 else D, max(words[sents[k][0]]['t'], words[i]['t'] - 2.0))
     return end
 
-def plan(words, hits, E, tpl, lang):
+def plan(words, hits, E, tpl, lang, keep=()):
     """The timed inserts, by the rules in the module's docstring."""
     if not words: return [], []
     D = words[-1].get('e', words[-1]['t']) + .3
@@ -181,6 +184,7 @@ def plan(words, hits, E, tpl, lang):
     # where nothing medical goes: the hook, the last line (and a call to action from where it starts), personal or emotional lines
     blocked = [(0, 1.5)]
     end = closing(words, sents, D)
+    if end is None: end = D
     blocked.append((end - .1, D + 1))
     for k in range(len(sents)):
         if re.search(EMOTION, text_of(k)): blocked.append((words[sents[k][0]]['t'] - .2, words[sents[k][1]].get('e', words[sents[k][1]]['t']) + .2))
@@ -201,6 +205,10 @@ def plan(words, hits, E, tpl, lang):
         if kind == 'cells' and f.get('show') == 'cells' and re.search(W(r'\binsulin\b', 'इंसुलिन'), stxt): continue   # the insulin scene shows it
         if kind == 'cell' and f.get('part') == 'insulin' and re.search(W(r'\bsugar\b', r'\bglucose\b', 'शुगर', 'ग्लूकोज'), stxt):
             m = re.search(W(r'\bsugar\b', r'\bglucose\b', 'शुगर', 'ग्लूकोज'), stxt); f['label2'] = m.group(0).strip().capitalize() if not re.match(r'[\u0900-\u097f]', m.group(0).strip()) else m.group(0).strip()
+        before = ' '.join(clean(x) for x in words[max(0, h['i'] - 2):h['i']]) + ' '
+        if kind == 'bloodflow' and f.get('state') == 'pressure' and re.search(W(r'\blow\b', 'लो', 'कम'), before): f['state'] = 'normal'   # low blood pressure: no wall pushed out
+        if kind == 'bloodflow' and f.get('state') == 'valve' and not re.search(W(r'\bveins?\b', r'\bvaricose\b', 'नस'), stxt):
+            kind, f = 'anatomy', {'organ': 'heart'}   # a heart valve: the heart, not a vein's valve
         if kind == 'bloodflow' and re.search(W(r'\bsugar\b', r'\bglucose\b', 'शुगर', 'ग्लूकोज'), stxt): f['sugar'] = True   # sugar in the blood: beads in the plasma
         if kind == 'cells' and f.get('show') in ('immune', 'infection') and re.search(W(r'\bbacteri\w*', 'बैक्टीरिया'), stxt) and f.get('show') == 'immune':
             m = re.search(W(r'\bbacteri\w*', 'बैक्टीरिया'), stxt); f['label2'] = m.group(0).strip().capitalize()
@@ -224,7 +232,7 @@ def plan(words, hits, E, tpl, lang):
         pri = h['w'] * (1.5 if h['concrete'] else 1) + (1 if f.get('pain') else 0) - (3 if re.search(INTRO, stxt) else 0)
         cands.append({'t0': t0, 't1': t1, 'kind': kind, 'layout': layout, **f, '_pri': pri, '_word': h['phrase'], '_t': w0['t']})
     # choose: the strongest first, keeping the rules
-    chosen, total, left = [], 0.0, list(cands)
+    chosen, total, left = [dict(k, _keep=True) for k in keep], sum(k['t1'] - k['t0'] for k in keep), list(cands)
     sig = lambda c_: (c_['kind'], c_.get('organ') or c_.get('state') or c_.get('show') or c_.get('part') or c_.get('layer'))
     while left:   # the strongest first; a scene already chosen counts for less the second time, so the video shows what it says, not one thing over
         c = max(left, key=lambda c_: c_['_pri'] - 6 * sum(sig(o) == sig(c_) for o in chosen) - .01 * c_['t0']); left.remove(c)
@@ -241,7 +249,7 @@ def plan(words, hits, E, tpl, lang):
         if total + (c['t1'] - c['t0']) > .37 * D + .01:
             notes.append(f'{c["_t"]:.2f} "{c["_word"]}": skipped, the video already has its share of B-roll'); continue
         chosen.append(c); total += c['t1'] - c['t0']
-    chosen.sort(key=lambda c: c['t0'])
+    chosen = sorted((c for c in chosen if not c.get('_keep')), key=lambda c: c['t0'])
     for a, b in zip(chosen, chosen[1:]):   # never two at once
         if a['t1'] > b['t0'] - .3: a['t1'] = round(b['t0'] - .3, 2)
     if lang.startswith('hi'):
@@ -259,7 +267,8 @@ def main():
     s, terms, medical = score(words, hits, cues)
     print(f'medical score {s}/100 ({len(terms)} health words): ' + ('a medical or health video' if medical else 'not a medical video: B-roll as usual'))
     if terms: print('  heard: ' + ', '.join(sorted(terms))[:400])
-    chosen, notes = plan(words, hits, E, tpl, lang) if medical else ([], [])
+    keep = [b for b in (E or {}).get('broll') or [] if b.get('kind') not in MEDICAL_KINDS and isinstance(b.get('t0'), (int, float)) and isinstance(b.get('t1'), (int, float))]
+    chosen, notes = plan(words, hits, E, tpl, lang, keep) if medical else ([], [])
     if medical:
         print('moments that could carry a medical scene:')
         seen = set()

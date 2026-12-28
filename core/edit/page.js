@@ -1061,7 +1061,13 @@ window.render = async t => {
       g.shadowColor = 'rgba(40,20,0,.45)'; g.shadowBlur = 40 * U; g.shadowOffsetY = 18 * U; g.fillStyle = C.card || '#FFF8EE';
       g.beginPath(); g.roundRect(-cw / 2, -ch / 2, cw, ch, 26 * U); g.fill(); g.shadowColor = 'transparent';
       const iw = cw - 36 * U, ih = ch - (b.caption ? 110 : 36) * U;
-      g.save(); g.beginPath(); g.roundRect(-iw / 2, -ch / 2 + 18 * U, iw, ih, 16 * U); g.clip(); g.drawImage(await brollCanvas(b, t, iw, ih, null, 1.7), -iw / 2, -ch / 2 + 18 * U, iw, ih); g.restore();
+      g.save(); g.beginPath(); g.roundRect(-iw / 2, -ch / 2 + 18 * U, iw, ih, 16 * U); g.clip(); const cvc = await brollCanvas(b, t, iw, ih, null, 1.7); g.drawImage(cvc, -iw / 2, -ch / 2 + 18 * U, iw, ih); g.restore();
+      if (MEDICAL_KINDS.includes(b.kind) && cvc.texts) {   // the card's labels, through its tilt, onto the frame: their bounding boxes
+        const m = g.getTransform(), sx = iw / cvc.width, sy = ih / cvc.height;
+        for (const r of cvc.texts) { const pts = [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].map(([x, y]) => m.transformPoint(new DOMPoint(-iw / 2 + x * sx, -ch / 2 + 18 * U + y * sy)));
+          const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+          BOXES.push({ s: r.s, x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys), face: true, moving: enter < .95 || leave < .95, who: 'broll' }); }
+      }
       if (b.caption) text(g, b.caption, 0, ch / 2 - 38 * U, { font: ['Hand', 700], size: 54 * U, align: 'center', color: '#3a2412', decor: true });
       g.restore();
     } else if (lay === 'plate') {   // a framed print over the dimmed picture

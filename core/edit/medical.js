@@ -102,7 +102,7 @@ const NAMES = {
     skull: 'खोपड़ी', blood: 'लाल रक्त कोशिकाएं', plaque: 'प्लाक', clot: 'थक्का', pressure: 'हाई ब्लड प्रेशर', valve: 'वाल्व', cells: 'कोशिकाएं',
     immune: 'सफेद रक्त कोशिका', bacteria: 'बैक्टीरिया', virus: 'वायरस', cancer: 'कैंसर कोशिकाएं', membrane: 'कोशिका झिल्ली', nucleus: 'केंद्रक',
     dna: 'डीएनए', mitochondria: 'माइटोकॉन्ड्रिया', energy: 'ऊर्जा', insulin: 'इंसुलिन', glucose: 'शुगर', epidermis: 'ऊपरी परत',
-    dermis: 'अंदरूनी परत', fat: 'चर्बी', lining: 'अंदरूनी परत', cartilage: 'कार्टिलेज', bone: 'हड्डी', fluid: 'जोड़ का द्रव',
+    dermis: 'भीतरी त्वचा', fat: 'चर्बी', lining: 'अंदरूनी परत', cartilage: 'कार्टिलेज', bone: 'हड्डी', fluid: 'जोड़ का द्रव',
     inflamed: 'सूजन', wound: 'घाव', scab: 'पपड़ी' },
 };
 const nameOf = (it, key) => (NAMES[it.lang] || NAMES.en)[key] || NAMES.en[key] || key;
@@ -535,9 +535,12 @@ function drawBloodflow(ctx, w, h, t, it, out) {
   // what the label points at
   const W = (x, y, z) => B.root.localToWorld(V(x, y, z));
   const lead = cell => screen(cell.m.getWorldPosition(V()), B.cam, w, h);
+  // the bead the sugar label points at: near the middle of the frame, in the open (not behind a red cell)
+  const clear = g => { const p = g.m.position, near = min(...B.cells.map(c => Math.hypot(c.m.position.x - p.x, c.m.position.y - p.y) - c.r));
+    return abs(p.y - 30) + 20 * abs(g.x) + (near < 6 ? 400 : 0) + (g.m.scale.x < 1 ? 999 : 0); };
   const target = state === 'narrow' ? screen(W(sinus(0) - 28, 0, -4), B.cam, w, h) : state === 'blocked' ? screen(W(0, 14, 10), B.cam, w, h)
     : state === 'pressure' ? screen(W(sinus(60) + 6, 60, 0), B.cam, w, h) : state === 'valve' ? screen(W(...leaflet(1, .078, .76)), B.cam, w, h)
-    : it.sugar ? lead(B.sugar.slice().sort((a, b) => abs(a.m.position.y - 30) + 20 * abs(a.x) - abs(b.m.position.y - 30) - 20 * abs(b.x))[0])
+    : it.sugar ? lead(B.sugar.slice().sort((a, b) => clear(a) - clear(b))[0])
     : lead(B.cells.filter(c => !c.white).sort((a, b) => abs(a.m.position.y - 30) - abs(b.m.position.y - 30))[0]);
   if (state === 'pressure') {   // the push on the wall, with every beat: arrows outward on both sides
     for (const side of [-1, 1]) for (const yy of [-120, 0, 120]) {

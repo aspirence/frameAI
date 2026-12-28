@@ -94,7 +94,9 @@ go. Then the edit, in one of eight templates:
 Monolith, Margin Notes and Signal Lock follow you frame by frame, so they suit footage where you move.
 
 The B-roll is drawn in the look of a frameAI style that fits your topic: numbers that count up, lists, comparisons, charts, quotes,
-a phone with a search or a chat, maps, or your own clips. It shows you the cut and the plan before it renders, and you get the MP4
+a phone with a search or a chat, maps, or your own clips. In a health video (a doctor speaking, or talk of the body, a disease, a
+medicine, a test or a treatment, in English or Hindi) it draws the scenes of frameAI's medical styles instead: the organ they name,
+blood in an artery, cells, skin cut away, the steps of a test (samples in `samples/medical-broll/`). It shows you the cut and the plan before it renders, and you get the MP4
 and a `.srt`. The tools are in `core/edit/`; the skill is `plugin/skills/edit/SKILL.md`.
 
 ```text

@@ -53,8 +53,10 @@ const B = (E.broll || []).filter(b => b && typeof b.t0 === 'number' && typeof b.
 if (med.length) {
   let close = null;   // where the closing line starts: medical.py's own rule (the last sentence, or a call to action)
   try {
-    const ws = (E.captions || []).flatMap(c => c.words || []), py = fs.existsSync('.venv/bin/python') ? '.venv/bin/python' : 'python3';
-    close = +execFileSync(py, ['-c', 'import sys, json; sys.path.insert(0, "core/edit"); import medical; print(medical.closing(json.load(sys.stdin)))'], { input: JSON.stringify(ws) }).toString().trim();
+    const wf = path.join(dir, 'words.json'), ws = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, 'utf8')).words : (E.captions || []).flatMap(c => c.words || []);
+    const here = path.dirname(new URL(import.meta.url).pathname), venv = path.join(here, '../../.venv/bin/python'), py = fs.existsSync(venv) ? venv : 'python3';
+    const out = execFileSync(py, ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(here)}); import medical; print(medical.closing(json.load(sys.stdin)))`], { input: JSON.stringify(ws) }).toString().trim();
+    close = out === 'None' ? null : +out;
   } catch { close = null; }
   const name = b => `the ${b.kind} B-roll at ${b.t0.toFixed(2)} s`;
   B.forEach((b, i) => { if (i && B[i - 1].t1 > b.t0 + .01) note(b.t0, name(b), `overlaps the ${B[i - 1].kind} B-roll before it (never two at once)`); });
