@@ -102,6 +102,11 @@ Then write the rest into `edit.json` yourself, following `edit-format.md` and `b
 - **Chapters** (Breakdown): a number and a title when the video moves to its next part.
 - **The end:** the line or handle they gave, over the last second or two.
 
+**Medical and health videos:** run `python core/edit/medical.py <project>` after the plan. When it finds a doctor speaking, or talk
+of the body, a disease, a medicine, a test or a treatment (English, Hindi or Hinglish), the B-roll can be drawn as frameAI's medical
+styles' scenes, timed by its rules: tell the user in one line that you'll use medical B-roll, and use the usual kinds if they say no
+(`broll.md`, "Medical and health videos").
+
 Run `python core/edit/plan.py <project> --check` and fix everything it marks ✗ or !. It prints the timeline.
 
 Show the user the plan as a short timeline: the hook, then each moment with its time ("0:04 a chart of 6 studies against 2 fills the

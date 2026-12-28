@@ -17,10 +17,24 @@ if sys.prefix == sys.base_prefix and os.path.isfile(_VENV) and not os.environ.ge
     os.environ['FRAMEAI_IN_VENV'] = '1'; os.execv(_VENV, [_VENV, os.path.abspath(__file__)] + sys.argv[1:])
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES = json.load(open(os.path.join(HERE, 'templates.json')))
-KINDS = ['number', 'list', 'steps', 'versus', 'chart', 'timeline', 'quote', 'screen', 'word', 'map', 'media', 'frames']
+KINDS = ['number', 'list', 'steps', 'versus', 'chart', 'timeline', 'quote', 'screen', 'word', 'map', 'media', 'frames',
+         'anatomy', 'bloodflow', 'cells', 'cell', 'tissue', 'procedure']
+# the medical kinds (core/edit/medical.js, broll.md "Medical and health videos") and the values their fields take
+MEDICAL = {'anatomy': ('organ', ['brain', 'thyroid', 'lungs', 'lung', 'heart', 'liver', 'gallbladder', 'stomach', 'pancreas', 'spleen', 'kidneys', 'kidney',
+                                 'intestines', 'colon', 'appendix', 'bladder', 'uterus', 'prostate', 'esophagus', 'trachea', 'spine', 'back', 'neck',
+                                 'knee', 'hip', 'shoulder', 'elbow', 'wrist', 'ankle', 'ribs', 'pelvis', 'skull',
+                                 'intestine', 'gut', 'bowel', 'large intestine', 'small intestine', 'lower back', 'backbone', 'windpipe',
+                                 'food pipe', 'womb', 'bones', 'skeleton', 'head', 'chest', 'belly', 'abdomen']),   # with medical.js's aliases
+           'bloodflow': ('state', ['normal', 'narrow', 'blocked', 'pressure', 'valve']),
+           'cells': ('show', ['cells', 'immune', 'bacteria', 'virus', 'infection', 'cancer']),
+           'cell': ('part', ['cell', 'membrane', 'nucleus', 'dna', 'mitochondria', 'energy', 'insulin']),
+           'tissue': ('state', ['healthy', 'inflamed', 'wound', 'healing', 'worn']),
+           'procedure': ('steps', None)}
+MED_TOOLS = ['syringe', 'tube', 'scanner', 'stethoscope', 'scope', 'scalpel', 'suture', 'bandage', 'pill', 'cuff', 'ecg', 'xray', 'drip', 'wash', 'clamp']
 LAYOUTS = ['full', 'behind', 'cards', 'plate', 'window', 'split', 'pip', 'flash']
 NEEDS = {'number': ['value'], 'list': ['items'], 'steps': ['items'], 'versus': ['a', 'b'], 'chart': [], 'timeline': ['points'],
-         'quote': ['text'], 'screen': [], 'word': ['text'], 'map': ['lat', 'lon'], 'media': ['src'], 'frames': ['src']}
+         'quote': ['text'], 'screen': [], 'word': ['text'], 'map': ['lat', 'lon'], 'media': ['src'], 'frames': ['src'],
+         'anatomy': ['organ'], 'bloodflow': [], 'cells': [], 'cell': [], 'tissue': [], 'procedure': ['steps']}
 LIMITS = {'kinetic': (3, 16), 'golden-hour': (6, 30), 'darkroom': (5, 26), 'breakdown': (7, 40), 'overdrive': (3, 15),
           'monolith': (3, 18), 'margin-notes': (5, 28), 'signal-lock': (4, 24)}
 HOLD = {'kinetic': .45, 'golden-hour': .8, 'darkroom': .8, 'breakdown': .6, 'overdrive': .35, 'monolith': .7, 'margin-notes': .6, 'signal-lock': .45}
@@ -204,6 +218,8 @@ def check(P):
                 ws = c.get('words') or []; end = c.get('end') or round(ws[-1]['t'] + .5, 2) if ws else 0
                 if ws and ws[0]['t'] < b['t0'] - .1 and end > b['t0'] + .2:
                     warn.append(f'{name}: it comes in during "{" ".join(w["w"] for w in ws)}", which jumps up to the join; start it at {ws[0]["t"]:.2f} or {end:.2f}, where that caption starts or ends')
+    med = [b for b in B if b.get('kind') in MEDICAL and isinstance(b.get('t0'), (int, float)) and isinstance(b.get('t1'), (int, float))]
+    if med: medical_checks(E, B, med, D, T, warn, P)
     for i, b in enumerate(E.get('behind') or []):
         name = f'behind[{i}]'
         if not span(b, name): continue
@@ -260,6 +276,42 @@ def check(P):
     for t, s in sorted(ev, key=lambda x: x[0]): print(f'  {mmss(t)}  {s}')
     if bad: sys.exit(1)
     print('✓ edit.json')
+
+def last_line(E, P=None):
+    """When the closing line starts (the last sentence, or a call to action): medical.py's rule, on the cut's words.json (what
+    medical.py planned from), else the captions."""
+    ws = []
+    try: ws = [w for w in json.load(open(os.path.join(P, 'words.json')))['words'] if isinstance(w.get('t'), (int, float))] if P else []
+    except (OSError, ValueError, KeyError): ws = []
+    ws = ws or [w for c in E.get('captions') or [] for w in c.get('words') or [] if isinstance(w.get('t'), (int, float))]
+    if len(ws) < 2: return None
+    sys.path.insert(0, HERE); import medical
+    return medical.closing(ws)
+
+def medical_checks(E, B, med, D, T, warn, P=None):
+    """The timing rules for medical B-roll (broll.md): 2–5 s each (a procedure up to about 6), none in the hook's first 1.5 s or over
+    the last line, about one every 6–10 s, at most about 40% of the video, and only the template's own layouts."""
+    end = last_line(E, P)
+    for b in med:
+        k, name, d = b['kind'], f'broll {b["kind"]} at {b["t0"]:.2f}', b['t1'] - b['t0']
+        field, values = MEDICAL[k]
+        if values and b.get(field) is not None and str(b.get(field)).lower() not in values: warn.append(f'{name}: {field} "{b.get(field)}" is not one it draws ({", ".join(values)})')
+        if k == 'procedure':
+            steps = b.get('steps') or []
+            if not 1 <= len(steps) <= 5: warn.append(f'{name}: 1 to 5 steps')
+            for st in steps:
+                if isinstance(st, dict) and st.get('tool') and st['tool'] not in MED_TOOLS: warn.append(f'{name}: tool "{st["tool"]}" is not one of {", ".join(MED_TOOLS)}')
+        if b.get('side') not in (None, 'left', 'right'): warn.append(f'{name}: side is left or right (the body\'s own)')
+        top = 6.5 if k == 'procedure' else 5.2
+        if d < 1.9: warn.append(f'{name}: {d:.1f} s is quick for a scene; 2–5 s lets it be seen')
+        elif d > top: warn.append(f'{name}: {d:.1f} s is long; up to {"6" if k == "procedure" else "5"} s, then back to the speaker')
+        if b['t0'] < 1.5: warn.append(f'{name}: starts in the hook (the first 1.5 s)')
+        if end is not None and b['t1'] > end + .1: warn.append(f'{name}: runs over the last line (from {end:.2f}), where the speaker closes')
+    starts = [b['t0'] for b in med]
+    for a, c in zip(starts, starts[1:]):
+        if c - a < 4: warn.append(f'medical B-roll at {a:.2f} and {c:.2f}: only {c - a:.1f} s apart (about one every 6–10 s)')
+    share = sum(b['t1'] - b['t0'] for b in B if isinstance(b.get('t0'), (int, float)) and isinstance(b.get('t1'), (int, float))) / max(D, .1)
+    if share > .4: warn.append(f'B-roll covers {share:.0%} of the video: keep it to about 35–40%, the speaker is the video')
 
 def srt(P, out):
     E = load(P, 'edit.json'); lines = []
